@@ -25,6 +25,7 @@ const cases=[
 ["Aigua amb pols de guix en suspensió","Pols de guix","filter","heterogènia","Un filtre adequat reté el sòlid suspès.","💧"],
 ["Peces grans de plàstic i granets petits de sorra","Peces grans","sieve","heterogènia","La diferència de mida permet separar els sòlids amb un garbell.","📦"]
 ];
+cases.push(...[["Claus de ferro i fragments d'alumini de mida similar","Ferro","magnet","heterogènia","El ferro és ferromagnètic; l'alumini no és atret apreciablement per un imant ordinari.",["iron","aluminium"]],["Fils de coure i claus de ferro de mida similar","Ferro","magnet","heterogènia","El coure no és ferromagnètic, a diferència del ferro.",["iron","copper"]],["Ferro, alumini i coure en fragments de mida similar","Ferro","magnet","heterogènia","L'imant recupera el ferro i deixa els altres dos metalls.",["iron","aluminium","copper"]],["Trossos grans d'alumini i sorra fina","Alumini","sieve","heterogènia","El garbell separa per mida, no per magnetisme.",["aluminium","sand"]],["Fragments grans de coure i sorra fina","Coure","sieve","heterogènia","La malla reté els fragments grans de coure.",["copper","sand"]],["Grava grossa i pols de carbonat de calci","Grava","sieve","heterogènia","Les partícules fines travessen la malla.",["gravel","chalk"]],["Aigua i carbonat de calci en suspensió","Carbonat de calci","filter","heterogènia","El filtre reté les partícules sòlides en suspensió.",["water","chalk"]],["Oli amb fragments de paper en suspensió","Paper","filter","heterogènia","El filtre reté el paper i deixa passar l'oli.",["oil","paper"]],["Aigua amb fragments de coure en suspensió","Coure","filter","heterogènia","El filtre reté els fragments de coure.",["water","copper"]],["Aigua salada i oli en dues capes","Oli","decant","heterogènia","L'oli és immiscible amb l'aigua salada; la sal continua dissolta.",["water","oil"]],["Aigua ensucrada i oli en dues capes","Dissolució aquosa de sucre","decant","heterogènia","La decantació separa les dues fases líquides immiscibles.",["water","oil"]],["Aigua amb bicarbonat de sodi completament dissolt","Aigua","distill","homogènia","Es recupera l'aigua condensant-ne el vapor.",["water"]],["Dissolució aquosa saturada de bicarbonat de sodi","Cristalls de bicarbonat","crystal","homogènia","La concentració per evaporació a temperatura moderada permet formar cristalls.",["water"]],["Aigua de mar filtrada, amb sals dissoltes","Aigua","distill","homogènia","Les sals no passen al destil·lat en condicions ordinàries.",["water"]],["Dissolució aquosa concentrada de sal comuna","Cristalls de sal","crystal","homogènia","L'evaporació parcial permet recuperar sal cristal·litzada.",["water"]],["Oli amb sorra fina en suspensió","Sorra","filter","heterogènia","La filtració reté la sorra sense haver de separar líquids immiscibles.",["oil","sand"]],["Aigua amb sal dissolta i fragments de paper","Paper","filter","heterogènia","El paper queda al filtre; la sal dissolta passa amb l'aigua.",["water","paper"]],["Aigua amb sucre dissolt i fragments d'alumini","Alumini","filter","heterogènia","El filtre reté l'alumini però no el sucre dissolt.",["water","aluminium"]],["Fragments grans de suro i granets petits de coure","Suro","sieve","heterogènia","La diferència de mida permet separar-los amb una malla.",["cork","copper"]],["Ferro i fragments de vidre de mida similar","Ferro","magnet","heterogènia","El vidre no és ferromagnètic.",["iron","glass"]],["Aigua amb sal dissolta i oli en dues capes","Fase aquosa salada","decant","heterogènia","Es recupera la fase aquosa inferior sense separar encara la sal.",["water","oil"]],["Dissolució aquosa diluïda de sal comuna","Aigua destil·lada","distill","homogènia","La condensació del vapor permet recuperar aigua separada de la sal.",["water"]],["Dissolució aquosa concentrada de sucre","Cristalls de sucre","crystal","homogènia","En concentrar la dissolució fins a la sobresaturació es formen cristalls.",["water"]]]);
 const $=id=>document.getElementById(id);
 
 // Gràfics vectorials amb formes de píxel, reutilitzables.
@@ -37,9 +38,11 @@ const sprites={
  wood:'<path fill="#ac7846" d="M1 22L12 12L18 17L28 9L32 28H1Z"/><path stroke="#e0b47c" d="M5 24l9-7m8 6l6-8"/>',
  cork:'<rect x="4" y="6" width="12" height="22" fill="#c69c61"/><rect x="20" y="12" width="10" height="16" fill="#aa794b"/>'
 };
+Object.assign(sprites,{aluminium:'<path fill="#d2e0eb" d="M3 9H28V28H3Z"/><path fill="#8fa7bd" d="M3 9L10 3H30L28 9Z M28 9H30V23L28 28Z"/>',copper:'<path fill="#c47b43" d="M3 5H9V21H23V5H29V27H3Z"/><path fill="#f1b27b" d="M3 5H6V24H26V5H29V27H3Z"/>',chalk:'<path fill="#eee9d9" d="M1 28V22H8V15H16V10H23V18H30V28Z"/>',paper:'<path fill="#eee9d9" d="M5 4H23L29 10V28H5Z"/><path stroke="#8496b3" d="M9 14H24M9 19H24"/>',water:'<rect x="3" y="12" width="26" height="16" fill="#399fd6"/>',oil:'<rect x="3" y="12" width="26" height="16" fill="#d4a135"/>'});
 const svg=(body,view="0 0 96 40")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" shape-rendering="crispEdges" aria-hidden="true">'+body+'</svg>';
 function cargoArt(c){
  const n=cases.indexOf(c);
+ if(n>=15){const parts=c[5];if(parts[0]==="water"||parts[0]==="oil"){const color=parts[0]==="oil"?"#d4a135":"#399fd6";let art='<rect x="27" y="12" width="42" height="25" fill="'+color+'"/>';if(parts[1]==="oil")art+='<rect x="27" y="8" width="42" height="10" fill="#d4a135"/>';else if(parts[1])art+='<g transform="translate(36 18) scale(.65)">'+sprites[parts[1]]+'</g>';return svg(art+'<path d="M24 3V38H72V3" fill="none" stroke="#a9c5db" stroke-width="3"/>');}return svg(parts.map((p,i)=>'<g transform="translate('+(5+i*29)+' 8)">'+sprites[p]+'</g>').join(""));}
  if([1,3,4,5,7,9,10,11,13].includes(n)){
  let liquid='<rect x="27" y="15" width="42" height="21" fill="#399fd6"/><path stroke="#81dcff" stroke-width="2" d="M27 15H69"/>';
  if(n===3||n===9)liquid+='<rect x="27" y="10" width="42" height="12" fill="#d4a135"/>';
@@ -66,13 +69,13 @@ function processArt(id,c){
  const group=(x,y,art,cls="")=>'<g transform="translate('+x+' '+y+')"><g class="'+cls+'">'+art+'</g></g>';
  let art="";
  if(id==="magnet"){
- const rest=n===0?group(54,23,sprites.sand)+group(85,23,sprites.plastic):group(70,23,sprites[n===6?"wood":"cork"]);
+ const rest=n>=15?c[5].slice(1).map((p,i)=>group(54+i*30,23,sprites[p])).join(""):n===0?group(54,23,sprites.sand)+group(85,23,sprites.plastic):group(70,23,sprites[n===6?"wood":"cork"]);
  art=rest+group(17,0,machineArt.magnet)+group(17,25,sprites.iron,"lift");
  }else if(id==="filter"){
- const solid=n===7?"#eee9d9":"#c69c61";
- art='<path d="M37 4H83L65 26V32H55V26Z" fill="#53637a" stroke="'+edge+'" stroke-width="2"/>'+rect(43,9,34,8,blue,"drain")+rect(47,17,26,4,solid)+rect(58,26,4,14,blue,"flow")+vessel(43,37,34,15)+rect(45,40,30,11,blue,"fillup");
+ const solid=n>=15?({copper:"#c47b43",aluminium:"#d2e0eb",paper:"#eee9d9",chalk:"#eee9d9"}[c[5][1]]||"#c69c61"):n===7?"#eee9d9":"#c69c61";
+ art='<path d="M37 4H83L65 26V32H55V26Z" fill="#53637a" stroke="'+edge+'" stroke-width="2"/>'+rect(43,9,34,8,n>=15&&c[5][0]==="oil"?"#d4a135":blue,"drain")+rect(47,17,26,4,solid)+rect(58,26,4,14,n>=15&&c[5][0]==="oil"?"#d4a135":blue,"flow")+vessel(43,37,34,15)+rect(45,40,30,11,n>=15&&c[5][0]==="oil"?"#d4a135":blue,"fillup");
  }else if(id==="sieve"){
- const coarse=n===2?"gravel":n===8?"glass":"plastic";
+ const coarse=n>=15?c[5][0]:n===2?"gravel":n===8?"glass":"plastic";
  art=group(44,0,sprites[coarse],"shake")+'<g class="shake"><path d="M27 27H93V31H27Z" fill="'+edge+'"/><path d="M30 27v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4" stroke="#34485f"/></g>'+[38,51,65,79].map(x=>rect(x,23,3,3,"#c69c61","fall")).join("")+vessel(28,38,64,14)+rect(31,47,58,4,"#c69c61","appear");
  }else if(id==="decant"){
  art=rect(23,8,34,10,"#d4a135","settle")+rect(23,18,34,20,blue,"drain")+vessel(21,3,38,36)+'<path d="M40 39V45H78V34" fill="none" stroke="'+edge+'" stroke-width="3"/><path class="stream" d="M40 39V45H78V34" fill="none" stroke="'+blue+'" stroke-width="2"/>'+vessel(66,30,32,22)+rect(68,39,28,12,blue,"fillup");
@@ -94,7 +97,7 @@ function signal(state,label){$("signal").dataset.state=state;$("signal-text").te
 
 let queue=[],index=0,score=0,locked=false,level=1,lot=0;
 const ranks=['Aprenent','Operari','Especialista','Cap de producció','Enginyeria de processos'];
-const pools=[[0,1,2,6,7,8,12,13,14],[0,1,2,3,6,7,8,9,12,13,14],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],[3,4,5,9,10,11,6,8,13,14],[3,4,5,9,10,11]];
+const pools=[[0,1,2,6,7,8,12,13,14,15,16,18,19,20,21,23,33,34],[3,9,15,16,17,18,19,20,21,22,23,24,25,30,33,34],[4,5,10,11,17,24,25,26,27,28,29,30,31,32,35,36,37],[3,4,5,9,10,11,24,25,26,27,28,29,31,32,35,36,37],[4,5,10,11,24,25,26,27,28,29,31,32,35,36,37]];
 function refill(){queue=shuffle(pools[level-1].map(i=>cases[i]));index=0;}
 function levelHud(){ $('level').textContent='Nivell '+level+'/5 · '+ranks[level-1];$('level-progress').value=score-(level-1)*1000;$('goal').textContent=(level*1000)+' punts: '+(level===5?'final':'nivell següent');}
 function nextLevel(){return Math.min(5,1+Math.floor(score/1000));}
