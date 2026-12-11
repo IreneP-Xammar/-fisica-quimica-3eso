@@ -1,0 +1,2 @@
+// Catàleg de minijocs disponibles.
+window.FQ_GAMES = [{id:"recycle-factory",title:"Recycle Factory",category:"quimica",description:"Gestiona una planta de reciclatge i recupera els components de les mescles amb sis màquines de separació.",url:"games/recycle-factory/index.html"}];
