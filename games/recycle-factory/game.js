@@ -95,16 +95,86 @@ function preview(id){if(locked)return;const m=machines.find(m=>m[0]===id);$("fee
 function clearPreview(){if(!locked)$("feedback").textContent="Passa el ratolí per damunt d'una màquina per consultar-ne la funció.";}
 function signal(state,label){$("signal").dataset.state=state;$("signal-text").textContent=label;}
 
+
+const recipes=[
+ {solid:"sorra fina",sprite:"sand",solute:"sal",end:"crystal",goal:"Cristalls de sal"},
+ {solid:"paper",sprite:"paper",solute:"sucre",end:"crystal",goal:"Cristalls de sucre"},
+ {solid:"carbonat de calci en suspensió",sprite:"chalk",solute:"sal",end:"distill",goal:"Aigua destil·lada"},
+ {solid:"fragments de coure",sprite:"copper",solute:"sucre",end:"distill",goal:"Aigua destil·lada"},
+ {solid:"fragments d'alumini",sprite:"aluminium",solute:"sal",end:"crystal",goal:"Cristalls de sal"},
+ {solid:"sorra fina",sprite:"sand",solute:"sucre",end:"distill",goal:"Aigua destil·lada"},
+ {solid:"paper",sprite:"paper",solute:"sal",end:"distill",goal:"Aigua destil·lada"},
+ {solid:"carbonat de calci en suspensió",sprite:"chalk",solute:"sucre",end:"crystal",goal:"Cristalls de sucre"},
+ {solid:"fragments de coure",sprite:"copper",solute:"sal",end:"crystal",goal:"Cristalls de sal"},
+ {solid:"fragments d'alumini",sprite:"aluminium",solute:"sucre",end:"distill",goal:"Aigua destil·lada"}
+];
+let multi=null,remaining=[],mistake=false,stepDone=0,advanceStage=false;
+function makeMulti(recipe){
+ return {recipe,steps:level===4?["filter",recipe.end]:["magnet","filter",recipe.end]};
+}
+function multiMixture(){
+ const r=multi.recipe, parts=[];
+ if(remaining.includes("magnet"))parts.push("llimadures de ferro");
+ if(remaining.includes("filter"))parts.push(r.solid);
+ parts.push("aigua amb "+r.solute+" dissolt"+(r.solute==="sal"?"a":""));
+ return parts.join(", ");
+}
+function multiCargo(){
+ const r=multi.recipe;
+ let art='<rect x="27" y="12" width="42" height="25" fill="#399fd6"/>';
+ if(remaining.includes("filter"))art+='<g transform="translate(30 19) scale(.5)">'+sprites[r.sprite]+'</g>';
+ if(remaining.includes("magnet"))art+='<g transform="translate(49 20) scale(.5)">'+sprites.iron+'</g>';
+ return svg(art+'<path d="M24 3V38H72V3" fill="none" stroke="#a9c5db" stroke-width="3"/>');
+}
+function stageDisplay(){
+ locked=false;advanceStage=false;
+ $("target").textContent="Recupera: "+multi.recipe.goal;
+ $("mixture").textContent="Etapa "+(stepDone+1)+"/"+multi.steps.length+" · "+multiMixture();
+ $("cargo").className="cargo";$("cargo").innerHTML=multiCargo();
+ $("next").disabled=true;$("next").textContent="Lot següent →";signal("idle","En espera");
+ for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=false;b.classList.remove("correct","wrong");}
+ clearPreview();
+}
+function answerMulti(id){
+ if(locked)return;
+ locked=true;
+ const r=multi.recipe;
+ // En el nivell 5 es pot filtrar primer: després cal separar el ferro del residu
+ // només si es vol recuperar també el ferro. Ací l'objectiu és el producte final:
+ // filtrar elimina els dos sòlids alhora, de manera que també és una ruta vàlida.
+ const valid=remaining.includes(id)&&(id==="magnet"||id==="filter"||remaining.length===1);
+ signal(valid?"ok":"bad",valid?"Correcte":"Incorrecte");
+ for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=true;if(b.dataset.id===id)b.classList.add(valid?"correct":"wrong");}
+ if(!valid){
+ mistake=true;$("feedback").textContent="Aquesta operació no resol l'etapa actual. Revisa els components que encara queden. Pots tornar-ho a intentar; aquest lot no puntuarà.";
+ advanceStage=true;$("next").textContent="Reintenta l'etapa →";$("next").disabled=false;$("next").focus();return;
+ }
+ remaining=remaining.filter(x=>x!==id);stepDone++;
+ if(id==="filter"&&remaining.includes("magnet")){remaining=remaining.filter(x=>x!=="magnet");stepDone++;}
+ const done=remaining.length===0;
+ if(done&&!mistake)score+=100;
+ levelHud();$("points").textContent=score+" punts";
+ $("feedback").textContent=id==="magnet"?"El ferro queda separat de la resta.":id==="filter"?"Els sòlids en suspensió queden al filtre; el solut continua dissolt.":id==="distill"?"Recuperem l'aigua per condensació.":"Recuperem el solut en forma de cristalls.";
+ if(done)$("feedback").textContent+=mistake?" Lot completat sense punts.":" Lot completat! +100 punts.";
+ advanceStage=!done;
+ $("next").textContent=!done?"Etapa següent →":score===5000?"Veure resultat":nextLevel()>level?"Nivell següent →":"Lot següent →";
+ // Reutilitzem les animacions amb un cas equivalent.
+ const sample=id==="magnet"?cases[17]:id==="filter"?cases[1]:id==="distill"?cases[4]:cases[5];
+ animateProcess(id,sample);
+ $("next").disabled=true;
+ setTimeout(()=>{$("next").disabled=false;$("next").focus();},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:2000);
+}
+
 let queue=[],index=0,score=0,locked=false,level=1,lot=0;
 const ranks=['Aprenent','Operari','Especialista','Cap de producció','Enginyeria de processos'];
 const pools=[[0,1,2,6,7,8,12,13,14,15,16,18,19,20,21,23,33,34],[3,9,15,16,17,18,19,20,21,22,23,24,25,30,33,34],[4,5,10,11,17,24,25,26,27,28,29,30,31,32,35,36,37],[3,4,5,9,10,11,24,25,26,27,28,29,31,32,35,36,37],[4,5,10,11,24,25,26,27,28,29,31,32,35,36,37]];
-function refill(){queue=shuffle(pools[level-1].map(i=>cases[i]));index=0;}
+function refill(){queue=shuffle(level>=4?recipes.map(makeMulti):pools[level-1].map(i=>cases[i]));index=0;}
 function levelHud(){ $('level').textContent='Nivell '+level+'/5 · '+ranks[level-1];$('level-progress').value=score-(level-1)*1000;$('goal').textContent=(level*1000)+' punts: '+(level===5?'final':'nivell següent');}
 function nextLevel(){return Math.min(5,1+Math.floor(score/1000));}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function start(){level=1;lot=0;score=0;refill();$("restart").hidden=true;$("tools").hidden=false;show();}
-function show(){locked=false;lot++;levelHud();const c=queue[index];$("progress").textContent="Lot "+lot;$("points").textContent=score+" punts";$("target").textContent="Recupera: "+c[1];$("mixture").textContent="Mescla: "+c[0];clearPreview();$("next").hidden=false;$("next").disabled=true;$("next").textContent="Lot següent →";signal("idle","En espera");$("cargo").innerHTML=cargoArt(c);$("cargo").className="cargo";void $("cargo").offsetWidth;$("cargo").classList.add("arrive");for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=false;b.classList.remove("correct","wrong");}}
-function answer(id){if(locked)return;locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;levelHud();signal(ok?"ok":"bad",ok?"Correcte":"Incorrecte");$("points").textContent=score+" punts";for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";if(score===5000){$("next").textContent="Veure resultat";}else if(nextLevel()>level){$("next").textContent="Nivell següent →";$("feedback").textContent+=" · Nivell superat!";}else{$("next").textContent="Lot següent →";}$("next").hidden=false;if(ok){animateProcess(id,c);$("next").disabled=true;const delay=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:2000;setTimeout(()=>{$("next").disabled=false;$("next").focus();},delay);}else{$("next").disabled=false;$("next").focus();}}
-function finish(){signal("idle","Torn completat");$("tools").hidden=true;$("next").hidden=true;$("target").textContent="Torn completat!";$("mixture").textContent="Has superat els cinc nivells: "+score/100+" encerts de "+lot+" lots.";const saved=window.FQScores.save("recycle-factory",score);$("feedback").textContent=saved?"Puntuació final: "+score+" punts. Rècord local actualitzat si l'has superat.":"Puntuació final: "+score+" punts. No s'ha pogut desar el rècord local.";$("restart").hidden=false;$("restart").focus();}
+function start(){multi=null;advanceStage=false;level=1;lot=0;score=0;refill();$("restart").hidden=true;$("tools").hidden=false;show();}
+function show(){locked=false;lot++;levelHud();const c=queue[index];$("progress").textContent="Lot "+lot;if(level>=4){multi=c;remaining=[...c.steps];mistake=false;stepDone=0;stageDisplay();return;}multi=null;$("points").textContent=score+" punts";$("target").textContent="Recupera: "+c[1];$("mixture").textContent="Mescla: "+c[0];clearPreview();$("next").hidden=false;$("next").disabled=true;$("next").textContent="Lot següent →";signal("idle","En espera");$("cargo").innerHTML=cargoArt(c);$("cargo").className="cargo";void $("cargo").offsetWidth;$("cargo").classList.add("arrive");for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=false;b.classList.remove("correct","wrong");}}
+function answer(id){if(locked)return;if(multi){answerMulti(id);return;}locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;levelHud();signal(ok?"ok":"bad",ok?"Correcte":"Incorrecte");$("points").textContent=score+" punts";for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";if(score===5000){$("next").textContent="Veure resultat";}else if(nextLevel()>level){$("next").textContent="Nivell següent →";$("feedback").textContent+=" · Nivell superat!";}else{$("next").textContent="Lot següent →";}$("next").hidden=false;if(ok){animateProcess(id,c);$("next").disabled=true;const delay=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:2000;setTimeout(()=>{$("next").disabled=false;$("next").focus();},delay);}else{$("next").disabled=false;$("next").focus();}}
+function finish(){multi=null;signal("idle","Torn completat");$("tools").hidden=true;$("next").hidden=true;$("target").textContent="Torn completat!";$("mixture").textContent="Has superat els cinc nivells: "+score/100+" encerts de "+lot+" lots.";const saved=window.FQScores.save("recycle-factory",score);$("feedback").textContent=saved?"Puntuació final: "+score+" punts. Rècord local actualitzat si l'has superat.":"Puntuació final: "+score+" punts. No s'ha pogut desar el rècord local.";$("restart").hidden=false;$("restart").focus();}
 for(const [id,icon,name,method] of machines){const wrapper=document.createElement("div");wrapper.className="tool-slot";const b=document.createElement("button");b.type="button";b.dataset.id=id;b.title=name+" · "+method;const s=document.createElement("span");s.innerHTML=svg(machineArt[id],"0 0 32 32");s.setAttribute("aria-hidden","true");const label=document.createElement("strong");label.textContent=({magnet:"Imant",filter:"Filtre",sieve:"Garbell",decant:"Decant.",distill:"Destil.",crystal:"Cristal."})[id];const sub=document.createElement("small");sub.textContent=String(machines.findIndex(m=>m[0]===id)+1);b.append(s,label,sub);b.addEventListener("mouseenter",()=>preview(id));b.addEventListener("mouseleave",clearPreview);b.addEventListener("focus",()=>preview(id));b.addEventListener("blur",clearPreview);b.addEventListener("click",()=>answer(id));const info=document.createElement("button");info.type="button";info.className="tool-info";info.textContent="i";info.setAttribute("aria-label","Informació: "+name);info.addEventListener("click",()=>preview(id));wrapper.append(b,info);$("tools").append(wrapper);}
-$("next").addEventListener("click",()=>{if(score>=5000){finish();return;}if(nextLevel()>level){level=nextLevel();refill();}else{index++;if(index>=queue.length)refill();}show();$("tools").querySelector("button[data-id]").focus();});$("restart").addEventListener("click",()=>{start();$("tools").querySelector("button[data-id]").focus();});document.addEventListener("keydown",e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!locked&&/^[1-6]$/.test(e.key)){e.preventDefault();answer(machines[Number(e.key)-1][0]);}});start();
+$("next").addEventListener("click",()=>{if(multi&&advanceStage){stageDisplay();return;}if(score>=5000){finish();return;}if(nextLevel()>level){level=nextLevel();refill();}else{index++;if(index>=queue.length)refill();}show();$("tools").querySelector("button[data-id]").focus();});$("restart").addEventListener("click",()=>{start();$("tools").querySelector("button[data-id]").focus();});document.addEventListener("keydown",e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!locked&&/^[1-6]$/.test(e.key)){e.preventDefault();answer(machines[Number(e.key)-1][0]);}});start();
