@@ -47,7 +47,7 @@ function cargoArt(c){
  if(n===7)liquid+='<path fill="#eee9d9" d="M32 20h8v6h-8z M51 27h10v6H51z"/>';
  return svg(liquid+'<path d="M24 3V38H72V3" fill="none" stroke="#a9c5db" stroke-width="3"/><path stroke="#d8efff" d="M30 5V13"/>');
  }
- const parts=({0:["iron","sand","plastic"],2:["sand","gravel"],6:["iron","wood"],8:["glass","sand"],12:["iron","cork"],14:["plastic","plastic"]})[n]||["gravel"];
+ const parts=({0:["iron","sand","plastic"],2:["sand","gravel"],6:["iron","wood"],8:["glass","sand"],12:["iron","cork"],14:["plastic","sand"]})[n]||["gravel"];
  return svg(parts.map((p,i)=>'<g transform="translate('+(8+i*26)+' 8) '+(n===14&&i===1?'scale(.6)':'')+'">'+sprites[p]+'</g>').join(""));
 }
 const machineArt={
@@ -58,6 +58,35 @@ const machineArt={
  distill:'<path fill="#399fd6" d="M3 16H15V29H3Z"/><path fill="none" stroke="#c5d5e5" stroke-width="3" d="M3 29V16H6V5H12V16H15V29Z M12 7H25V20"/><path fill="#399fd6" d="M20 20H30V29H20Z"/>',
  crystal:'<path fill="#b69cff" d="M3 21L9 7L15 21L9 29Z M15 20L23 3L30 20L23 29Z"/><path stroke="#e4dcff" d="M9 7V29M23 3V29"/>'
 };
+
+function processArt(id,c){
+ const n=cases.indexOf(c), blue="#399fd6", edge="#a9c5db";
+ const vessel=(x,y,w,h)=>'<path d="M'+x+' '+y+'v'+h+'h'+w+'v-'+h+'" fill="none" stroke="'+edge+'" stroke-width="2"/>';
+ const rect=(x,y,w,h,fill,cls="")=>'<rect class="'+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+ const group=(x,y,art,cls="")=>'<g transform="translate('+x+' '+y+')"><g class="'+cls+'">'+art+'</g></g>';
+ let art="";
+ if(id==="magnet"){
+ const rest=n===0?group(54,23,sprites.sand)+group(85,23,sprites.plastic):group(70,23,sprites[n===6?"wood":"cork"]);
+ art=rest+group(17,0,machineArt.magnet)+group(17,25,sprites.iron,"lift");
+ }else if(id==="filter"){
+ const solid=n===7?"#eee9d9":"#c69c61";
+ art='<path d="M37 4H83L65 26V32H55V26Z" fill="#53637a" stroke="'+edge+'" stroke-width="2"/>'+rect(43,9,34,8,blue,"drain")+rect(47,17,26,4,solid)+rect(58,26,4,14,blue,"flow")+vessel(43,37,34,15)+rect(45,40,30,11,blue,"fillup");
+ }else if(id==="sieve"){
+ const coarse=n===2?"gravel":n===8?"glass":"plastic";
+ art=group(44,0,sprites[coarse],"shake")+'<g class="shake"><path d="M27 27H93V31H27Z" fill="'+edge+'"/><path d="M30 27v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4m8-4v4" stroke="#34485f"/></g>'+[38,51,65,79].map(x=>rect(x,23,3,3,"#c69c61","fall")).join("")+vessel(28,38,64,14)+rect(31,47,58,4,"#c69c61","appear");
+ }else if(id==="decant"){
+ art=rect(23,8,34,10,"#d4a135","settle")+rect(23,18,34,20,blue,"drain")+vessel(21,3,38,36)+'<path d="M40 39V45H78V34" fill="none" stroke="'+edge+'" stroke-width="3"/><path class="stream" d="M40 39V45H78V34" fill="none" stroke="'+blue+'" stroke-width="2"/>'+vessel(66,30,32,22)+rect(68,39,28,12,blue,"fillup");
+ }else if(id==="distill"){
+ art=vessel(10,20,34,31)+rect(12,31,30,19,blue,"drain")+rect(12,48,30,2,"#d8e3ec","appear")+'<path d="M10 20H44M27 20V8H85V32" fill="none" stroke="'+edge+'" stroke-width="4"/><path d="M49 4H78V12H49Z" fill="#53637a" stroke="#81dcff"/><path class="stream" d="M27 20V8H85V32" fill="none" stroke="#81dcff" stroke-width="2"/>'+vessel(73,31,30,21)+rect(75,41,26,10,blue,"fillup");
+ }else{
+ art=vessel(30,8,60,44)+rect(32,18,56,33,blue,"drain")+group(44,19,machineArt.crystal,"grow")+'<path class="vapour" d="M43 14V3M60 14V3M77 14V3" stroke="#81dcff" stroke-width="2" stroke-dasharray="3 3"/>';
+ }
+ return svg(art,"0 0 120 56");
+}
+function animateProcess(id,c){
+ const cargo=$("cargo");cargo.className="cargo processing";cargo.innerHTML=processArt(id,c);
+}
+
 const descriptions={magnet:"Separa materials ferromagnètics de la resta de components.",filter:"Separa un sòlid en suspensió d'un líquid mitjançant un filtre.",sieve:"Separa partícules sòlides de diferents dimensions.",decant:"Separa components aprofitant les diferències de densitat.",distill:"Separa components aprofitant les diferències de volatilitat, mitjançant vaporització i condensació.",crystal:"Recupera un solut dissolt mitjançant la formació de cristalls."};
 function preview(id){if(locked)return;const m=machines.find(m=>m[0]===id);$("feedback").textContent=m[2]+" · "+m[3]+": "+descriptions[id];}
 function clearPreview(){if(!locked)$("feedback").textContent="Passa el ratolí per damunt d'una màquina per consultar-ne la funció.";}
@@ -67,7 +96,7 @@ let queue=[],index=0,score=0,locked=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function start(){queue=shuffle([...cases]);index=0;score=0;$("restart").hidden=true;$("tools").hidden=false;show();}
 function show(){locked=false;const c=queue[index];$("progress").textContent="Lot "+(index+1)+" / "+queue.length;$("points").textContent=score+" punts";$("target").textContent="Recupera: "+c[1];$("mixture").textContent="Mescla: "+c[0];clearPreview();$("next").hidden=false;$("next").disabled=true;$("next").textContent="Lot següent →";signal("idle","En espera");$("cargo").innerHTML=cargoArt(c);$("cargo").className="cargo";void $("cargo").offsetWidth;$("cargo").classList.add("arrive");for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=false;b.classList.remove("correct","wrong");}}
-function answer(id){if(locked)return;locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;signal(ok?"ok":"bad",ok?"Correcte":"Incorrecte");$("points").textContent=score+" punts";for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";$("next").textContent=index===queue.length-1?"Veure resultat":"Lot següent →";$("next").hidden=false;$("next").disabled=false;$("next").focus();}
+function answer(id){if(locked)return;locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;signal(ok?"ok":"bad",ok?"Correcte":"Incorrecte");$("points").textContent=score+" punts";for(const b of $("tools").querySelectorAll("button[data-id]")){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";$("next").textContent=index===queue.length-1?"Veure resultat":"Lot següent →";$("next").hidden=false;if(ok){animateProcess(id,c);$("next").disabled=true;const delay=window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:2000;setTimeout(()=>{$("next").disabled=false;$("next").focus();},delay);}else{$("next").disabled=false;$("next").focus();}}
 function finish(){signal("idle","Torn completat");$("tools").hidden=true;$("next").hidden=true;$("target").textContent="Torn completat!";$("mixture").textContent="Has encertat "+score/100+" de "+queue.length+" lots.";const saved=window.FQScores.save("recycle-factory",score);$("feedback").textContent=saved?"Puntuació final: "+score+" punts. Rècord local actualitzat si l'has superat.":"Puntuació final: "+score+" punts. No s'ha pogut desar el rècord local.";$("restart").hidden=false;$("restart").focus();}
 for(const [id,icon,name,method] of machines){const wrapper=document.createElement("div");wrapper.className="tool-slot";const b=document.createElement("button");b.type="button";b.dataset.id=id;b.title=name+" · "+method;const s=document.createElement("span");s.innerHTML=svg(machineArt[id],"0 0 32 32");s.setAttribute("aria-hidden","true");const label=document.createElement("strong");label.textContent=({magnet:"Imant",filter:"Filtre",sieve:"Garbell",decant:"Decant.",distill:"Destil.",crystal:"Cristal."})[id];const sub=document.createElement("small");sub.textContent=String(machines.findIndex(m=>m[0]===id)+1);b.append(s,label,sub);b.addEventListener("mouseenter",()=>preview(id));b.addEventListener("mouseleave",clearPreview);b.addEventListener("focus",()=>preview(id));b.addEventListener("blur",clearPreview);b.addEventListener("click",()=>answer(id));const info=document.createElement("button");info.type="button";info.className="tool-info";info.textContent="i";info.setAttribute("aria-label","Informació: "+name);info.addEventListener("click",()=>preview(id));wrapper.append(b,info);$("tools").append(wrapper);}
 $("next").addEventListener("click",()=>{index++;if(index===queue.length)finish();else{show();$("tools").querySelector("button[data-id]").focus();}});$("restart").addEventListener("click",()=>{start();$("tools").querySelector("button[data-id]").focus();});document.addEventListener("keydown",e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!locked&&/^[1-6]$/.test(e.key)){e.preventDefault();answer(machines[Number(e.key)-1][0]);}});start();
