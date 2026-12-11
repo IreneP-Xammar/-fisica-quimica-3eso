@@ -22,15 +22,49 @@ const cases=[
 ["Aigua amb sucre dissolt","Aigua","distill","homogènia","El vapor d'aigua es condensa i el sucre no es destil·la en aquestes condicions.","💧"],
 ["Dissolució aquosa saturada de sucre","Cristalls de sucre","crystal","homogènia","La cristal·lització permet recuperar el solut sòlid.","◇"],
 ["Claus de ferro i taps de suro","Claus de ferro","magnet","heterogènia","El ferro és atret per l'imant i el suro no.","🔩"],
-["Aigua amb pols de guix insoluble en suspensió","Pols de guix","filter","heterogènia","Un filtre adequat reté el sòlid suspès.","💧"],
-["Peces grans de plàstic i granets petits de plàstic","Peces grans","sieve","heterogènia","La diferència de mida permet separar els sòlids amb un garbell.","📦"]
+["Aigua amb pols de guix en suspensió","Pols de guix","filter","heterogènia","Un filtre adequat reté el sòlid suspès.","💧"],
+["Peces grans de plàstic i granets petits de sorra","Peces grans","sieve","heterogènia","La diferència de mida permet separar els sòlids amb un garbell.","📦"]
 ];
 const $=id=>document.getElementById(id);
+
+// Gràfics vectorials amb formes de píxel, reutilitzables.
+const sprites={
+ iron:'<path fill="#aabaca" d="M2 4H14V8H10V25H6V8H2Z M17 9H29V13H25V28H21V13H17Z"/>',
+ sand:'<path fill="#c69c61" d="M0 28V23H5V17H11V10H20V17H26V23H32V28Z"/><path stroke="#efd29a" stroke-width="2" d="M9 22h3m5-7h3m2 9h3"/>',
+ plastic:'<path fill="#4a9d8d" d="M11 2H21V8H25V28H7V8H11Z"/><path fill="#efb34d" d="M11 2H21V6H11Z"/><path fill="#d4e4cb" d="M7 15H25V21H7Z"/>',
+ gravel:'<path fill="#8592a4" d="M1 15L10 7L19 12L17 25H3Z M18 17L25 10L32 18V28H18Z"/>',
+ glass:'<path fill="#8bd4c1" d="M2 28L9 2L17 16L13 28Z M17 28L29 3L32 25Z"/>',
+ wood:'<path fill="#ac7846" d="M1 22L12 12L18 17L28 9L32 28H1Z"/><path stroke="#e0b47c" d="M5 24l9-7m8 6l6-8"/>',
+ cork:'<rect x="4" y="6" width="12" height="22" fill="#c69c61"/><rect x="20" y="12" width="10" height="16" fill="#aa794b"/>'
+};
+const svg=(body,view="0 0 96 40")=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" shape-rendering="crispEdges" aria-hidden="true">'+body+'</svg>';
+function cargoArt(c){
+ const n=cases.indexOf(c);
+ if([1,3,4,5,7,9,10,11,13].includes(n)){
+ let liquid='<rect x="27" y="15" width="42" height="21" fill="#399fd6"/><path stroke="#81dcff" stroke-width="2" d="M27 15H69"/>';
+ if(n===3||n===9)liquid+='<rect x="27" y="10" width="42" height="12" fill="#d4a135"/>';
+ if(n===1||n===13)liquid+='<path fill="#c69c61" d="M29 32h7v3h-7z M42 25h3v3h-3z M58 30h6v4h-6z"/>';
+ if(n===7)liquid+='<path fill="#eee9d9" d="M32 20h8v6h-8z M51 27h10v6H51z"/>';
+ return svg(liquid+'<path d="M24 3V38H72V3" fill="none" stroke="#a9c5db" stroke-width="3"/><path stroke="#d8efff" d="M30 5V13"/>');
+ }
+ const parts=({0:["iron","sand","plastic"],2:["sand","gravel"],6:["iron","wood"],8:["glass","sand"],12:["iron","cork"],14:["plastic","plastic"]})[n]||["gravel"];
+ return svg(parts.map((p,i)=>'<g transform="translate('+(8+i*26)+' 8) '+(n===14&&i===1?'scale(.6)':'')+'">'+sprites[p]+'</g>').join(""));
+}
+const machineArt={
+ magnet:'<path d="M5 4H12V21H20V4H27V24L22 29H10L5 24Z" fill="#d75c64"/><path fill="#c5d5e5" d="M5 4H12V11H5Z M20 4H27V11H20Z"/>',
+ filter:'<path fill="#9bb6cb" d="M3 4H29L19 19V29H13V19Z"/><path stroke="#34485f" stroke-width="2" d="M7 9H25M10 13H22"/>',
+ sieve:'<rect x="3" y="7" width="26" height="20" fill="#34485f" stroke="#c5d5e5" stroke-width="3"/><path stroke="#9bb6cb" d="M8 9V25M14 9V25M20 9V25M26 9V25M5 13H27M5 19H27"/>',
+ decant:'<path fill="#399fd6" d="M5 4H27V22L18 28H14L5 22Z"/><path fill="#d4a135" d="M5 4H27V12H5Z"/><path stroke="#c5d5e5" stroke-width="2" d="M5 3V22L16 29L27 22V3M16 29V32"/>',
+ distill:'<path fill="#399fd6" d="M3 16H15V29H3Z"/><path fill="none" stroke="#c5d5e5" stroke-width="3" d="M3 29V16H6V5H12V16H15V29Z M12 7H25V20"/><path fill="#399fd6" d="M20 20H30V29H20Z"/>',
+ crystal:'<path fill="#b69cff" d="M3 21L9 7L15 21L9 29Z M15 20L23 3L30 20L23 29Z"/><path stroke="#e4dcff" d="M9 7V29M23 3V29"/>'
+};
+function signal(state,label){$("signal").dataset.state=state;$("signal-text").textContent=label;}
+
 let queue=[],index=0,score=0,locked=false;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function start(){queue=shuffle([...cases]);index=0;score=0;$("restart").hidden=true;$("tools").hidden=false;show();}
-function show(){locked=false;const c=queue[index];$("progress").textContent="Lot "+(index+1)+" / "+queue.length;$("points").textContent=score+" punts";$("target").textContent="Recupera: "+c[1];$("mixture").textContent="Mescla: "+c[0];$("feedback").textContent="";$("next").hidden=true;$("cargo").textContent=c[5];$("cargo").className="cargo";void $("cargo").offsetWidth;$("cargo").classList.add("arrive");for(const b of $("tools").children){b.disabled=false;b.classList.remove("correct","wrong");}}
-function answer(id){if(locked)return;locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;$("points").textContent=score+" punts";for(const b of $("tools").children){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";$("next").textContent=index===queue.length-1?"Veure resultat":"Lot següent →";$("next").hidden=false;$("next").focus();}
-function finish(){$("tools").hidden=true;$("next").hidden=true;$("target").textContent="Torn completat!";$("mixture").textContent="Has encertat "+score/100+" de "+queue.length+" lots.";const saved=window.FQScores.save("recycle-factory",score);$("feedback").textContent=saved?"Puntuació final: "+score+" punts. Rècord local actualitzat si l'has superat.":"Puntuació final: "+score+" punts. No s'ha pogut desar el rècord local.";$("restart").hidden=false;$("restart").focus();}
-for(const [id,icon,name,method] of machines){const b=document.createElement("button");b.type="button";b.dataset.id=id;const s=document.createElement("span");s.textContent=icon;s.setAttribute("aria-hidden","true");const label=document.createElement("strong");label.textContent=name;const sub=document.createElement("small");sub.textContent=method;b.append(s,label,sub);b.addEventListener("click",()=>answer(id));$("tools").append(b);}
-$("next").addEventListener("click",()=>{index++;if(index===queue.length)finish();else{show();$("tools").firstElementChild.focus();}});$("restart").addEventListener("click",()=>{start();$("tools").firstElementChild.focus();});start();
+function show(){locked=false;const c=queue[index];$("progress").textContent="Lot "+(index+1)+" / "+queue.length;$("points").textContent=score+" punts";$("target").textContent="Recupera: "+c[1];$("mixture").textContent="Mescla: "+c[0];$("feedback").textContent="";$("next").hidden=false;$("next").disabled=true;$("next").textContent="Lot següent →";signal("idle","En espera");$("cargo").innerHTML=cargoArt(c);$("cargo").className="cargo";void $("cargo").offsetWidth;$("cargo").classList.add("arrive");for(const b of $("tools").children){b.disabled=false;b.classList.remove("correct","wrong");}}
+function answer(id){if(locked)return;locked=true;const c=queue[index];const ok=id===c[2];if(ok)score+=100;signal(ok?"ok":"bad",ok?"Correcte":"Incorrecte");$("points").textContent=score+" punts";for(const b of $("tools").children){b.disabled=true;if(b.dataset.id===c[2])b.classList.add("correct");else if(b.dataset.id===id)b.classList.add("wrong");}const name=machines.find(m=>m[0]===c[2])[2];$("feedback").textContent=(ok?"Correcte! +100 punts. ":"La màquina prevista és "+name+". ")+c[4]+" És una mescla "+c[3]+".";$("next").textContent=index===queue.length-1?"Veure resultat":"Lot següent →";$("next").hidden=false;$("next").disabled=false;$("next").focus();}
+function finish(){signal("idle","Torn completat");$("tools").hidden=true;$("next").hidden=true;$("target").textContent="Torn completat!";$("mixture").textContent="Has encertat "+score/100+" de "+queue.length+" lots.";const saved=window.FQScores.save("recycle-factory",score);$("feedback").textContent=saved?"Puntuació final: "+score+" punts. Rècord local actualitzat si l'has superat.":"Puntuació final: "+score+" punts. No s'ha pogut desar el rècord local.";$("restart").hidden=false;$("restart").focus();}
+for(const [id,icon,name,method] of machines){const b=document.createElement("button");b.type="button";b.dataset.id=id;b.title=name+" · "+method;const s=document.createElement("span");s.innerHTML=svg(machineArt[id],"0 0 32 32");s.setAttribute("aria-hidden","true");const label=document.createElement("strong");label.textContent=({magnet:"Imant",filter:"Filtre",sieve:"Garbell",decant:"Decant.",distill:"Destil.",crystal:"Cristal."})[id];const sub=document.createElement("small");sub.textContent=String(machines.findIndex(m=>m[0]===id)+1);b.append(s,label,sub);b.addEventListener("click",()=>answer(id));$("tools").append(b);}
+$("next").addEventListener("click",()=>{index++;if(index===queue.length)finish();else{show();$("tools").firstElementChild.focus();}});$("restart").addEventListener("click",()=>{start();$("tools").firstElementChild.focus();});document.addEventListener("keydown",e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!locked&&/^[1-6]$/.test(e.key)){e.preventDefault();answer(machines[Number(e.key)-1][0]);}});start();
