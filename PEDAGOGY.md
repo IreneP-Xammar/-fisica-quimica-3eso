@@ -9,3 +9,6 @@ Català estàndard central, segona persona del singular, terminologia científic
 Formulació: els tres jocs comparteixen games/formula-factory/compounds.js. Convenció didàctica acordada: ometre mono- quan correspon i simplificar els noms de compostos amb elements d'estat d'oxidació únic segons els exemples del banc (òxid de cesi, clorur de calci); conservar prefixos necessaris com diòxid de carboni. No presentar aquesta simplificació com una norma IUPAC universal. El banc de noms necessita revisió científica individual.
 
 Els rècords són locals, no una evidència fiable d'avaluació formal. No recollir dades identificatives. Validar els continguts i l'adequació curricular amb el professorat abans de publicar.
+
+## Ressaltat semàntic
+Les paraules clau dels enunciats i de la retroacció es destaquen selectivament amb groc ambre (#FFCF70) i negreta, mitjançant la classe compartida `keyword`. No es revela la resposta ni es depèn només del color. Reviseu el contrast i la llegibilitat en cada joc.
