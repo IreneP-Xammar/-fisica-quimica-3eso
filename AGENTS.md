@@ -4,6 +4,6 @@ Science Arcade és una plataforma educativa estàtica de ciències per a ESO. Ll
 
 Proposeu primer la mecànica, progressió, contingut i retroacció; demaneu validació docent de decisions curriculars. Desenvolupeu a develop o branca específica. Manteniu els jocs existents, les rutes relatives, els identificadors interns i les puntuacions locals. Reutilitzeu els recursos compartits. No fusionar a main sense autorització explícita. No afirmar que s'ha provat al navegador si només s'ha revisat el codi.
 
-Catàleg inicial: Recycle Factory (mescles), Element Beat i Redux (elements), Density Lab (densitat), Atom Builder i Redux (àtoms i configuració), Formula Factory i Redux i Formula Builder (compostos binaris), Molecule Detective (molècules). Biologia: Cell Builder (la cèl·lula, 1r ESO), amb recursos compartits a shared/cells.js. Geologia encara sense jocs.
+Catàleg inicial: Recycle Factory (mescles), Element Beat i Redux (elements), Density Lab (densitat), Atom Builder i Redux (àtoms i configuració), Formula Factory i Redux i Formula Builder (compostos binaris), Molecule Detective (molècules). Biologia: Cell Builder i Cell Builder Redux (la cèl·lula, 1r ESO), amb recursos compartits a shared/cells.js. Geologia encara sense jocs.
 
 Documenteu decisions, limitacions i proves pendents. No introduïu secrets, dades personals, serveis externs ni dependències innecessàries. Si canvia una convenció compartida, reviseu tots els jocs afectats. El professorat valida la ciència, la llengua i la publicació.
