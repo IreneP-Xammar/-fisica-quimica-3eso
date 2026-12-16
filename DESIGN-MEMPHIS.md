@@ -11,7 +11,23 @@ Branca experimental, creada a partir de main. No modifica la versió retro publi
 - Focus visible, estats seleccionats amb contorn i text, respectar prefers-reduced-motion.
 
 ## Abast del pilot
-La portada nova està a index.html, amb estil exclusiu a shared/memphis-home.css. El catàleg, les puntuacions, els identificadors i les rutes dels 13 jocs són els mateixos que a main. Les miniatures i els jocs mantenen l'aspecte retro fins que es validi la proposta de portada i es triï un joc pilot. Ajustos de ressaltat semàntic dels jocs pendents de la seva adaptació; no s'han canviat en aquest pas.
+La portada nova està a index.html, amb estil exclusiu a shared/memphis-home.css. El catàleg, les puntuacions, els identificadors i les rutes dels 13 jocs són els mateixos que a main. La portada s'ha validat amb el professorat. Atom Builder és el primer minijoc pilot: té una nova interfície i una miniatura coherent. Els altres 12 jocs i les seves miniatures mantenen l'aspecte retro fins que se'n validi l'adaptació.
 
 ## Validació
 Comprovar localment la portada en ordinador i tauleta, els filtres de disciplina/curs/contingut i els rècords. La publicació de main ha de romandre intacta, i una eventual URL de comparació requereix desplegament separat. No fusionar la branca experimental sense autorització docent.
+
+
+
+## Kit d'interfície dels jocs
+- Carregar shared/styles.css, shared/memphis-game.css i l'estil específic del joc, en aquest ordre. Afegir memphis-game i la classe de disciplina al body. El full comú experimental no s'aplica al catàleg ni als jocs retro.
+- Navegació: fletxa i text Catàleg, logotip compacte, enllaç relatiu ../../index.html. Títol clar i disciplina/curs.
+- HUD: nivell, progrés, puntuació, errors consecutius i controls de so; errors amb nombre i marques visibles, no només color.
+- Botons amb objectiu tàctil de 44 px, acció principal lila, accions secundàries neutres, focus visible, estats desactivats i retroacció amb text.
+- En fons clars, la classe keyword usa tinta ambre fosc #754700 sobre #FFF0CB, en negreta. Es conserva shared/keywords.js i la selecció original de paraules clau; no es revela la resposta.
+- Atom Builder: protons coral #EF806C, neutrons groc #F4CD69 amb contorn discontinu, electrons blau #85B9DF. Etiquetes i comptadors corresponents a les partícules, amb colors de text foscos. Els radis, les posicions, el contingut dels reptes, el nombre de nivells, els errors, els punts i les claus de rècords no han canviat. game.js és el mateix que a main.
+- Miniatures de catàleg SVG 16:9: representació de l'estat i la pantalla reals, no captures de navegador.
+
+## Proves del pilot Atom Builder
+- Prova de regressió sense dependències: node tests/atom-builder-smoke.cjs des de l'arrel del repositori. Executa el JavaScript real amb una simulació mínima del DOM: 30 encerts, tres nivells, ions, errors consecutius i reinici, finalització, rècords, partícules i preferències de so.
+- Revisió estàtica d'identificadors i rutes HTML, XML de la miniatura i contrast dels principals parells de color (4,5:1 o superior).
+- Pendent: verificació visual interactiva real en ordinador/tauleta, teclat i reproducció del so en el navegador; el navegador local de proves no estava disponible. La miniatura s'ha renderitzat i revisat separadament.
