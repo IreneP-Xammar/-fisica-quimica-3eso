@@ -1,0 +1,207 @@
+/* Corporate Memphis adapters for the eleven remaining Science Arcade games.
+   Loaded after original game CSS and the validated shared kit. Gameplay geometry,
+   dynamic ids/classes, JS and scientific assets are retained. */
+.memphis-game.bulk-game .panel {padding:clamp(12px,1.5vw,17px)}
+.bulk-game .hud {margin-bottom:10px;font-size:.86rem}
+.bulk-game .hud-stat {min-height:58px}
+.bulk-game .hud-expanded {grid-template-columns:minmax(125px,1.12fr) minmax(100px,.9fr) minmax(108px,.95fr) minmax(165px,1.2fr) minmax(84px,.75fr)}
+.bulk-game .hud-special {flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap}
+.bulk-game .hud-special label {display:flex;align-items:center;gap:5px;font-weight:650;font-size:.78rem}
+.bulk-game .hud-special input[type=checkbox] {accent-color:var(--purple)}
+.bulk-game .hud #errors {color:var(--ink)}
+.bulk-game .hud #errors i {margin:0}
+.bulk-game .hud #errors .led {width:15px;height:15px;margin:0;border:1px solid #A6AAB5;border-radius:5px;background:white}
+.bulk-game .hud #errors .led.bad {background:var(--orange);border-color:#993A35;position:relative}
+.bulk-game .hud #errors .led.bad::after {content:"×";display:grid;place-items:center;position:absolute;inset:0;color:#752D29;line-height:1;font-weight:800}
+.bulk-game.game-cell-builder #errors::after,.bulk-game.game-cell-builder-redux #errors::after {content:"0/3"}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #errors:has(.led.bad)::after {content:"1/3"}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #errors:has(.led.bad ~ .led.bad)::after {content:"2/3"}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #errors:has(.led.bad ~ .led.bad ~ .led.bad)::after {content:"3/3"}
+.bulk-game #feedback {margin:9px 0;min-height:42px}
+.bulk-game #feedback .good {color:var(--good-ink)}
+.bulk-game #feedback .bad {color:var(--bad-ink)}
+.bulk-game button:disabled {opacity:1}
+.bulk-game button.primary:not(:disabled) {background:var(--purple);border-color:var(--purple);color:white;box-shadow:0 3px 0 #42337E}
+.bulk-game button.primary:not(:disabled):hover {background:#5846AA}
+.bulk-game button.primary:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4;box-shadow:none}
+.bulk-game #next:not(.primary):not(:disabled) {background:white;color:var(--purple);border-color:var(--purple)}
+.bulk-game #next:disabled,.bulk-game #restart:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4}
+.bulk-game .actions {margin-top:8px;font-size:.9rem}
+.bulk-game .actions small,.bulk-game .panel>small,.bulk-game footer {color:var(--muted)}
+.bulk-game .panel>small {display:block;margin-top:8px;font-size:.78rem;line-height:1.35}
+.bulk-game .panel>h2 {margin:10px 0;font-size:1.15rem}
+.bulk-game .panel h3 {color:var(--ink)}
+.bulk-game .eyebrow {color:var(--discipline-dark);font-family:var(--body);font-size:.77rem;letter-spacing:.04em}
+.bulk-game [hidden] {display:none!important}
+@media(max-width:850px) {.bulk-game .hud-expanded {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px) {.bulk-game .actions {justify-content:stretch}.bulk-game .actions>* {width:100%}}
+
+/* Recycle Factory · a warm lavender workshop. Preserve all cargo sprites,
+   positions, moving rollers, processing animations and tool info controls. */
+.game-recycle-factory .recycle-hud {display:grid;grid-template-columns:minmax(135px,1.2fr) minmax(95px,.8fr) minmax(140px,1fr) minmax(130px,1fr);gap:10px;align-items:stretch;color:var(--ink)}
+.game-recycle-factory .level-strip {margin:0;color:var(--ink);font:inherit}
+.game-recycle-factory .level-strip small {color:var(--muted);font-size:.76rem}
+.game-recycle-factory #signal {min-width:0;font:700 .78rem/1.3 var(--body);gap:6px;flex-wrap:wrap;color:var(--ink)}
+.game-recycle-factory #signal i {border:1.5px solid #9FA5B4;background:white;width:16px;height:16px}
+.game-recycle-factory #signal i:nth-child(2) {background:white}
+.game-recycle-factory #signal[data-state=ok] i:first-child {background:#86C5A3;border-color:#216747;box-shadow:none}
+.game-recycle-factory #signal[data-state=bad] i:nth-child(2) {background:#EF806C;border-color:#993A35;box-shadow:none}
+.game-recycle-factory .factory {background:repeating-linear-gradient(90deg,#F0EBF8 0 78px,#D8CDEE 78px 82px,#F7F1FF 82px 90px);border:1.5px solid #B5A0E5;border-radius:15px}
+.game-recycle-factory .pipes {background:#A8BCD2;border-color:#75859E}
+.game-recycle-factory .machine {background:#B5A0E5;color:#29334E;border:2px solid #6555BE;border-radius:0 0 10px 10px;font:800 .76rem/1.2 var(--body)}
+.game-recycle-factory .belt {border-color:#8375AA;background:radial-gradient(circle,#6555BE 0 4px,#D4C9EE 5px 8px,transparent 9px) 0 0/24px 18px,#E1D8EE}
+.game-recycle-factory .cargo svg {image-rendering:auto}
+.game-recycle-factory .order {padding:9px 12px;border-left:5px solid var(--discipline);border-radius:11px;background:#F7F1FF}
+.game-recycle-factory .order h2 {color:var(--ink);font-size:1.17rem}
+.game-recycle-factory .tools {gap:8px}
+.game-recycle-factory .tool-slot {width:100%;max-width:145px}
+.game-recycle-factory .tools .tool-slot>button[data-id] {width:100%;min-height:84px;aspect-ratio:auto;padding:8px 4px 5px;background:#FFF;border:2px solid #D9D4CC;font-size:.75rem;border-radius:13px}
+.game-recycle-factory .tools .tool-slot>button[data-id]:not(:disabled):hover {background:#EFEBF9;border-color:#6555BE}
+.game-recycle-factory .tools .tool-slot>button[data-id].correct {background:#E4F4E9;border-color:#3D9466;color:#205D3F}
+.game-recycle-factory .tools .tool-slot>button[data-id].wrong {background:#FFE9E6;border-color:#EF806C;color:#993A35}
+.game-recycle-factory .tools .tool-slot>button[data-id]:disabled:not(.correct):not(.wrong) {background:#F2EFEA;color:#777A84;opacity:.8}
+.game-recycle-factory .tools .tool-info {background:#EFEBF9;color:#58439D;border:1px solid #B5A0E5;border-radius:50%;font:800 .75rem/1 var(--body)}
+.game-recycle-factory .tools .tool-info:hover {background:#B5A0E5;color:var(--ink)}
+.game-recycle-factory footer {padding:10px 20px;border-color:var(--outline)}
+@media(max-width:720px) {.game-recycle-factory .recycle-hud {grid-template-columns:repeat(2,minmax(0,1fr))}.game-recycle-factory .tools {grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Element Beat and Redux · cues are still located at exactly the original
+   percentages in the lanes. The keyboard and timing code are unchanged. */
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #field {
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#CEC4E6 calc(25% - 1px),#CEC4E6 25%),#F2EDF9;
+  border:1px solid #CBBCE5;border-radius:15px;
+}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .green {background:#86C5A355;border-color:#378254;color:#205D3F}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .red {border-color:#B34640;color:#993A35}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .green span,
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .red span {font:800 .62rem/1 var(--body);background:#F2EDF9;padding:2px 4px;border-radius:3px}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .note {background:#B5A0E5;border:2px solid #6555BE;color:var(--ink);border-radius:9px;font-family:var(--heading);box-shadow:0 2px 0 #6555BE}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) .note.ready {background:#86C5A3;border-color:#378254;box-shadow:0 2px 0 #378254;color:#205D3F}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #overlay {background:rgba(250,246,238,.96);color:var(--ink)}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #message {font-size:clamp(1.05rem,2.4vw,1.55rem);max-width:42ch}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #keys button {background:white;color:var(--purple);border:2px solid #B5A0E5;border-radius:13px;font-family:var(--heading)}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #keys button small {color:var(--muted);font-family:var(--body)}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #keys button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #keys button.hit {background:#E4F4E9;color:#205D3F;border-color:#378254}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #keys button.wrong {background:#FFE9E6;color:#993A35;border-color:#B34640}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #error-leds {gap:2px}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #error-leds i {width:11px;height:15px}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #error-count {font:750 .8rem/1.2 var(--body);color:var(--ink)}
+.bulk-game:is(.game-element-beat,.game-element-beat-redux) #misses {font-size:.76rem;color:var(--muted)}
+
+/* Density Lab · keep the physical simulation and liquid-specific colours. */
+.game-density-lab .lab {gap:14px;margin:12px 0}
+.game-density-lab #tank {background:#ECF6FC;border:1px solid #BBD9EC;border-radius:16px}
+.game-density-lab #tank>path {stroke:#507E9F}
+.game-density-lab #liquidLabel {fill:#29334E;stroke:#FAF6EE;stroke-width:3px;paint-order:stroke;stroke-linejoin:round;font-weight:750}
+.game-density-lab .datum {background:#F1F8FD;border:1px solid #BBD9EC;border-radius:13px;padding:10px 14px;color:var(--ink)}
+.game-density-lab .datum strong {color:#285C82}
+.game-density-lab #question {display:block;margin:10px 0;font-size:1.12rem}
+.game-density-lab #choices {flex-wrap:wrap}
+.game-density-lab #choices button {min-width:120px;background:#E8F3FB;border-color:#85B9DF;color:#29334E}
+.game-density-lab #choices button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4}
+@media(max-width:650px){.game-density-lab .lab {grid-template-columns:1fr}}
+
+/* Formula Factory · keep the 18-column oxidation-state table intact. */
+.game-formula-factory .order {background:#F7F1FF;border:1px solid #DFD2F2;border-radius:13px;padding:7px;margin:8px 0}
+.game-formula-factory .order strong {color:var(--purple);font-weight:800}
+.game-formula-factory .periodic-scroll {overflow-x:auto;padding:3px;scroll-padding:4px}
+.game-formula-factory #periodic {min-width:755px;grid-template-rows:repeat(6,44px);gap:3px}
+.game-formula-factory .element {background:white;color:var(--ink);border:1px solid #B5A0E5;border-radius:6px;padding:2px;box-shadow:none;min-height:44px}
+.game-formula-factory .element:not(:disabled):hover {background:#EFEBF9;border-color:#6555BE}
+.game-formula-factory .element[aria-pressed=true] {background:#D8CDEE;border:2px solid #6555BE;color:var(--ink);outline-offset:1px}
+.game-formula-factory .element:disabled:not([aria-pressed=true]) {background:#F2EFEA;color:#777A84}
+.game-formula-factory .positive {color:#285C82;font-weight:750}
+.game-formula-factory .negative {color:#216747;font-weight:750}
+.game-formula-factory .element[aria-pressed=true] span {color:var(--ink)}
+.game-formula-factory .legend {color:var(--muted);margin:3px 0}
+.game-formula-factory .build {gap:12px;margin:8px 0}
+.game-formula-factory .slot,.game-formula-factory .formula {background:#F7F1FF;border:1px solid #DFD2F2;border-radius:12px;padding:6px 10px}
+.game-formula-factory .slot strong,.game-formula-factory .formula strong {color:var(--purple)}
+.game-formula-factory .slot button {width:44px;padding:2px;font-size:1.15rem}
+.game-formula-factory .slot button:disabled {background:#F2EFEA;color:#777A84}
+.game-formula-factory .formula {min-width:150px;padding:8px 16px}
+@media(max-width:750px){.game-formula-factory .panel {overflow-x:visible}}
+
+/* Formula Factory Redux and Formula Builder · matching challenge cards. */
+.bulk-game:is(.game-formula-factory-redux,.game-formula-builder) .question {background:#F7F1FF;border:1px solid #DFD2F2;border-radius:16px;padding:10px;margin:10px 0}
+.bulk-game:is(.game-formula-factory-redux,.game-formula-builder) .question strong {color:var(--purple);font-family:var(--heading);font-weight:850}
+.bulk-game:is(.game-formula-factory-redux,.game-formula-builder) .question span {color:var(--discipline-dark)}
+.bulk-game:is(.game-formula-factory-redux,.game-formula-builder) .question .keyword {color:var(--keyword-ink)}
+.game-formula-factory-redux .option {background:white;border:2px solid #B5A0E5;border-radius:14px;color:var(--ink)}
+.game-formula-factory-redux .option small {color:var(--discipline-dark)}
+.game-formula-factory-redux .option:disabled {background:#F2EFEA;color:#777A84}
+.game-formula-factory-redux .option.correct {background:#E4F4E9;border-color:#3D9466;color:#205D3F}
+.game-formula-factory-redux .option.wrong {background:#FFE9E6;border-color:#EF806C;color:#993A35}
+.game-formula-builder .tray {background:#F7F1FF;border:2px dashed #AC99D4;border-radius:14px;min-height:66px}
+.game-formula-builder .tray.over {background:#EFEBF9;border-color:#6555BE}
+.game-formula-builder .piece {background:#E1D8F4;border:2px solid #B5A0E5;color:#29334E;padding:7px 13px;border-radius:11px;font-weight:800;min-height:44px;cursor:grab}
+.game-formula-builder .piece:not(:disabled):hover {background:#B5A0E5;border-color:#6555BE}
+.game-formula-builder .piece:disabled {background:#F2EFEA;color:#777A84}
+.game-formula-builder #preview {color:var(--purple);font-weight:800;margin:3px 0}
+
+/* Molecule Detective · preserve standard atom colours and movement model. */
+.game-molecule-detective .mission {background:#F7F1FF;border:1px solid #DFD2F2;border-radius:12px;padding:8px 12px}
+.game-molecule-detective .mission strong {color:var(--ink)}
+.game-molecule-detective #count {color:var(--discipline-dark);font-weight:800}
+.game-molecule-detective #field {background:#F2EDF9;border:1px solid #B5A0E5;border-radius:14px}
+.game-molecule-detective .particle:focus-visible .ring {stroke:#49328B;stroke-width:3}
+.game-molecule-detective .particle.found .ring {stroke:#28794F;stroke-width:3}
+.game-molecule-detective .particle.wrong .ring {stroke:#B34640;stroke-width:3;stroke-dasharray:4 2}
+.game-molecule-detective #legend {color:var(--ink);font-size:.79rem}
+.game-molecule-detective #legend i {border-color:#77839A}
+
+/* Cell Builder variants · retain organelle artwork/placement and belt physics,
+   with pale biological backgrounds and strengthened scientific outlines. */
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model {border-radius:10px}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model>[fill="#171f35"] {fill:#F0F6F1;stroke:#537B66}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model>[fill="#23465a"] {fill:#CDE9D8;stroke:#537B66}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model>[stroke="#70df91"] {stroke:#39805B}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model>[stroke="#a9ce79"] {stroke:#7CA557}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) #model>[stroke="#8296ad"] {stroke:#74859D}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) :is(#model,#pieces,#piece) svg [stroke="#70df91"] {stroke:#39805B}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) :is(#model,#pieces,#piece) svg [stroke="#a9ce79"] {stroke:#7CA557}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) :is(#model,#pieces,#piece) svg [stroke="#b69cff"] {stroke:#8061B9}
+.bulk-game:is(.game-cell-builder,.game-cell-builder-redux) :is(#model,#pieces,#piece) svg [stroke="#f08cb5"] {stroke:#B75082}
+.game-cell-builder #model>circle[stroke="#fff"] {stroke:#49328B}
+.game-cell-builder #drop {background:#F1F8F3;border:2px dashed #73AE90;border-radius:16px;padding:6px}
+.game-cell-builder #count,.game-cell-builder-redux #count {font-weight:800;color:#216747;display:block;margin:4px 0}
+.game-cell-builder #pieces {gap:7px}
+.game-cell-builder #pieces button {min-height:54px;background:white;border:1.5px solid #86C5A3;border-radius:11px;font-size:.8rem;color:var(--ink);overflow-wrap:anywhere;cursor:grab}
+.game-cell-builder #pieces button[aria-pressed=true] {background:#CDE9D8;color:#205D3F;border:2px solid #39805B}
+.game-cell-builder #pieces button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4;opacity:.7;cursor:default}
+.game-cell-builder #prompt {font-size:.98rem;line-height:1.3}
+.game-cell-builder-redux .cell,.game-cell-builder-redux .factory {background:#F1F8F3;border:1px solid #B8DCC6;border-radius:16px}
+.game-cell-builder-redux #belt {background:repeating-linear-gradient(90deg,#DDECE2 0 22px,#A9CCB4 22px 26px);border-block:6px solid #699F80;border-radius:11px}
+.game-cell-builder-redux #piece {background:white;border:2px solid #39805B;border-radius:11px;color:var(--ink);box-shadow:0 3px 0 #9AC6AA}
+.game-cell-builder-redux .limit {background:#B34640}
+.game-cell-builder-redux #time {height:10px;accent-color:#39805B}
+.game-cell-builder-redux .choices #accept {background:#CDE9D8;border-color:#39805B;color:#205D3F}
+.game-cell-builder-redux .choices #reject {background:#FFE9E6;border-color:#EF806C;color:#993A35}
+.game-cell-builder-redux .choices button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4}
+
+/* Mohs Lab · larger instrument targets, visible drag/scratch/selection states. */
+.game-mohs-lab .lab {gap:10px}
+.game-mohs-lab .lab>section {background:#FFF7EE;border:1px solid #EAC9AF;border-radius:15px;padding:11px}
+.game-mohs-lab .lab h3 {font-size:.97rem}
+.game-mohs-lab .lab button {background:white;color:var(--ink);border:1.5px solid #D9B598;border-radius:9px;min-height:44px}
+.game-mohs-lab .lab button[aria-pressed=true] {background:#FBE0C9;border:2px solid #A35D39;color:#29334E}
+.game-mohs-lab .lab button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4}
+.game-mohs-lab #samples button.rubbing {outline:3px dashed #A35D39;outline-offset:-3px}
+.game-mohs-lab #samples svg ellipse {fill:#E5D6C6}
+.game-mohs-lab #samples svg path[stroke="#e5e9f0"] {stroke:#53617C}
+.game-mohs-lab #samples .scratch {stroke:#744E2F}
+.game-mohs-lab :is(#tools,#refs) .marked {box-shadow:inset 0 -3px #B34640}
+.game-mohs-lab :is(#tools,#refs,.drag-tool) .tool-scratch {stroke:#993A35}
+.game-mohs-lab #refs {grid-template-columns:repeat(5,minmax(0,1fr))}
+.game-mohs-lab #refs button {font-size:.68rem;line-height:1.1;padding:3px}
+.game-mohs-lab #log {background:white;border:1px solid #EAC9AF;border-radius:9px;padding:4px}
+.game-mohs-lab #log div {border-bottom:1px solid #EAC9AF}
+.game-mohs-lab #scale,.game-mohs-lab #budget {color:#67462E}
+.game-mohs-lab select {background:white;color:var(--ink);border:2px solid #D9B598;border-radius:9px;min-height:44px;padding:6px 9px}
+.game-mohs-lab .drag-tool {filter:drop-shadow(2px 3px 3px #75553A80)}
+.game-mohs-lab #result {min-height:44px;background:white;border:1px solid #EAC9AF;border-radius:9px;margin:7px 0}
+@media(max-width:600px){.game-mohs-lab .lab {grid-template-columns:1fr}.game-mohs-lab .lab>section:last-child {grid-column:auto}.game-mohs-lab #refs {grid-template-columns:repeat(3,minmax(0,1fr))}}
+.game-recycle-factory .level-strip progress {flex:none}
+.game-mohs-lab #samples .scratch {stroke-width:3}
+@media(max-width:850px) {.bulk-game .hud-expanded .hud-special {grid-column:1/-1}}

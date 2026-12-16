@@ -11,7 +11,7 @@ Branca experimental, creada a partir de main. No modifica la versió retro publi
 - Focus visible, estats seleccionats amb contorn i text, respectar prefers-reduced-motion.
 
 ## Abast del pilot
-La portada nova està a index.html, amb estil exclusiu a shared/memphis-home.css. El catàleg, les puntuacions, els identificadors i les rutes dels 13 jocs són els mateixos que a main. La portada s'ha validat amb el professorat. Atom Builder és el primer minijoc pilot i el professorat n'ha confirmat el funcionament. Atom Builder Redux és el segon: tots dos tenen una nova interfície i una miniatura coherent. Els altres 11 jocs i les seves miniatures mantenen l'aspecte retro fins que se'n validi l'adaptació.
+La portada nova està a index.html, amb estil exclusiu a shared/memphis-home.css. El catàleg, les puntuacions, els identificadors i les rutes dels 13 jocs són els mateixos que a main. La portada s'ha validat amb el professorat. Atom Builder i Atom Builder Redux són els pilots validats pel professorat. Tots 13 minijocs del catàleg tenen ara l'adaptació Corporate Memphis i miniatures coherents. La branca main conserva la versió retro i develop no es modifica.
 
 ## Validació
 Comprovar localment la portada en ordinador i tauleta, els filtres de disciplina/curs/contingut i els rècords. La publicació de main ha de romandre intacta, i una eventual URL de comparació requereix desplegament separat. No fusionar la branca experimental sense autorització docent.
@@ -40,3 +40,13 @@ Comprovar localment la portada en ordinador i tauleta, els filtres de disciplina
 - Els 36 controls d'espín, els subnivells 4s, 3d i 4p, l'ordre de les files, les regles de validació (inclosa la regla de Hund), els tres nivells, els errors i les puntuacions són els originals. game.js no s'ha modificat.
 - Prova de regressió: node tests/atom-builder-redux-smoke.cjs des de l'arrel del repositori. Executa el JavaScript real amb una simulació mínima del DOM: 36 controls, subnivells addicionals, resposta incorrecta per Hund, 30 encerts, ions, errors, reinici, rècords i preferències de so.
 - Revisió estàtica de rutes, IDs, miniatura SVG i contrast de text i fletxes. Els principals parells superen 4,5:1. Pendent de validació visual i interactiva del professorat al navegador; la miniatura no és una captura de pantalla.
+
+
+
+## Adaptació dels onze jocs restants
+- La resta de jocs conserva shared/styles.css i els seus estils de geometria, i carrega el kit comú shared/memphis-game.css i shared/memphis-remaining.css per aplicar les adaptacions visuals. Tots els identificadors i l'ordre dels scripts originals s'han conservat; només s'ha afegit una destinació main a l'enllaç de salt al contingut. No s'ha modificat cap game.js, el catàleg, els bancs de compostos, les dades cel·lulars, el so, les puntuacions ni el ressaltat semàntic.
+- Recycle Factory: taller lila, senyal de lot, màquines i animacions de separació originals. Element Beat i Redux: carrils, franja d'encert i límit en colors contrastats; posicions originals. Density Lab: panells blaus i informació dels líquids amb text més contrastat.
+- Formula Factory i Redux, Formula Builder: taula periòdica de 18 columnes amb desplaçament del contenidor a pantalles estretes, estats d'oxidació positius/negatius contrastats, opcions i safates de peces. Es mantenen els gestos, els controls i la nomenclatura validada.
+- Molecule Detective: fons clar lila, colors científics de les molècules intactes, anells de selecció contrastats. Cell Builder i Redux: fons verd suau, contorns científics més visibles, peces i cintes amb les posicions, els gestos i la temporització originals. Mohs Lab: espais de mostra, instruments i quadern amb taronges suaus, ratlles i selecció visibles.
+- Les onze miniatures s'han adaptat a partir de les representacions existents, redibuixant la paleta i l'emmarcat de la interfície però preservant els models i la composició general. Són miniatures SVG, no captures de pantalla.
+- Proves: node tests/memphis-layout-smoke.cjs des de l'arrel del repositori revisa els 13 jocs, controls, rutes, sintaxi de JavaScript i miniatures. Revisió addicional abans de publicar: tots els IDs originals i l'ordre dels scripts dels onze jocs coincideixen amb la versió anterior; els onze SVG s'han renderitzat i inspeccionat. La verificació interactiva real en ordinador/tauleta és necessària (especialment arrossegament, ritme i so) perquè no hi havia navegador local disponible.
