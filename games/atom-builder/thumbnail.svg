@@ -1,1 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" fill="#101426"/><rect x="18" y="18" width="604" height="324" fill="#222c46" stroke="#66769a" stroke-width="3"/><g fill="#101426" stroke="#66769a"><rect x="35" y="65" width="155" height="220"/><rect x="450" y="65" width="155" height="65"/><rect x="450" y="142" width="155" height="65"/><rect x="450" y="219" width="155" height="65"/></g><g font-family="monospace" fill="#39e7ff"><text x="88" y="190" font-size="75" font-weight="bold">O</text><text x="58" y="140" font-size="22" fill="#ffb347">16</text><text x="70" y="203" font-size="22" fill="#ffb347">8</text><text x="145" y="140" font-size="22" fill="#ffb347">0</text><text x="460" y="104" fill="#ff626e" font-size="19">−  8  +</text><text x="460" y="181" fill="#a8b6ce" font-size="19">−  8  +</text><text x="460" y="258" font-size="19">−  8  +</text></g><g fill="none" stroke="#66769a" stroke-dasharray="4 4"><circle cx="320" cy="175" r="45"/><circle cx="320" cy="175" r="78"/><circle cx="320" cy="175" r="110"/></g><g fill="#39e7ff"><circle cx="320" cy="130" r="6"/><circle cx="320" cy="220" r="6"/><circle cx="320" cy="97" r="6"/><circle cx="398" cy="175" r="6"/><circle cx="242" cy="175" r="6"/><circle cx="320" cy="253" r="6"/></g><g fill="#ff626e"><circle cx="311" cy="168" r="8"/><circle cx="330" cy="182" r="8"/><circle cx="312" cy="187" r="8"/></g><g fill="#a8b6ce"><circle cx="328" cy="163" r="8"/><circle cx="320" cy="176" r="8"/></g><rect x="390" y="300" width="215" height="25" fill="#39e7ff"/><text x="497" y="318" text-anchor="middle" font-family="monospace" font-size="13" fill="#101426">COMPROVA L’ÀTOM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title"><title id="title">Atom Builder — disseny Corporate Memphis</title>
+<rect width="640" height="360" fill="#FAF6EE"/>
+<g font-family="system-ui,sans-serif" fill="#29334E">
+<rect x="15" y="12" width="82" height="23" rx="6" fill="white" stroke="#29334E"/>
+<path d="M30 23H21m5-5-5 5 5 5" stroke="#29334E" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="27" font-size="10" font-weight="750">Catàleg</text>
+<text x="625" y="27" text-anchor="end" font-size="12" font-weight="800">Science <tspan fill="#6555BE">Arcade</tspan></text>
+<text x="15" y="60" font-size="23" font-weight="850">Atom Builder</text>
+<rect x="516" y="44" width="109" height="20" rx="10" fill="#B5A0E5"/>
+<text x="570.5" y="58" text-anchor="middle" font-size="9.5" font-weight="750">Química · 3r ESO</text>
+<rect x="15" y="73" width="610" height="275" rx="15" fill="#E8E2D9"/>
+<rect x="15" y="73" width="610" height="272" rx="15" fill="white" stroke="#D9D4CC"/>
+<rect x="26" y="84" width="151" height="31" rx="7" fill="#FAF6EE" stroke="#D9D4CC"/>
+<rect x="184" y="84" width="125" height="31" rx="7" fill="#FAF6EE" stroke="#D9D4CC"/>
+<rect x="316" y="84" width="125" height="31" rx="7" fill="#FAF6EE" stroke="#D9D4CC"/>
+<rect x="448" y="84" width="166" height="31" rx="7" fill="#FAF6EE" stroke="#D9D4CC"/>
+<text x="34" y="97" font-size="10" font-weight="800">Nivell 1/3</text>
+<rect x="34" y="103" width="135" height="4" rx="2" fill="#E1DBEC"/>
+<text x="192" y="95" font-size="8" fill="#4F5A70">Puntuació</text><text x="192" y="107" font-size="10" font-weight="800">0 punts</text>
+<text x="324" y="95" font-size="8" fill="#4F5A70">Errors consecutius</text>
+<rect x="325" y="100" width="8" height="8" rx="2" fill="#FFF" stroke="#A6AAB5"/>
+<rect x="336" y="100" width="8" height="8" rx="2" fill="#FFF" stroke="#A6AAB5"/>
+<rect x="347" y="100" width="8" height="8" rx="2" fill="#FFF" stroke="#A6AAB5"/>
+<text x="362" y="108" font-size="9" font-weight="750">0/3</text>
+<rect x="455" y="90" width="49" height="19" rx="5" fill="#FFF" stroke="#D9D4CC"/><text x="479.5" y="103" text-anchor="middle" font-size="8" font-weight="750">So: OFF</text>
+<text x="512" y="102" font-size="8">Volum</text><path d="M542 99H604" stroke="#D9D4CC" stroke-width="3" stroke-linecap="round"/><circle cx="566" cy="99" r="4" fill="#6555BE"/>
+<rect x="26" y="122" width="166" height="164" rx="10" fill="#F7F1FF" stroke="#DFD2F2"/>
+<text x="109" y="137" text-anchor="middle" font-size="11.5" font-weight="800">Construeix aquest</text>
+<text x="109" y="151" text-anchor="middle" font-size="11.5" font-weight="800">àtom o ió</text>
+<rect x="43" y="160" width="132" height="61" rx="9" fill="#FFF" stroke="#E1D8EE"/>
+<text x="73" y="181" font-size="14" font-weight="800" text-anchor="end" fill="#754700">16</text>
+<text x="73" y="207" font-size="14" font-weight="800" text-anchor="end" fill="#754700">8</text>
+<text x="109" y="209" font-size="49" font-weight="850" text-anchor="middle" fill="#6555BE">O</text>
+<text x="137" y="181" font-size="14" font-weight="800" fill="#754700">0</text>
+<rect x="81" y="227" width="56" height="16" rx="4" fill="#FFF0CB"/>
+<text x="109" y="239" font-size="12" text-anchor="middle" font-weight="800" fill="#754700">Oxigen</text>
+<text x="39" y="259" font-size="8.5">Nombre màssic (A): <tspan fill="#754700" font-weight="800">16</tspan> ·</text>
+<text x="39" y="271" font-size="8.5">Nombre atòmic (Z): <tspan fill="#754700" font-weight="800">8</tspan> · Càrrega: <tspan fill="#754700" font-weight="800">0</tspan></text>
+<rect x="200" y="122" width="229" height="164" rx="10" fill="#FBFAFE" stroke="#E1D8EE"/>
+<text x="211" y="137" font-size="11" font-weight="800">El teu model</text>
+<g transform="translate(314.5 210) scale(.48) translate(-150 -150)">
+<g fill="none" stroke="#8F84A9" stroke-width="1.5" stroke-dasharray="4 4">
+<circle cx="150" cy="150" r="65"/>
+<circle cx="150" cy="150" r="101"/>
+<circle cx="150" cy="150" r="137"/>
+</g><circle cx="150" cy="150" r="48" fill="#EEE8FA" stroke="#8F84A9" stroke-width="1.5"/>
+<circle cx="150.00" cy="150.00" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="145.21" cy="154.39" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="150.80" cy="140.84" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="156.85" cy="158.93" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="137.20" cy="147.74" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="162.26" cy="142.20" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="145.87" cy="165.38" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="142.07" cy="134.74" r="5.5" fill="#EF806C" stroke="#84352B" stroke-width="1.3"/>
+<circle cx="167.27" cy="156.31" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="131.98" cy="157.44" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="158.71" cy="131.38" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="156.45" cy="170.57" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="130.52" cy="138.71" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="172.89" cy="144.97" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="136.01" cy="169.90" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="146.76" cy="125.03" r="5.5" fill="#F4CD69" stroke="#695123" stroke-width="1.3" stroke-dasharray="1.6 1.15"/>
+<circle cx="150.00" cy="85.00" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="150.00" cy="215.00" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="150.00" cy="49.00" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="221.42" cy="78.58" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="251.00" cy="150.00" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="221.42" cy="221.42" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="150.00" cy="251.00" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+<circle cx="78.58" cy="221.42" r="6" fill="#85B9DF" stroke="#245D88" stroke-width="1.5"/>
+</g><rect x="437" y="122" width="177" height="164" rx="10" fill="white" stroke="#D9D4CC"/><text x="448" y="137" font-size="11" font-weight="800">Partícules</text>
+<rect x="448" y="144" width="155" height="40" rx="6" fill="#FCEBE7" stroke="#D9D4CC"/><circle cx="457" cy="153" r="3.5" fill="#EF806C" stroke="#903B30"/><text x="465" y="156" font-size="9" font-weight="800" fill="#903B30">Protons</text><rect x="455" y="161" width="25" height="18" rx="4" fill="white" stroke="#EF806C"/><rect x="571" y="161" width="25" height="18" rx="4" fill="white" stroke="#EF806C"/><g fill="#903B30" font-weight="800" text-anchor="middle"><text x="467.5" y="175" font-size="12">−</text><text x="525.5" y="175" font-size="15">8</text><text x="583.5" y="175" font-size="12">+</text></g>
+<rect x="448" y="188" width="155" height="40" rx="6" fill="#FFF5D9" stroke="#D9D4CC"/><circle cx="457" cy="197" r="3.5" fill="#F4CD69" stroke="#6C4C00" stroke-dasharray="1 1"/><text x="465" y="200" font-size="9" font-weight="800" fill="#6C4C00">Neutrons</text><rect x="455" y="205" width="25" height="18" rx="4" fill="white" stroke="#F4CD69"/><rect x="571" y="205" width="25" height="18" rx="4" fill="white" stroke="#F4CD69"/><g fill="#6C4C00" font-weight="800" text-anchor="middle"><text x="467.5" y="219" font-size="12">−</text><text x="525.5" y="219" font-size="15">8</text><text x="583.5" y="219" font-size="12">+</text></g>
+<rect x="448" y="232" width="155" height="40" rx="6" fill="#E8F3FB" stroke="#D9D4CC"/><circle cx="457" cy="241" r="3.5" fill="#85B9DF" stroke="#285C82"/><text x="465" y="244" font-size="9" font-weight="800" fill="#285C82">Electrons</text><rect x="455" y="249" width="25" height="18" rx="4" fill="white" stroke="#85B9DF"/><rect x="571" y="249" width="25" height="18" rx="4" fill="white" stroke="#85B9DF"/><g fill="#285C82" font-weight="800" text-anchor="middle"><text x="467.5" y="263" font-size="12">−</text><text x="525.5" y="263" font-size="15">8</text><text x="583.5" y="263" font-size="12">+</text></g>
+<rect x="26" y="292" width="588" height="19" rx="5" fill="#FAF6EE" stroke="#D9D4CC"/>
+<rect x="26" y="292" width="3" height="19" rx="1.5" fill="#B5A0E5"/>
+<text x="34" y="305" font-size="8.5">Afegeix les partícules i comprova el model. Pots rectificar sense penalització.</text>
+<rect x="26" y="317" width="88" height="17" rx="5" fill="#FFF" stroke="#D9D4CC"/><text x="70" y="329" text-anchor="middle" font-size="8.5" font-weight="750">Buida el model</text>
+<rect x="401" y="317" width="111" height="17" rx="5" fill="#6555BE"/><text x="456.5" y="329" text-anchor="middle" fill="white" font-size="8.5" font-weight="750">Comprova l’àtom</text>
+<rect x="519" y="317" width="95" height="17" rx="5" fill="#F2EFEA" stroke="#DEDAD4"/><text x="566.5" y="329" text-anchor="middle" fill="#777A84" font-size="8.5">Següent àtom →</text>
+<text x="26" y="341" font-size="6.6" fill="#4F5A70">Model simplificat: les capes no representen òrbites reals ni distàncies a escala.</text>
+</g></svg>
