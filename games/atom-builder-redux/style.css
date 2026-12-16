@@ -1,1 +1,98 @@
-header{padding:8px 20px}main{max-width:1080px;padding:4px 20px}h1{font-size:2rem;margin:4px 0 10px}.panel{padding:14px}.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85rem}.hud progress{width:90px;accent-color:var(--cyan)}.hud button{padding:4px 8px}.hud input{width:75px}#errors{display:flex;gap:4px;align-items:center}#errors i{width:12px;height:15px;background:#492b32;border:1px solid #66769a}#errors i.on{background:#ff5151}.lab{display:grid;grid-template-columns: minmax(150px,1fr) minmax(0,3fr);gap:16px;align-items:center;margin:12px 0}.target{background:var(--bg);border:1px solid #66769a;padding:12px;text-align:center}.notation{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr 1fr;align-items:center;max-width:190px;margin:8px auto;font:700 1.4rem monospace;color:var(--orange)}#mass{grid-area:1/1;text-align:right}#atomic{grid-area:2/1;text-align:right}#symbol{grid-area:1/2/3/3;font-size:4rem;color:var(--cyan);padding:0 6px}#charge{grid-area:1/3;text-align:left}#data{font-size:.85rem}.shell{display:flex;align-items:center;gap:10px;border-bottom:1px solid #465575;padding:6px 0;flex-wrap:wrap}.sub{display:flex;align-items:center;gap:3px}.sub b{color:#ffcc32;margin-right:3px}.orb{display:flex;border:1px solid #66769a;background:var(--bg)}.orb button{padding:3px 1px;border:0;background:transparent;color:#ffcc32;line-height:0;min-width:20px}.orb button svg{width:18px;height:30px}.orb button[aria-pressed=true] path{fill:currentColor}.orb button:hover{background:#465575}#total{display:block;color:var(--orange);margin-top:8px}#feedback{min-height:60px;background:var(--bg);padding:10px;margin:8px 0;font-size:.9rem}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#check{background:var(--cyan);color:var(--bg)}button:disabled{opacity:.5;cursor:default}.good{color:#54ff83}.bad{color:#ff626e}@media(max-width:700px){.lab{grid-template-columns:1fr}.orb button svg{width:15px}}
+/* Atom Builder Redux · the shared Memphis kit handles HUD, navigation and feedback.
+   The original JS still creates the four shells, all orbitals and the two arrows. */
+.atom-builder-redux .lab {
+  display:grid;grid-template-columns:minmax(200px,.85fr) minmax(0,2.7fr);
+  align-items:stretch;gap:14px;margin:13px 0;
+}
+.atom-builder-redux .target,.atom-builder-redux .diagram {
+  min-width:0;border-radius:18px;border:1px solid #E1D8EE;padding:13px;
+}
+.atom-builder-redux .target {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;background:#F7F1FF;border-color:#DFD2F2;
+}
+.atom-builder-redux .target h2 {max-width:15ch}
+.atom-builder-redux .notation {
+  display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr 1fr;align-items:center;
+  width:100%;max-width:220px;margin:12px auto 6px;padding:10px 8px;
+  border-radius:16px;background:white;border:1px solid #E1D8EE;
+  font:800 1.38rem/1 var(--heading);color:#754700;
+}
+.atom-builder-redux #mass {grid-area:1/1;text-align:right}
+.atom-builder-redux #atomic {grid-area:2/1;text-align:right}
+.atom-builder-redux #symbol {grid-area:1/2/3/3;font-size:clamp(3.3rem,5vw,4.7rem);letter-spacing:-.055em;color:var(--purple);padding:0 6px}
+.atom-builder-redux #charge {grid-area:1/3;text-align:left}
+.atom-builder-redux #name {font-size:1.28rem;font-weight:800;margin:3px 0 0}
+.atom-builder-redux #data {font-size:.91rem;line-height:1.6;color:var(--ink);margin:12px 0 0}
+.atom-builder-redux .diagram {display:flex;flex-direction:column;gap:8px;background:#FBFAFE}
+.atom-builder-redux .diagram-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.atom-builder-redux .orbital-legend {display:flex;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.76rem;font-weight:700}
+.atom-builder-redux .orbital-legend span {display:inline-flex;align-items:center;gap:5px}
+.atom-builder-redux .orbital-legend svg {width:11px;height:23px;color:#4F5A70}
+.atom-builder-redux .orbital-legend svg.filled {color:#285C82}
+.atom-builder-redux #orbitals {display:grid;gap:5px}
+.atom-builder-redux .shell {
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;
+  align-items:end;padding:5px 6px;background:#F0EBF8;border-radius:11px;
+}
+.atom-builder-redux .sub {display:grid;gap:3px;grid-template-columns:minmax(0,1fr);grid-column:span 1;min-width:0}
+.atom-builder-redux .sub:nth-child(2) {grid-column:span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
+.atom-builder-redux .sub:nth-child(3) {grid-column:span 5;grid-template-columns:repeat(5,minmax(0,1fr))}
+.atom-builder-redux .sub b {
+  grid-column:1/-1;color:var(--discipline-dark);font-size:.88rem;font-weight:800;line-height:1.08;
+}
+.atom-builder-redux .orb {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;
+  border:1.5px solid #8E85A7;border-radius:8px;background:white;
+}
+.atom-builder-redux .orb button {
+  position:relative;display:grid;place-items:center;min-width:0;min-height:44px;padding:2px;
+  border:0;border-radius:0;background:white;box-shadow:none;color:#4F5A70;line-height:1;
+}
+.atom-builder-redux .orb button:first-child {border-radius:6px 0 0 6px}
+.atom-builder-redux .orb button:last-child {border-radius:0 6px 6px 0;border-left:1px solid #D9D4CC}
+.atom-builder-redux .orb button svg {display:block;width:clamp(13px,1.6vw,19px);height:30px;overflow:visible}
+.atom-builder-redux .orb button path,.atom-builder-redux .orbital-legend path {stroke-width:1.3;stroke-linejoin:round}
+.atom-builder-redux .orb button[aria-pressed=true] {
+  background:#E1F0FC;color:#285C82;
+}
+.atom-builder-redux .orb button[aria-pressed=true] path {fill:currentColor}
+.atom-builder-redux .orb button:not(:disabled):hover {background:#EDE9F8}
+.atom-builder-redux .orb button[aria-pressed=true]:not(:disabled):hover {background:#D2E8F7}
+.atom-builder-redux .orb button:not(:disabled):active {transform:none;box-shadow:inset 0 0 0 2px var(--purple)}
+.atom-builder-redux .orb button:disabled {background:#fff;color:#4F5A70;cursor:default}
+.atom-builder-redux .orb button[aria-pressed=true]:disabled {background:#E1F0FC;color:#285C82}
+.atom-builder-redux .orb button:focus-visible {z-index:2;outline-offset:1px}
+.atom-builder-redux #total {
+  align-self:flex-start;border-radius:9px;padding:7px 10px;background:#E1F0FC;
+  color:#285C82;font-weight:800;font-variant-numeric:tabular-nums;font-size:.94rem;
+}
+.atom-builder-redux #next:not(:disabled) {border-color:var(--purple);color:var(--purple)}
+@media(max-width:850px) {
+  .atom-builder-redux .lab {grid-template-columns:minmax(0,1fr)}
+  .atom-builder-redux .target {display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,1fr);gap:4px 14px;justify-items:center;align-content:center}
+  .atom-builder-redux .target h2 {grid-column:2;grid-row:1;align-self:end;max-width:none}
+  .atom-builder-redux .target .notation {grid-column:1;grid-row:1/4;max-width:170px;margin:0}
+  .atom-builder-redux #name {grid-column:2;grid-row:2;margin:0}
+  .atom-builder-redux #data {grid-column:2;grid-row:3;margin:0}
+}
+@media(max-width:550px) {
+  /* Wrap within each shell instead of shrinking the individual spin targets. */
+  .atom-builder-redux .shell {display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px 10px}
+  .atom-builder-redux .sub,.atom-builder-redux .sub:nth-child(2),.atom-builder-redux .sub:nth-child(3) {
+    display:flex;flex-wrap:wrap;max-width:100%;gap:3px;
+  }
+  .atom-builder-redux .sub b {flex-basis:100%}
+  .atom-builder-redux .orb {width:54px}
+  .atom-builder-redux .orb button svg {width:15px}
+  .atom-builder-redux .diagram-heading {align-items:flex-start}
+  .atom-builder-redux .orbital-legend {gap:8px}
+}
+@media(max-width:370px) {
+  .atom-builder-redux .target {display:flex}
+  .atom-builder-redux .target .notation {margin:8px auto}
+}
+@media(forced-colors:active) {
+  .atom-builder-redux .orb button[aria-pressed=true] path {fill:currentColor;stroke:currentColor}
+  .atom-builder-redux .orb button[aria-pressed=false] path {fill:none;stroke:currentColor}
+}
