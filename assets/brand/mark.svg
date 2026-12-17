@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 24 785 835" role="img" aria-label="Science Arcade">
+<title>Science Arcade</title>
+<path fill="#F4CD69" d="M92 436C92 337 188 269 286 267c59-1 88 17 141 21 86-27 158 13 193 72 26 45 14 95-9 152-26 65-42 119-8 168 41 59 102 83 180 72 48-7 44 17 17 42-49 43-152 48-231 20-80-30-137-62-210-36-116 41-219 51-254-21-46-93 72-155 43-205-17-30-56-66-56-116Z"/>
+<path fill="#EAA64B" d="M425 296c90-48 173 17 202 82 23 49 1 98-18 134l-127-10Z"/>
+<g stroke="#29334E" stroke-width="16" stroke-linecap="round"><path d="M676 215 565 160M676 215 748 100M676 215 800 254M676 215 592 334"/></g>
+<circle fill="#6555BE" cx="749" cy="100" r="40"/><circle fill="#B5A0E5" cx="565" cy="160" r="40"/><circle fill="#F4CD69" cx="676" cy="216" r="52"/><circle fill="#85B9DF" cx="799" cy="254" r="36"/><circle fill="#B5A0E5" cx="593" cy="334" r="34"/>
+<g fill="#85B9DF"><circle cx="450" cy="70" r="28"/><circle cx="386" cy="120" r="28"/><circle cx="440" cy="146" r="15"/></g>
+<path d="M344 231 355 297 307 436c-20 58 16 84 58 82l180-28c42-6 55-32 31-63L469 278l-13-68" fill="#FAF6EE" stroke="#29334E" stroke-width="16" stroke-linejoin="round"/>
+<path d="M343 404 364 351q28-12 57 9 23 16 45 1 15-6 35 1l52 74q22 30-11 38l-184 30q-35 5-30-27Z" fill="#85B9DF"/>
+<path d="M345 410l23-59 12-4-20 65-13 34-10 34-9-11Z" fill="#BADCEB"/>
+<path d="M340 238q-16-2-19-17t13-23l108-21q24-4 30 16t-12 29l-108 18" fill="#FAF6EE" stroke="#29334E" stroke-width="15" stroke-linecap="round"/>
+<g fill="#85B9DF"><circle cx="406" cy="287" r="14"/><circle cx="439" cy="325" r="15"/></g><g fill="#FAF6EE"><circle cx="463" cy="407" r="12"/><circle cx="424" cy="454" r="13"/></g>
+<path d="M189 585Q210 556 250 547l308-75q57-13 77 32l73 108q27 40-3 87l-29 45q-16 20-58 31l-399 74q-84 5-81-75 3-69 51-189Z" fill="#41366D"/>
+<path d="M194 581Q213 555 252 545l309-76q52-14 76 31l69 113q31 66-29 103-12 7-44 13l-379 76q-86 10-98-60-8-64 38-164Z" fill="#6555BE"/>
+<path d="M200 596q13-33 47-42l316-76q43-11 68 29l64 112q17 45-36 62l-413 78q-75 6-71-48 3-52 25-115Z" fill="#FAF6EE"/>
+<ellipse cx="319" cy="658" rx="83" ry="48" transform="rotate(-13 319 658)" fill="#6555BE"/>
+<path d="M258 505 294 654q10 27 43 12 16-6 13-25l-30-152" fill="#29334E"/>
+<ellipse cx="280" cy="467" rx="89" ry="83" transform="rotate(-16 280 467)" fill="#CF583B"/>
+<ellipse cx="280" cy="444" rx="89" ry="68" transform="rotate(-16 280 444)" fill="#EF806C"/>
+<path d="M233 434q9-22 28-28" stroke="#FAF6EE" stroke-width="19" stroke-linecap="round" fill="none"/>
+<g transform="rotate(-13 455 567)"><ellipse cx="455" cy="567" rx="49" ry="33" fill="#294971"/><ellipse cx="455" cy="558" rx="48" ry="29" fill="#85B9DF"/></g>
+<g transform="rotate(-13 570 544)"><ellipse cx="570" cy="544" rx="49" ry="35" fill="#CB871C"/><ellipse cx="570" cy="536" rx="48" ry="29" fill="#F4CD69"/></g>
+<g transform="rotate(-13 480 650)"><ellipse cx="480" cy="650" rx="50" ry="34" fill="#41366D"/><ellipse cx="480" cy="640" rx="49" ry="30" fill="#B5A0E5"/></g>
+<g transform="rotate(-13 603 628)"><ellipse cx="603" cy="628" rx="51" ry="35" fill="#BA4D32"/><ellipse cx="603" cy="618" rx="50" ry="30" fill="#EF806C"/></g>
+</svg>

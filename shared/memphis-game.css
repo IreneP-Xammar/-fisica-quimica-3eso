@@ -1,0 +1,124 @@
+/* Corporate Memphis game kit. Opt in by adding .memphis-game to body.
+   The original shared/styles.css and the retro games remain untouched. */
+:root:has(body.memphis-game) { color-scheme:light; }
+body.memphis-game {
+  --bg:#FAF6EE;
+  --panel:#FFFFFF;
+  --text:#29334E;
+  --ink:#29334E;
+  --purple:#6555BE;
+  --cyan:#6555BE;
+  --orange:#EF806C;
+  --yellow:#F4CD69;
+  --muted:#4F5A70;
+  --outline:#D9D4CC;
+  --accent-soft:#EFEBF9;
+  --discipline:#B5A0E5;
+  --discipline-dark:#58439D;
+  --good-ink:#205D3F;
+  --good-bg:#E4F4E9;
+  --bad-ink:#993A35;
+  --bad-bg:#FFE9E6;
+  --keyword-ink:#754700;
+  --keyword-bg:#FFF0CB;
+  --heading:"Outfit","Avenir Next",system-ui,sans-serif;
+  --body:"Nunito Sans","Avenir Next",system-ui,sans-serif;
+  color-scheme:light;
+  font:1rem/1.45 var(--body);
+}
+.memphis-game.fisica {--discipline:#85B9DF;--discipline-dark:#2C6086}
+.memphis-game.quimica {--discipline:#B5A0E5;--discipline-dark:#58439D}
+.memphis-game.biologia {--discipline:#86C5A3;--discipline-dark:#216747}
+.memphis-game.geologia {--discipline:#F4A261;--discipline-dark:#8D4715}
+.memphis-game main,.memphis-game header,.memphis-game footer {
+  max-width:1240px;
+  padding-inline:clamp(16px,3vw,36px);
+}
+.memphis-game header {padding-block:9px;gap:12px;border-bottom:1px solid var(--outline)}
+.memphis-game main {padding-block:12px 16px}
+.memphis-game .game-brand {display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:800 1.1rem/1.1 var(--heading);letter-spacing:-.04em}
+.memphis-game .game-brand img {display:block;width:40px;height:40px}
+.memphis-game .game-brand b {color:var(--purple)}
+.memphis-game .catalog-back {
+  display:inline-flex;align-items:center;gap:9px;
+  min-height:44px;padding:8px 14px;
+  font:750 .95rem/1.2 var(--body);color:var(--ink);
+  text-decoration:none;background:white;border:2px solid var(--ink);
+  border-radius:12px;box-shadow:0 3px 0 var(--ink);
+}
+.memphis-game .catalog-back svg {width:23px;height:23px;flex:none}
+.memphis-game .catalog-back:hover {background:var(--accent-soft);color:var(--ink)}
+.memphis-game .game-title {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.memphis-game h1,.memphis-game h2,.memphis-game h3 {
+  font-family:var(--heading);letter-spacing:-.04em;color:var(--ink);text-shadow:none;
+}
+.memphis-game h1 {font-size:clamp(2rem,4vw,2.7rem);line-height:1.04;font-weight:850;margin:0}
+.memphis-game h2 {margin:0;font-size:1.15rem;line-height:1.2;font-weight:800}
+.memphis-game .course-tag {
+  padding:7px 12px;border-radius:999px;background:var(--discipline);color:var(--ink);
+  font-weight:750;font-size:.83rem;
+}
+.memphis-game .panel {background:white;border:1px solid var(--outline);border-radius:24px;padding:clamp(14px,1.8vw,18px);box-shadow:0 5px 0 #E8E2D9;margin:0}
+.memphis-game .hud {display:grid;grid-template-columns: minmax(160px,1.3fr) minmax(100px,.85fr) minmax(118px,.85fr) minmax(180px,1.25fr);gap:10px;align-items:stretch}
+.memphis-game .hud-stat {
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;
+  background:var(--bg);border:1px solid var(--outline);border-radius:14px;padding:9px 13px;min-width:0;
+}
+.memphis-game .hud-label {color:var(--muted);font-size:.77rem;font-weight:700}
+.memphis-game .hud strong {font-size:1.08rem;font-weight:800;font-variant-numeric:tabular-nums}
+.memphis-game .hud progress {display:block;appearance:none;width:100%;height:9px;border:0;border-radius:99px;background:#E1DBEC;accent-color:var(--purple);overflow:hidden}
+.memphis-game .hud progress::-webkit-progress-bar {background:#E1DBEC;border-radius:99px}
+.memphis-game .hud progress::-webkit-progress-value {background:var(--purple);border-radius:99px}
+.memphis-game .hud progress::-moz-progress-bar {background:var(--purple);border-radius:99px}
+.memphis-game .hud #errors {display:flex;align-items:center;gap:5px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.memphis-game .hud #errors i {display:inline-block;width:15px;height:15px;border:1px solid #A6AAB5;border-radius:5px;background:white}
+.memphis-game .hud #errors i.on {background:var(--orange);border-color:#993A35;position:relative}
+.memphis-game .hud #errors i.on::after {content:"×";display:grid;place-items:center;position:absolute;inset:0;color:#752D29;font-size:.86rem;font-weight:800;line-height:1}
+.memphis-game .audio-controls {display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.memphis-game .audio-controls label {display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);font-weight:700}
+.memphis-game .audio-controls input {width:85px;max-width:100%;accent-color:var(--purple)}
+.memphis-game button {
+  background:white;color:var(--ink);border:2px solid var(--outline);border-radius:12px;
+  font:750 .94rem/1.2 var(--body);min-height:44px;padding:9px 15px;cursor:pointer;
+  transition:background .12s,transform .12s,box-shadow .12s;
+}
+.memphis-game button:not(:disabled):hover {background:var(--accent-soft)}
+.memphis-game button:not(:disabled):active {transform:translateY(2px);box-shadow:none}
+.memphis-game button[aria-pressed=true] {background:var(--accent-soft);color:var(--discipline-dark);border-color:var(--discipline-dark)}
+.memphis-game .primary {
+  background:var(--purple);border-color:var(--purple);color:white;box-shadow:0 3px 0 #42337E;
+}
+.memphis-game .primary:not(:disabled):hover {background:#5846AA;border-color:#5846AA}
+.memphis-game button:disabled {background:#F2EFEA;color:#777A84;border-color:#DEDAD4;box-shadow:none;cursor:default}
+.memphis-game .feedback,.memphis-game #feedback {
+  min-height:56px;padding:12px 14px;border:1px solid var(--outline);border-left:5px solid var(--discipline);
+  background:var(--bg);border-radius:12px;color:var(--ink);font-size:.94rem;
+}
+.memphis-game .feedback.good,.memphis-game #feedback.good {background:var(--good-bg);border-color:#A0C6AA;border-left-color:#3D9466;color:var(--good-ink)}
+.memphis-game .feedback.bad,.memphis-game #feedback.bad {background:var(--bad-bg);border-color:#E9B2AD;border-left-color:var(--orange);color:var(--bad-ink)}
+.memphis-game .actions {display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.memphis-game .actions .secondary {margin-right:auto}
+.memphis-game .muted {color:var(--muted)}
+.memphis-game .keyword {
+  color:var(--keyword-ink);background:var(--keyword-bg);
+  font-weight:800;border-radius:.2em;padding-inline:.1em;box-decoration-break:clone;
+}
+.memphis-game :focus-visible {outline:3px solid #49328B;outline-offset:3px}
+.memphis-game .skip {background:white;color:var(--purple);padding:10px 16px;z-index:10;border-radius:10px}
+@media(max-width:850px) {.memphis-game .hud {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px) {
+  .memphis-game .game-title {margin-bottom:12px}
+  .memphis-game .hud-stat {padding:8px}
+  .memphis-game .hud strong {font-size:.98rem}
+  .memphis-game .audio-controls {gap:4px}
+  .memphis-game .audio-controls input {width:65px}
+  .memphis-game .actions {display:grid;grid-template-columns:1fr}
+  .memphis-game .actions .secondary {margin-right:0}
+}
+@media(prefers-reduced-motion:reduce) {.memphis-game *, .memphis-game *::before,.memphis-game *::after {transition:none!important;animation:none!important}}
+@media(forced-colors:active) {
+  .memphis-game .keyword {color:CanvasText;background:Canvas;text-decoration:underline}
+  .memphis-game .course-tag,.memphis-game .hud-stat {border:1px solid CanvasText}
+  .memphis-game .hud #errors i {border-color:CanvasText}
+  .memphis-game .hud #errors i.on {background:Highlight;forced-color-adjust:none}
+}

@@ -1,1 +1,80 @@
-<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atom Builder Redux · Science Arcade</title><link rel="stylesheet" href="../../shared/styles.css"><link rel="stylesheet" href="style.css"><script defer src="../../shared/scores.js"></script><script defer src="../../shared/audio.js"></script><script defer src="game.js"></script><script defer src="../../shared/keywords.js"></script></head><body><header><a class="catalog-back" href="../../index.html" aria-label="Torna al catàleg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H4M11 5L4 12L11 19"/></svg>CATÀLEG</a><span>ATOM BUILDER REDUX / v0.1</span></header><main><h1>Atom Builder Redux</h1><section class="panel"><div class="hud"><strong id="level"></strong><progress id="progress" max="1000" value="0" aria-label="Progrés"></progress><strong id="points"></strong><span id="errors"></span><button id="sound">So: OFF</button><label>Volum <input id="volume" type="range" min="0" max="100"></label></div><div class="lab"><section class="target"><small>CONFIGURA L’ÀTOM O IÓ</small><div class="notation"><span id="mass"></span><span id="symbol"></span><span id="charge"></span><span id="atomic"></span></div><strong id="name"></strong><p id="data"></p></section><section class="diagram"><small>DIAGRAMA D’ORBITALS</small><div id="orbitals"></div><strong id="total"></strong></section></div><div id="feedback" role="status"></div><div class="actions"><button id="clear">Buida els orbitals</button><button id="check">Comprova</button><button id="next" disabled>Següent →</button></div></section></main></body></html>
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>Atom Builder Redux · Science Arcade</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="../../shared/memphis-game.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../shared/scores.js"></script>
+  <script defer src="../../shared/audio.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="../../shared/keywords.js"></script>
+</head>
+<body class="memphis-game quimica atom-builder-redux">
+  <a class="skip" href="#main">Salta al contingut</a>
+  <header>
+    <a class="catalog-back" href="../../index.html" aria-label="Torna al catàleg de Science Arcade">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5L4 12L11 19"/></svg>
+      Catàleg
+    </a>
+    <span class="game-brand"><img src="../../assets/brand/favicon.svg" width="40" height="40" alt=""><span>Science <b>Arcade</b></span></span>
+  </header>
+  <main id="main">
+    <div class="game-title">
+      <h1>Atom Builder Redux</h1>
+      <span class="course-tag">Química · 3r ESO</span>
+    </div>
+    <section class="panel" aria-label="Partida">
+      <div class="hud" aria-label="Estat de la partida">
+        <div class="hud-stat">
+          <strong id="level"></strong>
+          <progress id="progress" max="1000" value="0" aria-label="Progrés del nivell"></progress>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Puntuació</span>
+          <strong id="points"></strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Errors consecutius</span>
+          <span id="errors"></span>
+        </div>
+        <div class="hud-stat audio-controls">
+          <button id="sound" type="button">So: OFF</button>
+          <label>Volum <input id="volume" type="range" min="0" max="100"></label>
+        </div>
+      </div>
+      <div class="lab">
+        <section class="target" aria-labelledby="target-title">
+          <h2 id="target-title">Configura l’àtom o ió</h2>
+          <div class="notation" aria-hidden="true">
+            <span id="mass"></span><span id="symbol"></span><span id="charge"></span><span id="atomic"></span>
+          </div>
+          <strong id="name"></strong>
+          <p id="data"></p>
+        </section>
+        <section class="diagram" aria-labelledby="diagram-title">
+          <div class="diagram-heading">
+            <h2 id="diagram-title">Diagrama d’orbitals</h2>
+            <div class="orbital-legend" aria-label="Llegenda de les fletxes">
+              <span><svg viewBox="0 0 14 32" aria-hidden="true"><path d="M7 2L13 12H9V30H5V12H1Z" fill="none" stroke="currentColor"/></svg>Sense electró</span>
+              <span><svg class="filled" viewBox="0 0 14 32" aria-hidden="true"><path d="M7 2L13 12H9V30H5V12H1Z" fill="currentColor" stroke="currentColor"/></svg>Amb electró</span>
+            </div>
+          </div>
+          <div id="orbitals"></div>
+          <strong id="total" aria-live="polite"></strong>
+        </section>
+      </div>
+      <div id="feedback" role="status"></div>
+      <div class="actions">
+        <button id="clear" class="secondary" type="button">Buida els orbitals</button>
+        <button id="check" class="primary" type="button">Comprova</button>
+        <button id="next" type="button" disabled>Següent →</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
