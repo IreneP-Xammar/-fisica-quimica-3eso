@@ -4,33 +4,64 @@ Guia per al professorat i per als assistents de desenvolupament de l'Institut Eu
 
 Inventari revisat el 17 de desembre de 2026 a partir del codi de la versió `651e9ad` (Corporate Memphis). Inclou els 13 minijocs del catàleg en aquell moment. Els exemples d'adaptació són propostes, no jocs ja implementats ni continguts curriculars aprovats.
 
-## 1. Tria una mecànica, no només una temàtica
+## 1. Classificació dels minijocs
 
-| Joc de referència | Mecànica reutilitzable | Exemple d'adaptació | Esforç orientatiu |
-| --- | --- | --- | --- |
-| [Recycle Factory](games/recycle-factory/index.html) | Tria d'eina i procés encadenat | Tractament d'aigües, selecció de processos tècnics | Alt |
-| [Element Beat](games/element-beat/index.html) | Associació visual a temps real (A → B) | Nom de l'orgànul → funció curta | Baix |
-| [Element Beat Redux](games/element-beat-redux/index.html) | Associació visual a temps real (B → A) | Funció curta → orgànul | Baix |
-| [Density Lab](games/density-lab/index.html) | Predicció d'un fenomen a partir de dades i càlcul | Predicció de moviment segons forces | Mitjà |
-| [Atom Builder](games/atom-builder/index.html) | Construcció per recompte de components | Composició de molècules amb fitxes d'àtoms | Mitjà |
-| [Atom Builder Redux](games/atom-builder-redux/index.html) | Distribució en caselles amb capacitats i restriccions | Distribució de dades en registres, ocupació de places amb regles | Alt |
-| [Formula Factory](games/formula-factory/index.html) | Selecció de components i ajust de quantitats | Construcció d'una fórmula o combinació de peces | Mitjà |
-| [Formula Factory Redux](games/formula-factory-redux/index.html) | Pregunta amb quatre opcions i una resposta correcta | Identificació de minerals a partir de pistes | Baix |
-| [Molecule Detective](games/molecule-detective/index.html) | Cerca visual de diferents instàncies en moviment | Cerca de tipus cel·lulars o microorganismes | Mitjà |
-| [Formula Builder](games/formula-builder/index.html) | Ordenació de peces textuals amb distractors | Ordenació de les fases de la mitosi | Mitjà |
-| [Cell Builder](games/cell-builder/index.html) | Muntatge espacial manual sobre un model | Aparell digestiu, parts d'una flor | Alt |
-| [Cell Builder Redux](games/cell-builder-redux/index.html) | Cinta d'acceptació i rebuig amb construcció progressiva | Selecció de materials per a un objecte | Mitjà |
-| [Mohs Lab](games/mohs-lab/index.html) | Experimentació amb eines, registre i deducció | Identificació de materials segons propietats | Alt |
+Cada joc té cinc camps de classificació obligatoris, independentment de si és original o una variant:
 
-**Llegenda:** baix = predomina la substitució de dades i textos, amb ajustos de codi; mitjà = també cal canviar generació de reptes, validació o representació; alt = regles i model visual molt específics que cal redissenyar. No és una estimació de temps. Els 13 jocs representen 12 patrons base si agrupem els dos Element Beat com una mateixa mecànica bidireccional; altres famílies poden compartir primitives.
+| Camp | Definició |
+| --- | --- |
+| Família | Grup de mecàniques segons l'acció cognitiva dominant (què fa l'alumnat). |
+| Mecànica | Patró concret d'interacció reutilitzable en temàtiques diferents. |
+| Ciència | Disciplina: física, química, biologia o geologia. |
+| Nivell educatiu | Curs destinatari (p. ex., 1r d'ESO). No és el nombre de nivells de dificultat de la partida. |
+| Temàtica | Contingut curricular concret que treballa el joc. |
+
+La família i la mecànica són independents de la ciència, el nivell educatiu i la temàtica. Les tres últimes es mantenen coherents amb `category`, `course` i `topic` de [shared/catalog.js](shared/catalog.js). S'assigna una família i una mecànica principals a cada joc; les interaccions secundàries es descriuen a la fitxa. Els valors estan pensats per ampliar-se quan s'introdueixin patrons nous, evitant noms duplicats per a la mateixa mecànica.
+
+### Famílies i mecàniques actuals
+
+| Família | Mecàniques |
+| --- | --- |
+| Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica |
+| Construcció | Construcció quantitativa, distribució amb restriccions, construcció combinatòria, construcció seqüencial, construcció espacial |
+| Experimentació i raonament | Predicció experimental, experimentació i deducció |
+| Resolució de processos | Selecció d'eines i processos |
+
+### Índex de jocs
+
+| Joc | Família | Mecànica | Ciència | Nivell educatiu | Temàtica |
+| --- | --- | --- | --- | --- | --- |
+| [Recycle Factory](games/recycle-factory/index.html) | Resolució de processos | Selecció d'eines i processos | Química | 3r d'ESO | Separació de mescles |
+| [Element Beat](games/element-beat/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
+| [Element Beat Redux](games/element-beat-redux/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
+| [Density Lab](games/density-lab/index.html) | Experimentació i raonament | Predicció experimental | Física | 3r d'ESO | Densitat i flotabilitat |
+| [Atom Builder](games/atom-builder/index.html) | Construcció | Construcció quantitativa | Química | 3r d'ESO | Estructura atòmica |
+| [Atom Builder Redux](games/atom-builder-redux/index.html) | Construcció | Distribució amb restriccions | Química | 3r d'ESO | Configuració electrònica |
+| [Formula Factory](games/formula-factory/index.html) | Construcció | Construcció combinatòria | Química | 3r d'ESO | Formulació |
+| [Formula Factory Redux](games/formula-factory-redux/index.html) | Reconeixement i associació | Selecció múltiple | Química | 3r d'ESO | Formulació |
+| [Molecule Detective](games/molecule-detective/index.html) | Reconeixement i associació | Cerca visual dinàmica | Química | 3r d'ESO | Molècules |
+| [Formula Builder](games/formula-builder/index.html) | Construcció | Construcció seqüencial | Química | 3r d'ESO | Formulació |
+| [Cell Builder](games/cell-builder/index.html) | Construcció | Construcció espacial | Biologia | 1r d'ESO | La cèl·lula |
+| [Cell Builder Redux](games/cell-builder-redux/index.html) | Reconeixement i associació | Classificació dinàmica | Biologia | 1r d'ESO | La cèl·lula |
+| [Mohs Lab](games/mohs-lab/index.html) | Experimentació i raonament | Experimentació i deducció | Geologia | 1r d'ESO | Minerals i escala de Mohs |
+
+Els 13 jocs representen 12 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica en sentits inversos.
+
+**Llegenda de l'esforç d'adaptació** (indicat a cada fitxa, no és una classificació addicional): baix = predomina la substitució de dades i textos, amb ajustos de codi; mitjà = també cal canviar generació de reptes, validació o representació; alt = regles i model visual molt específics que cal redissenyar. No és una estimació de temps.
 
 ## 2. Fitxes dels jocs base
 
-Cada fitxa descriu el comportament que existeix al codi, identifica els punts que cal conservar i els que cal adaptar, i inclou una possible petició docent. Les puntuacions habituals són +100 per encert, 1.000 punts per nivell; l'encert reinicia els errors consecutius quan n'hi ha. Les excepcions i la unitat d'encert s'especifiquen a cada fitxa.
+Cada fitxa individual comença amb les cinc classificacions i descriu el comportament que existeix al codi, identifica els punts que cal conservar i els que cal adaptar, i inclou una possible petició docent. Les puntuacions habituals són +100 per encert, 1.000 punts per nivell; l'encert reinicia els errors consecutius quan n'hi ha. Les excepcions i la unitat d'encert s'especifiquen a cada fitxa.
 
 ### Recycle Factory — seleccionar eines i encadenar processos
 
-- **Referència:** química, 3r ESO. [Codi](games/recycle-factory/game.js).
+- **Família:** Resolució de processos
+- **Mecànica:** Selecció d'eines i processos
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Separació de mescles
+- **Referència tècnica:** [Codi](games/recycle-factory/game.js).
+- **Esforç orientatiu d'adaptació:** Alt. Exemple: Tractament d'aigües, selecció de processos tècnics.
 - **Bucle:** arriba un lot amb una mescla i un objectiu de recuperació; es tria una de sis màquines, es rep una explicació i, si escau, es mostra l'animació del procés. Es continua manualment amb el lot o l'etapa següent. Tecles 1–6 i botons amb informació.
 - **Progressió actual:** nivell 1 imant, filtre i garbell; 2 hi afegeix decantació; 3 inclou les sis tècniques; 4 i 5 plantegen processos de dues o tres operacions, amb rutes alternatives quan són vàlides. Cinc nivells, 5.000 punts. Un lot resolt sense errors val 100 punts; una tria incorrecta no resta puntuació ni causa GAME OVER. En lots multietapa es pot reintentar l'etapa, però el lot ja no puntua si s'ha comès un error.
 - **Reutilitzar:** selecció d'eines, explicació contextual, passos, estats d'un lot, animació i validació de rutes.
@@ -39,7 +70,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Element Beat — associació A → B en moviment
 
-- **Referència:** química, 3r ESO. [Codi](games/element-beat/game.js).
+- **Família:** Reconeixement i associació
+- **Mecànica:** Associació rítmica
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Taula periòdica
+- **Referència tècnica:** [Codi](games/element-beat/game.js).
+- **Esforç orientatiu d'adaptació:** Baix. Exemple: Nom de l'orgànul → funció curta.
 - **Bucle:** baixen noms per quatre carrils; quatre botons mostren símbols, i cal prémer el corresponent quan la nota és a la zona d'encert. Una resposta fora de temps o una nota perduda compta com a error. Es pot fer servir el teclat 1–4 o els botons.
 - **Progressió actual:** banc ordenat de 94 parelles; els nivells fan servir les primeres 10, 20, 40, 65 i 94 parelles. Al nivell 1 el carril coincideix amb el botó; després es pot desconnectar. Augmenten les velocitats i la freqüència d'aparició. Ponderació extra dels ítems perduts, pausa manual i automàtica en ocultar la pestanya. Cinc nivells; fi als 5.000 punts o amb 7 errors consecutius.
 - **Reutilitzar:** quatre opcions actives, zona temporal d'encert, carrils, pausa, ponderació d'ítems difícils i teclat.
@@ -48,7 +85,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Element Beat Redux — associació B → A en moviment
 
-- **Referència:** química, 3r ESO. [Codi](games/element-beat-redux/game.js).
+- **Família:** Reconeixement i associació
+- **Mecànica:** Associació rítmica
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Taula periòdica
+- **Referència tècnica:** [Codi](games/element-beat-redux/game.js).
+- **Esforç orientatiu d'adaptació:** Baix. Exemple: Funció curta → orgànul.
 - **Bucle i progressió:** mateixa estructura, cinc nivells i 7 errors consecutius com a Element Beat, però baixen els símbols i els botons mostren els noms. Les dificultats de lectura poden ser diferents malgrat compartir parelles.
 - **Reutilitzar:** el patró d'associació temporal en sentit invers; també permet crear dues versions complementàries.
 - **Canviar:** `elements`, `limits`, `setSlot`, `add`, textos i amplada de botons. Actualment les dues versions dupliquen el banc i la lògica: si s'extreu un motor comú, provar les dues direccions i conservar els identificadors de rècord.
@@ -56,7 +99,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Density Lab — predicció quantitativa amb simulació visual
 
-- **Referència:** física, 3r ESO. [Codi](games/density-lab/game.js).
+- **Família:** Experimentació i raonament
+- **Mecànica:** Predicció experimental
+- **Ciència:** Física
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Densitat i flotabilitat
+- **Referència tècnica:** [Codi](games/density-lab/game.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Predicció de moviment segons forces.
 - **Bucle:** es mostren dades de l'objecte i del líquid; es calcula o compara la densitat, es tria què passarà o en quin líquid passarà, i es veu el resultat al dipòsit amb explicació numèrica. Botons o tecles 1–3.
 - **Progressió actual:** nivell 1 aigua, el 25 % dels reptes exigeixen càlcul; 2 diferents líquids, el 50 % exigeixen càlcul; 3 en endavant tots. Nivell 4 tria de líquid; 5 alterna predicció i tria, inclou equilibri i converteix les dades de massa/volum a kg/L. Cinc nivells, +100 per resposta correcta, 3 errors consecutius; una resposta tanca el repte.
 - **Reutilitzar:** generador de dades, càlcul abans de decidir, comparació d'opcions, animació del resultat i explicació.
@@ -65,7 +114,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Atom Builder — muntatge per quantitats de components
 
-- **Referència:** química, 3r ESO. [Codi](games/atom-builder/game.js).
+- **Família:** Construcció
+- **Mecànica:** Construcció quantitativa
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Estructura atòmica
+- **Referència tècnica:** [Codi](games/atom-builder/game.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Composició de molècules amb fitxes d'àtoms.
 - **Bucle:** es dona un objectiu amb dades; s'afegeixen o retiren tres tipus de partícules amb +/− i el model SVG s'actualitza. Es pot buidar i rectificar sense penalització abans de comprovar. La resposta es valida com un vector de quantitats.
 - **Progressió actual:** primer nivell H–Ne neutres amb un isòtop per element; segon H–Ar amb isòtops; tercer incorpora ions del banc. Tres nivells, 3.000 punts, la partida acaba amb 3 comprovacions errònies consecutives. Un encert reinicia errors i bloqueja el model fins que se'n demana un de nou.
 - **Reutilitzar:** model incremental amb recompte, controls, límits, estat editable, comprovació global i retroacció per component.
@@ -74,7 +129,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Atom Builder Redux — distribució en caselles amb restriccions
 
-- **Referència:** química, 3r ESO. [Codi](games/atom-builder-redux/game.js).
+- **Família:** Construcció
+- **Mecànica:** Distribució amb restriccions
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Configuració electrònica
+- **Referència tècnica:** [Codi](games/atom-builder-redux/game.js).
+- **Esforç orientatiu d'adaptació:** Alt. Exemple: Distribució de dades en registres, ocupació de places amb regles.
 - **Bucle:** es distribueixen electrons activant o desactivant fletxes individuals. Es mostra el recompte i es comprova el conjunt; el model és editable fins que s'encerta.
 - **Progressió actual:** H–Ne neutres, després H–Ar neutres, finalment ions del banc; tres nivells, 3.000 punts i 3 errors consecutius. Es mostren 1s, 2s, 2p, 3s, 3p, 4s, 3d i 4p, encara que els objectius actuals no requereixin ocupar tots els subnivells. La validació comprova capacitat, ordre d'ompliment i ocupació amb espins coherents segons el model escolar.
 - **Reutilitzar:** tauler agrupat, caselles amb estats, recompte, capacitats, regles de distribució i comprovació amb diagnòstic.
@@ -83,7 +144,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Formula Factory — seleccionar components i quantitats
 
-- **Referència:** química, 3r ESO. [Codi](games/formula-factory/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Família:** Construcció
+- **Mecànica:** Construcció combinatòria
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Formulació
+- **Referència tècnica:** [Codi](games/formula-factory/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Construcció d'una fórmula o combinació de peces.
 - **Bucle:** es dona un nom; es trien dos elements diferents de la taula interactiva, en ordre, i se n'ajusten els subíndexs (1–8). Es previsualitza la fórmula. Comprovar valida tant la identitat i l'ordre com la quantitat.
 - **Progressió actual:** cinc nivells segons el camp `level` del banc (nivell 5: tot el banc); alterna Stock i prefixos multiplicadors. +100 per compost correcte, 3 errors consecutius, resposta editable si encara no s'ha encertat o acabat la partida.
 - **Reutilitzar:** selecció de peces d'un panell de referència, slots ordenats, controls de quantitat, previsualització i comprovació.
@@ -92,7 +159,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Formula Factory Redux — selecció múltiple clàssica
 
-- **Referència:** química, 3r ESO. [Codi](games/formula-factory-redux/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Família:** Reconeixement i associació
+- **Mecànica:** Selecció múltiple
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Formulació
+- **Referència tècnica:** [Codi](games/formula-factory-redux/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Esforç orientatiu d'adaptació:** Baix. Exemple: Identificació de minerals a partir de pistes.
 - **Bucle:** es presenta una fórmula i quatre noms; s'escull amb el ratolí o les tecles 1–4. Es destaca la resposta correcta i es dona una explicació. Una resposta tanca el repte.
 - **Progressió actual:** cinc nivells basats en el camp `level` (cinquè, tot el banc); alternança Stock i sistemàtica; distractors prioritzats per similitud (mateixos elements primer). +100 per encert, 3 errors consecutius.
 - **Reutilitzar:** pregunta i quatre opcions barrejades, distractors plausibles, un únic encert, retroacció explicativa i progressió de banc.
@@ -101,7 +174,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Molecule Detective — cerca d'objectes que compleixen un criteri
 
-- **Referència:** química, 3r ESO. [Codi](games/molecule-detective/game.js).
+- **Família:** Reconeixement i associació
+- **Mecànica:** Cerca visual dinàmica
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Molècules
+- **Referència tècnica:** [Codi](games/molecule-detective/game.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Cerca de tipus cel·lulars o microorganismes.
 - **Bucle:** hi ha molts objectes animats; la missió demana localitzar totes les instàncies d'un tipus o categoria. Es poden seleccionar amb clic o focus i Retorn/espai. Els objectes trobats queden marcats; el comptador mostra trobats/necessaris i cada selecció correcta suma 100 punts.
 - **Progressió actual:** 15, 20, 30, 40 o 50 molècules, amb 4 a 12 tipus, més velocitat i mida menor als nivells alts. Alterna nom, fórmula i substància simple/composta; cada missió té entre 3 i 6 objectius habitualment, limitada pels punts restants del nivell. Pausa i moviment reduït. Cinc nivells i 3 errors consecutius.
 - **Reutilitzar:** escena SVG amb objectes repetits, moviment i col·lisions, predicat de selecció, recompte d'objectius, progressió de densitat i pausa.
@@ -110,7 +189,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Formula Builder — ordenar peces per construir una resposta
 
-- **Referència:** química, 3r ESO. [Codi](games/formula-builder/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Família:** Construcció
+- **Mecànica:** Construcció seqüencial
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Formulació
+- **Referència tècnica:** [Codi](games/formula-builder/game.js) i [banc compartit](games/formula-factory/compounds.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Ordenació de les fases de la mitosi.
 - **Bucle:** es presenta una fórmula; cal arrossegar o seleccionar fragments del nom en ordre. Es mostra una previsualització i es pot retirar, reordenar o buidar abans de comprovar.
 - **Progressió actual:** nivell 1 totes les peces són necessàries, nivell 2 dos distractors, a partir del 3 alterna Stock i sistemàtica; es demanen 2, 4 i 6 distractors als nivells 3, 4 i 5 (si n'hi ha prou al banc). Cinc nivells i 3 errors consecutius; compara la seqüència exacta de fragments. La progressió es basa en nombre de distractors i nomenclatura, no en el camp `level` del banc.
 - **Reutilitzar:** banc i zona de muntatge, identificador únic per fragment, arrossegament, clic alternatiu, ordre, previsualització i comprovació.
@@ -119,7 +204,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Cell Builder — muntar un model situant peces manualment
 
-- **Referència:** biologia, 1r ESO. [Codi](games/cell-builder/game.js) i [banc compartit](shared/cells.js).
+- **Família:** Construcció
+- **Mecànica:** Construcció espacial
+- **Ciència:** Biologia
+- **Nivell educatiu:** 1r d'ESO
+- **Temàtica:** La cèl·lula
+- **Referència tècnica:** [Codi](games/cell-builder/game.js) i [banc compartit](shared/cells.js).
+- **Esforç orientatiu d'adaptació:** Alt. Exemple: Aparell digestiu, parts d'una flor.
 - **Bucle:** es demana una cèl·lula animal, vegetal o bacteriana; es tria una peça i se'n determina la posició sobre el dibuix. Es valida pertinença i posició (interior, perímetre, reticle prop del nucli), i s'explica la funció. Es pot arrossegar o seleccionar i fer clic; el teclat permet moure el cursor amb fletxes i col·locar amb Retorn/espai. Peces internes ja posades es poden reubicar sense punts.
 - **Progressió actual:** nivell 1 part del model ja és construït i hi ha guies; 2 model buit i només peces correctes; 3 distractors; 4 identificació per dibuix; 5 identificació per funció. Cinc nivells; +100 per peça nova encertada, 3 errors consecutius. S'atura quan es completa el model o se supera un llindar de nivell.
 - **Reutilitzar:** banc de peces, selecció i col·locació, coordenades SVG, zones vàlides, model que creix, guies, validació de pertinença/posició i retroacció.
@@ -128,7 +219,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Cell Builder Redux — cinta d'acceptació/rebuig i construcció progressiva
 
-- **Referència:** biologia, 1r ESO. [Codi](games/cell-builder-redux/game.js) i [banc compartit](shared/cells.js).
+- **Família:** Reconeixement i associació
+- **Mecànica:** Classificació dinàmica
+- **Ciència:** Biologia
+- **Nivell educatiu:** 1r d'ESO
+- **Temàtica:** La cèl·lula
+- **Referència tècnica:** [Codi](games/cell-builder-redux/game.js) i [banc compartit](shared/cells.js).
+- **Esforç orientatiu d'adaptació:** Mitjà. Exemple: Selecció de materials per a un objecte.
 - **Bucle:** passa una peça; cal decidir si s'incorpora a la cèl·lula o es descarta perquè no hi pertany o ja s'ha incorporat. Una decisió correcta dona punts, inclòs un descart correcte; les necessàries s'afegeixen al model automàticament. Botons o tecles A/D, pausa.
 - **Progressió actual:** temps per peça 9, 7,5, 6, 5 i 4,5 s. Nivells 1–2 dibuix i nom; 3–4 dibuix; 5 funció. Cinc nivells, 3 errors consecutius, temps esgotat compta com a error. El moviment reduït manté la peça quieta, però conserva el temps; pausa el còmput quan la pestanya no és visible.
 - **Reutilitzar:** generador d'ítems vàlids i distractors, classificació binària temporal, comprovació de duplicats, resultat acumulat i pausa.
@@ -137,7 +234,13 @@ Cada fitxa descriu el comportament que existeix al codi, identifica els punts qu
 
 ### Mohs Lab — experimentar per deduir una propietat desconeguda
 
-- **Referència:** geologia, 1r ESO. [Codi](games/mohs-lab/game.js).
+- **Família:** Experimentació i raonament
+- **Mecànica:** Experimentació i deducció
+- **Ciència:** Geologia
+- **Nivell educatiu:** 1r d'ESO
+- **Temàtica:** Minerals i escala de Mohs
+- **Referència tècnica:** [Codi](games/mohs-lab/game.js).
+- **Esforç orientatiu d'adaptació:** Alt. Exemple: Identificació de materials segons propietats.
 - **Bucle:** es presenta una mostra desconeguda, amb eines i minerals de referència de valors coneguts. Es frega amb el punter (arrossegament i recorregut mínim sobre la mostra) o es tria eina i mostra amb clic. El simulador indica què ratlla què o si la prova no és concloent i en registra el resultat. L'alumne extreu una conclusió i la comprova.
 - **Progressió actual:** nivell 1 duresa numèrica i escala visible; 2 duresa numèrica sense la llista completa de l'escala; 3 mineral de referència; 4 ordenar tres mostres de menor a major duresa; 5 identificar una referència amb un màxim de quatre proves. Les proves no resten puntuació; només l'error en la conclusió computa. Cinc nivells, +100 per conclusió correcta, 3 errors consecutius.
 - **Reutilitzar:** mostres ocultes, eines de diagnòstic, interacció de fregament o tria, registre de resultats, pressupost de proves i conclusió diferida.
@@ -154,8 +257,11 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 
 | Informació | Què cal indicar |
 | --- | --- |
+| Família | Grup de mecàniques, si es coneix |
 | Mecànica | Nom del joc de referència o patró desitjat |
-| Disciplina i nivell | Matèria i curs (p. ex., biologia, 1r ESO) |
+| Ciència | Física, química, biologia o geologia |
+| Nivell educatiu | Curs destinatari (p. ex., 1r d'ESO) |
+| Temàtica | Contingut curricular (p. ex., la cèl·lula) |
 | Objectiu | Què ha de saber fer l'alumnat en acabar |
 | Contingut | Conceptes, llista, apunts o imatge de referència; què no cal incloure |
 | Progressió | Nombre de nivells i canvis de dificultat, si es coneixen |
@@ -172,12 +278,17 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 4. En jocs nous, procureu separar la lògica (generació, interacció, temporització, validació) del contingut (banc de dades), de la configuració (nivells, regles de puntuació, velocitat) i de la representació. Es poden usar fitxers JS de dades carregats abans de `game.js` perquè el web continuï funcionant sense servidor. És una pauta per a noves implementacions/refactoritzacions, no una descripció de l'arquitectura de tots els jocs existents.
 5. Conserveu la identitat Corporate Memphis i els recursos compartits: `shared/styles.css`, `shared/memphis-game.css`, [scores.js](shared/scores.js) (FQScores), [audio.js](shared/audio.js) (FQAudio), [keywords.js](shared/keywords.js) i [catalog.js](shared/catalog.js) (FQ_GAMES). Respecteu l'ordre de CSS, les rutes relatives i la fletxa Catàleg; afegiu miniatura i fitxa al catàleg.
 6. Comproveu banc suficient a cada nivell, preguntes inequívocament resolubles, distractors diferents, respostes acceptables alternatives, progressió, reinici, errors consecutius, rècord, so, navegació, controls amb ratolí/teclat i ús amb tauleta. Executeu les proves existents i afegiu-ne del nou joc quan sigui viable; després cal prova real i validació docent abans de main.
-7. Actualitzeu aquest catàleg: afegiu una fitxa si la mecànica és nova; si és una variant, enllaceu-ne el joc base, indiqueu què canvia i eviteu duplicar la documentació comuna.
+7. Actualitzeu aquest catàleg: afegiu una entrada a l'índex i una fitxa individual amb les cinc classificacions per a cada joc nou, també si és una variant. Si la mecànica és nova, afegiu-la al vocabulari; si és una variant, enllaceu el joc base, indiqueu què canvia i eviteu duplicar la documentació comuna.
 
 ### Plantilla per documentar futurs jocs
 
-- **Nom / id / enllaç al codi / curs i disciplina.**
-- **Mecànica base:** nova o derivada de quin joc.
+- **Nom / id / enllaç al codi.**
+- **Família:** una de les famílies definides o una nova de justificada.
+- **Mecànica:** nom del patró reutilitzable (nou o existent).
+- **Ciència:** física, química, biologia o geologia.
+- **Nivell educatiu:** curs destinatari.
+- **Temàtica:** contingut curricular treballat.
+- **Joc base:** si és una variant, enllaç al joc de referència.
 - **Bucle:** enunciat → acció → validació → retroacció → repte següent.
 - **Progressió i regles:** nivells, temps, errors, puntuació, final i reinici.
 - **Reutilitzar:** parts genèriques del patró.
