@@ -11,4 +11,4 @@ Formulació: els tres jocs comparteixen games/formula-factory/compounds.js. Conv
 Els rècords són locals, no una evidència fiable d'avaluació formal. No recollir dades identificatives. Validar els continguts i l'adequació curricular amb el professorat abans de publicar.
 
 ## Ressaltat semàntic
-Les paraules clau dels enunciats i de la retroacció es destaquen selectivament amb groc ambre (#FFCF70) i negreta, mitjançant la classe compartida `keyword`. No es revela la resposta ni es depèn només del color. Reviseu el contrast i la llegibilitat en cada joc.
+Les paraules clau dels enunciats i de la retroacció es destaquen selectivament amb tinta ambre fosc (#754700) sobre fons clar (#FFF0CB) i negreta, mitjançant la classe compartida `keyword`. No es revela la resposta ni es depèn només del color. Reviseu el contrast i la llegibilitat en cada joc.
