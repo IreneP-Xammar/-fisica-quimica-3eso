@@ -14,3 +14,8 @@ Els jocs funcionen al navegador sense registre. Els rècords es desen localment.
 - `corporate-memphis`: branca d'origen del redisseny; es conserva com a referència de la transició, no com una segona línia de desenvolupament.
 
 Consulteu [CONTRIBUTING.md](CONTRIBUTING.md), [DESIGN.md](DESIGN.md) i [PEDAGOGY.md](PEDAGOGY.md) abans de contribuir.
+
+
+## Biblioteca de mecàniques
+
+Voleu crear un joc sobre un altre tema o curs? Consulteu el [catàleg de mecàniques reutilitzables](MECHANICS.md): fitxes dels 13 jocs base, exemples d'adaptació i una plantilla per demanar i documentar nous minijocs.
