@@ -24,3 +24,8 @@ node tests/atom-builder-redux-smoke.cjs
 ```
 
 La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les altres dues executen el joc amb una simulació mínima del DOM. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+
+
+## Reutilització de mecàniques
+
+Abans de crear un joc, consulteu [MECHANICS.md](MECHANICS.md) i escolliu si convé reutilitzar una mecànica existent o introduir-ne una de nova. En noves implementacions, procureu separar la lògica del joc, les dades didàctiques, la configuració i la representació. Manteniu intactes els jocs base validats si l'adaptació és un joc independent. Afegiu al catàleg de mecàniques una fitxa del patró nou o una referència a la variant, amb la progressió, els punts d'adaptació i les proves pendents.
