@@ -18,4 +18,4 @@ Consulteu [CONTRIBUTING.md](CONTRIBUTING.md), [DESIGN.md](DESIGN.md) i [PEDAGOGY
 
 ## Biblioteca de mecàniques
 
-Voleu crear un joc sobre un altre tema o curs? Consulteu el [catàleg de mecàniques reutilitzables](MECHANICS.md): fitxes dels 13 jocs base, exemples d'adaptació i una plantilla per demanar i documentar nous minijocs.
+Voleu crear un joc sobre un altre tema o curs? Consulteu el [catàleg de mecàniques reutilitzables](MECHANICS.md): fitxes individuals dels jocs amb cinc classificacions (família, mecànica, ciència, nivell educatiu i temàtica), exemples d'adaptació i una plantilla per demanar i documentar nous minijocs.
