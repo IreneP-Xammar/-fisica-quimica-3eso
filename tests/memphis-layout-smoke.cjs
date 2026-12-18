@@ -2,7 +2,7 @@
 // Static regression check of the topic catalogue, adopted game UI and local dependencies.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const window={};vm.runInNewContext(fs.readFileSync('shared/catalog.js','utf8'),{window});
-assert.equal(window.FQ_GAMES.length,13);
+assert.equal(window.FQ_GAMES.length,14);
 const ids=new Set();
 for(const g of window.FQ_GAMES){
  assert.ok(!ids.has(g.id));ids.add(g.id);
@@ -18,4 +18,4 @@ for(const g of window.FQ_GAMES){
  const thumb=fs.readFileSync(g.thumbnail,'utf8');assert.match(thumb,/viewBox="0 0 640 360"/);
  cp.execFileSync(process.execPath,['--check',path.join(path.dirname(g.url),'game.js')]);
 }
-console.log('PASS: 13 catalog entries, adopted game UI, original navigation, script syntax, required controls, relative dependencies, unique ids, 16:9 thumbnails.');
+console.log('PASS: 14 catalog entries, adopted game UI, original navigation, script syntax, required controls, relative dependencies, unique ids, 16:9 thumbnails.');

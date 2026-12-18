@@ -1,0 +1,39 @@
+.game-element-pop .panel {display:grid;gap:12px}
+.mission {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 4px}
+.mission p {margin:0;color:var(--muted);font-size:.92rem;font-weight:700}
+.game-element-pop .mission h2 {margin-top:3px;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+.field {position:relative;overflow:hidden;border:1px solid #D7CDEB;border-radius:20px;background:#F0EAFB}
+.board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 15px;padding:8px 18px 10px;max-width:780px;margin:auto}
+.game-element-pop button.hole {position:relative;display:grid;place-items:center;min-height:0;height:clamp(122px,20vh,170px);border:2px solid transparent;background:transparent;overflow:hidden;padding:0;box-shadow:none;border-radius:16px;cursor:default;touch-action:manipulation;isolation:isolate}
+.game-element-pop button.hole.active {cursor:pointer}
+.game-element-pop button.hole:not(.active):hover {background:transparent}
+.game-element-pop button.hole.active:hover {background:#E4D9F6;border-color:#C5B3E5}
+.game-element-pop button.hole:active {transform:none}
+.game-element-pop button.hole:focus-visible {outline-offset:-4px}
+.earth,.burrow {position:absolute;width:72%;max-width:152px;height:29%;bottom:8%;border-radius:50%;background:#C69D83;z-index:0}
+.earth {transform:rotate(-5deg);box-shadow:0 6px 0 #B18772}
+.burrow {height:19%;width:61%;max-width:130px;bottom:15%;background:#503B47;transform:rotate(-5deg)}
+.mole-window {position:absolute;inset:0 0 20%;overflow:hidden;pointer-events:none}
+.mole {position:absolute;height:90%;width:62%;max-width:128px;left:50%;bottom:0;transform:translate(-50%,105%);border-radius:54% 54% 25% 25% / 52% 52% 18% 18%;background:#B48976;border:2px solid #624D51;transition:transform .19s cubic-bezier(.15,.8,.25,1.15);opacity:0}
+.active .mole {transform:translate(-50%,0);opacity:1}
+.ear {position:absolute;top:3%;width:25%;aspect-ratio:1;border-radius:50%;background:#B48976;border:2px solid #624D51;z-index:-1}
+.ear.left {left:-4%}.ear.right {right:-4%}
+.face {position:absolute;left:50%;top:31%;width:55%;height:28%;transform:translateX(-50%);background:#E5C5A3;border-radius:50%}
+.face::before,.face::after {content:"";position:absolute;top:-30%;width:9px;height:9px;background:#29334E;border-radius:50%}
+.face::before {left:4%}.face::after {right:4%}
+.nose {position:absolute;left:50%;top:13%;width:24%;height:22%;background:#29334E;border-radius:50%;transform:translateX(-50%)}
+.symbol {position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:80%;height:40%;display:grid;place-items:center;border:2px solid #493B50;border-radius:9px;background:#FFF6DB;color:#29334E;font:850 clamp(1.6rem,4vw,2.35rem)/1 var(--heading);box-shadow:0 3px 0 #6F554E}
+.paw {position:absolute;z-index:2;bottom:19%;width:15%;height:15%;background:#E5C5A3;border:1px solid #624D51;border-radius:50%}
+.paw.left {left:3%}.paw.right {right:3%}
+.key-number {position:absolute;right:9px;bottom:8px;color:#625076;background:#FFF;border:1px solid #D7CDEB;border-radius:7px;width:25px;height:25px;display:grid;place-items:center;font-size:.81rem}
+.timer {position:absolute;bottom:1%;width:36%;height:4px;max-width:100px;border-radius:9px;background:#6555BE;transform:scaleX(var(--remaining,0));transform-origin:left;opacity:0}
+.active .timer {opacity:1}
+.overlay {position:absolute;inset:0;display:grid;place-items:center;padding:15px;background:#F0EAFBE8;z-index:5}
+.overlay[hidden]{display:none}
+.overlay-card {max-width:430px;background:white;border:2px solid #C5B3E5;border-radius:20px;padding:24px;text-align:center;box-shadow:0 5px 0 #D4C7E9}
+.overlay-card h2 {font-size:1.6rem}
+.overlay-card p {margin:12px 0 18px}
+.game-element-pop #feedback {min-height:53px;padding:10px 13px;display:flex;align-items:center}
+@media(min-width:851px) and (max-height:800px){.game-element-pop main{padding-block:10px}.game-element-pop .game-title{margin-bottom:9px}.game-element-pop .panel{gap:9px}.game-element-pop button.hole{height:clamp(120px,20vh,152px)}}
+@media(max-width:600px){.board{gap:4px;padding:7px}.game-element-pop button.hole{height:125px}.mole{width:72%}.key-number{bottom:4px;right:4px}.overlay-card{padding:16px}}
+@media(forced-colors:active){.game-element-pop button.hole{border:1px solid CanvasText}.symbol{border:2px solid CanvasText}.active .symbol{background:Canvas;color:CanvasText}}
