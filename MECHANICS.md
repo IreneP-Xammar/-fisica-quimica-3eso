@@ -114,7 +114,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Canviar:** les parelles `{value,name}` i els paràmetres de `content.js`, la funció `distractor`, els textos, les icones i la retroacció de l'adaptador a `game.js`. Si una pregunta admet múltiples respostes correctes diferents, cal adaptar el generador i la classificació de dianes: aquesta versió fa servir una única parella correcta per objectiu.
 - **Accessibilitat:** nom de l'element ressaltat, símbols llegibles, sis botons numerats (clic, tacte o tecles 1–6), pausa manual i automàtica en ocultar la pestanya, so opcional, respecte a moviment reduït.
 - **Exemple:** «Un Element Pop que demani el nom d'una roca i mostri diferents fotografies o noms en dianes emergents». Adaptar el tipus d'ítem i l'art amb criteris curriculars.
-- **Proves i limitacions:** proves automatitzades del motor i de regressió del catàleg; miniatura SVG renderitzada. No s'ha pogut iniciar el navegador local, de manera que la partida interactiva, les mides reals, la dificultat, el so i l'adequació curricular encara requereixen validació docent. 
+- **Proves i limitacions:** proves automatitzades del motor i de regressió del catàleg; miniatura SVG renderitzada. No s'ha pogut iniciar el navegador local per a la comprovació interactiva independent. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026.
 
 ### Element Pop Redux — selecció de dianes emergents en sentit invers
 
@@ -130,7 +130,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Reutilitzar:** es conserva el motor, banc, configuració de nivells, adaptador i estil base, sense duplicar la lògica. L'opció `reverse` de `ElementPopVariant` intercanvia la pregunta i les dianes; si una nova temàtica exigeix altres tipus d'ítems o més d'una resposta vàlida cal adaptar el motor.
 - **Accessibilitat:** mateixos controls, pauses, ressaltat semàntic, so opcional i moviment reduït; les etiquetes accessibles també mostren noms. Es manté inicialment la mateixa temporització, encara que la lectura dels noms pot requerir més temps.
 - **Exemple d'adaptació:** «Un Element Pop Redux que mostri el símbol d'una magnitud i demani el nom de la magnitud».
-- **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat. Pendent validar al navegador la comoditat de lectura, l'amplada dels cartells i la temporització amb el professorat.
+- **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual al navegador.
 
 ### Density Lab — predicció quantitativa amb simulació visual
 
