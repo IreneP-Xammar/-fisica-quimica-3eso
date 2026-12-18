@@ -27,7 +27,9 @@ function run(reverse){
   const audio={enabled:true,volume:.4,play(){throw Error("audio unavailable");},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}};
   const document={getElementById:id=>nodes[id],createElement:()=>new Node(),addEventListener:(type,fn)=>events[type]=fn,hidden:false};
   let session;
-  const window={PointerEvent:function(){},FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})}};
+  const musicEvents=[];
+  const music={bind:key=>musicEvents.push("bind:"+key),start:()=>musicEvents.push("start"),pause:()=>musicEvents.push("pause"),resume:()=>musicEvents.push("resume"),stop:()=>musicEvents.push("stop")};
+  const window={PointerEvent:function(){},FQAudio:audio,FQMusic:music,FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})}};
   const ctx=vm.createContext({window,document,Math:math,performance:{now:()=>now},requestAnimationFrame:fn=>{scheduled.set(++frame,fn);return frame;},cancelAnimationFrame:id=>scheduled.delete(id)});
   function load(path){vm.runInContext(read(path),ctx,{filename:path});}
   load("shared/timed-input.js");load(root+"content.js");load(root+"engine.js");
@@ -48,7 +50,7 @@ function run(reverse){
     for(let i=0;i<limit;i++){const value=fn();if(value)return value;tick();}
     throw Error("Temps de prova esgotat");
   }
-  nodes.start.onclick();assert.ok(target());
+  assert.deepEqual(musicEvents,["bind:mountain"]);nodes.start.onclick();assert.equal(musicEvents.at(-1),"start");assert.ok(target());
   let first=waitFor(correct);
   assert.match(first.b.attrs["aria-label"],new RegExp(label(target()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$"));
   // Prem un talp correcte just abans que caduqui. El clic derivat
@@ -69,9 +71,9 @@ function run(reverse){
   const wrong=waitFor(()=>{if(incorrect())return incorrect();if(correct())click(correct());});
   click(wrong);assert.equal(nodes["error-count"].textContent,"1/3");
   click(waitFor(correct));assert.equal(nodes["error-count"].textContent,"0/3");
-  nodes.pause.onclick();assert.equal(nodes.pause.textContent,"Continua");
+  nodes.pause.onclick();assert.equal(musicEvents.at(-1),"pause");assert.equal(nodes.pause.textContent,"Continua");
   const before=nodes.points.textContent;for(let i=0;i<100;i++)tick();
-  assert.equal(nodes.points.textContent,before);nodes.pause.onclick();
+  assert.equal(nodes.points.textContent,before);nodes.pause.onclick();assert.equal(musicEvents.at(-1),"resume");
   // Recorre els cinc nivells i verifica la correspondència de totes les dianes.
   let seen=new Set();
   for(let i=0;i<15000 && nodes.message.textContent!=="Partida completada!";i++){
@@ -82,13 +84,13 @@ function run(reverse){
   assert.equal(nodes.points.textContent,"5000 punts");assert.equal(nodes.level.textContent,"Nivell 5/5");
   assert.equal(seen.size,5);
   assert.deepEqual(saved,[{id:reverse?"element-pop-redux":"element-pop",score:5000}]);
-  assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
-  nodes.start.onclick();assert.equal(nodes["error-count"].textContent,"0/3");
+  assert.equal(musicEvents.at(-1),"stop");assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
+  nodes.start.onclick();assert.equal(musicEvents.at(-1),"start");assert.equal(nodes["error-count"].textContent,"0/3");
   assert.equal(nodes.points.textContent,"0 punts");
   // Totes les respostes visibles han de correspondre al sentit correcte.
   const restarted=waitFor(correct);assert.equal(restarted.b.symbol.textContent,label(target()));
   for(let i=0;i<2000&&nodes.message.textContent!=="GAME OVER";i++)tick();
-  assert.equal(nodes.message.textContent,"GAME OVER");
+  assert.equal(nodes.message.textContent,"GAME OVER");assert.equal(musicEvents.at(-1),"stop");
   assert.equal(nodes["error-count"].textContent,"3/3");
   assert.equal(completions.length,1);assert.equal(saved[1].id,reverse?"element-pop-redux":"element-pop");
 }

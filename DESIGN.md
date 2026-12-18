@@ -32,6 +32,7 @@ Logotips vectorials a `assets/brand/`: `logo.svg` (complet), `mark.svg` (símbol
 - HUD amb nivell, puntuació, progrés i errors consecutius quan correspongui; les marques de color han d'anar acompanyades de nombres o text. Respectar les regles pròpies de cada joc.
 - Acció principal lila, accions secundàries neutres, botons arrodonits i objectius tàctils de 44 px sempre que sigui viable. Focus visible i accés per teclat i tacte.
 - Retroacció textual d'encert i d'error; verd fosc sobre verd clar i coral fosc sobre coral clar. Botó de repte següent en posició estable. So opcional i respecte a `prefers-reduced-motion` quan sigui pertinent.
+- Als jocs amb música, controls d’efectes i música separats, cadascun amb volum i estat activat/desactivat; crèdit musical visible. Música desactivada per defecte, sense efectes sobre la mecànica.
 - No modificar la geometria, el significat dels colors científics o les mecàniques en fer adaptacions visuals. Els protons d'Atom Builder són coral, els neutrons grocs amb contorn discontinu i els electrons blaus; a Redux les fletxes ocupades són plenes i les buides tenen contorn.
 - Miniatures SVG 16:9 fidels a la interfície i al contingut real, no reinterpretacions artístiques.
 

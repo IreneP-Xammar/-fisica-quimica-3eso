@@ -31,7 +31,9 @@ function run(game){
   const audio={enabled:true,volume:.4,play(){throw Error("audio unavailable");},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}};
   const document={getElementById:id=>nodes[id],createElement:tag=>new Node(tag),createTextNode:text=>({textContent:text}),addEventListener:(type,fn)=>events[type]=fn,hidden:false};
   let session;
-  const window={PointerEvent:function(){},FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})}};
+  const musicEvents=[];
+  const music={bind:key=>musicEvents.push("bind:"+key),start:()=>musicEvents.push("start"),pause:()=>musicEvents.push("pause"),resume:()=>musicEvents.push("resume"),stop:()=>musicEvents.push("stop")};
+  const window={PointerEvent:function(){},FQAudio:audio,FQMusic:music,FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})}};
   const ctx=vm.createContext({window,document,Math:math,performance:{now:()=>now},setTimeout:()=>0,requestAnimationFrame:fn=>{scheduled.set(++frame,fn);return frame;},cancelAnimationFrame:id=>scheduled.delete(id)});
   function load(path){vm.runInContext(read(path),ctx,{filename:path});}
   load("shared/timed-input.js");load("games/"+game+"/game.js");
@@ -52,7 +54,10 @@ function run(game){
       buttons[slot].dispatch("click",{detail:1,pointerType:"mouse"});
     }
   }
-  nodes.start.onclick();waitFor(()=>readState('state==="play"&&notes.length>0'));
+  assert.deepEqual(musicEvents,["bind:ode"]);
+  nodes.start.onclick();nodes.pause.onclick();nodes.pause.onclick();
+  assert.deepEqual(musicEvents,["bind:ode","start","pause","resume"]);
+  waitFor(()=>readState('state==="play"&&notes.length>0'));
   let n=readState("notes[0]");hit(n.slot);
   assert.equal(nodes.points.textContent,"0 punts");
   assert.equal(nodes["error-count"].textContent,"1/7");assert.match(nodes.feedback.textContent,/Massa aviat/);
@@ -75,8 +80,8 @@ function run(game){
   }
   assert.equal(nodes.points.textContent,"5000 punts");assert.equal(nodes.level.textContent,"Nivell 5/5");
   assert.deepEqual(saved,[{id:game,score:5000}]);
-  assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
-  nodes.start.onclick();
+  assert.equal(musicEvents.at(-1),"stop");assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
+  nodes.start.onclick();assert.equal(musicEvents.at(-1),"start");
   assert.equal(nodes.points.textContent,"0 punts");assert.equal(nodes["error-count"].textContent,"0/7");
 }
 run("element-beat");run("element-beat-redux");

@@ -15,6 +15,10 @@ Categories: fisica, quimica, biologia, geologia, tecnologia. Assignar curs i con
 
 En tots els jocs, carregar `shared/session.js` després de `shared/scores.js` i abans de l'adaptador. Registrar `FQSession.bind(id, () => score)` amb la puntuació real del motor (getter), i invocar `FQSession.complete(id, score)` només quan es completen tots els nivells, després de desar el rècord. El botó Menú principal conserva el rècord màxim local de la partida en curs; sortir amb zero punts no crea cap rècord nou. El diàleg és natiu, accessible amb teclat i no requereix dependències.
 
+## Música opcional
+
+Els jocs amb música carreguen `shared/music-tracks.js` i `shared/music.js` abans de l'adaptador. El motor de música és independent de FQAudio i de la validació d'encerts. Incloure els controls `music`, `music-volume` i el crèdit `music-credit`, registrar `FQMusic.bind(clau)` i cridar `start()`, `pause()`, `resume()` i `stop()` en les transicions de la partida. No afegir enregistraments, arranjaments o MIDI de tercers sense una llicència comprovada. Consulteu [la documentació i les fonts dels MIDI](assets/music/README.md). La música no és necessària per jugar.
+
 ## Proves de regressió
 
 Des de l'arrel del repositori, amb Node.js (sense dependències addicionals), executeu:
@@ -29,9 +33,10 @@ node tests/timed-input-smoke.cjs
 node tests/conductivity-connect-smoke.cjs
 node tests/catalog-filter-smoke.cjs
 node tests/session-smoke.cjs
+node tests/music-smoke.cjs
 ```
 
-La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. La prova del catàleg executa els filtres de disciplina, curs i contingut amb DOM simulat. La prova de sessió comprova la sortida voluntària, el màxim local i el tancament del diàleg en un DOM simulat. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. La prova del catàleg executa els filtres de disciplina, curs i contingut amb DOM simulat. La prova de sessió comprova la sortida voluntària, el màxim local i el tancament del diàleg en un DOM simulat. La prova de música valida la correspondència dels MIDI, els bucles, el control independent, les transicions i les fallades d’àudio amb AudioContext simulat; no comprova el timbre real. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
 
 
 ## Reutilització de mecàniques

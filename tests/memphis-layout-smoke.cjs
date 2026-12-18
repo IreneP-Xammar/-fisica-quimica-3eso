@@ -11,6 +11,10 @@ for(const g of window.FQ_GAMES){
  assert.match(s,/href="\.\.\/\.\.\/shared\/memphis-game\.css"/);
  assert.match(s,/class="catalog-back"[^>]*aria-label="Torna al menú principal de Science Arcade">[\s\S]*?<\/svg>\s*Menú principal\s*<\/a>/);
  assert.ok(s.indexOf('src="../../shared/scores.js"')<s.indexOf('src="../../shared/session.js"')&&s.indexOf('src="../../shared/session.js"')<s.indexOf('src="game.js"'),g.id+' shared session order');
+ if(g.id.startsWith("element-beat")||g.id.startsWith("element-pop")){
+  assert.match(s,/id="music"/);assert.match(s,/id="music-volume"/);assert.match(s,/id="music-credit"/);
+  assert.ok(s.indexOf('src="../../shared/music-tracks.js"')<s.indexOf('src="../../shared/music.js"')&&s.indexOf('src="../../shared/music.js"')<s.indexOf('src="game.js"'));
+ }else assert.ok(!s.includes('shared/music.js'));
  const adapter=fs.readFileSync(g.id==='element-pop-redux'?'games/element-pop/game.js':path.join(path.dirname(g.url),'game.js'),'utf8');
  assert.match(adapter,/FQSession\?\.bind\(/,g.id+' menu hook');
  assert.match(adapter,/FQSession\?\.complete\(/,g.id+' victory hook');

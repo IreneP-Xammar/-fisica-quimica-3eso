@@ -300,6 +300,10 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Canviar:** `names`, `tools`, `refs`, `art`, `toolArt`, `round`, `test`, `check` i el model de resultats. La duresa és una escala ordinal i la comparació actual és una simplificació; altres experiments poden tenir resultats categòrics, intervals, incertesa o proves no concloents. Verificar que la conclusió es pot deduir amb el pressupost de proves.
 - **Exemple:** «Un Mohs Lab per investigar propietats de materials (magnetisme, conductivitat, flotabilitat...) i identificar la mostra a partir d'evidències».
 
+### Música opcional als jocs temporitzats (18/12/2026)
+
+Element Beat i Redux reprodueixen un arranjament MIDI de l'Himne a l'alegria (Beethoven); Element Pop i Redux, A la sala del rei de la muntanya (Grieg). Música de fons opcional, sense sincronització amb les dianes ni alteració de la puntuació. `shared/music.js` és un motor reutilitzable i independent de `shared/audio.js`; els controls de volum i les preferències també són independents. Els MIDI i les fonts es documenten a [assets/music/README.md](assets/music/README.md). Música desactivada per defecte, només durant la partida. Proves de motor i integració automatitzades amb simulació; pendent la comprovació auditiva al navegador.
+
 ### Navegació i final de partida (18/12/2026)
 
 Tots els jocs integren `shared/session.js`. En sortir amb la fletxa Menú principal es desa la puntuació acumulada si supera el millor rècord del joc (emmagatzemat al mateix navegador). En completar tots els nivells es mostra un diàleg «Enhorabona!» amb la puntuació final; en tancar-lo amb el botó, la creu o Esc, es torna a la portada. En perdre es conserva el GAME OVER i la possibilitat de tornar a jugar. No es recupera la partida ni es reinicien els rècords existents. Recycle Factory mostra el diàleg després de l'animació de l'últim lot. La prova automatitzada de sessió simula el DOM; resta comprovar la presentació al navegador.
