@@ -91,8 +91,11 @@ async function test(){
   }
   for(const g of student.window.FQ_GAMES){
     const html=read(g.url);
+    assert.match(html,/shared\/session\.js\?v=panell-20261218/,g.id);
+    if(html.includes("shared/audio.js"))assert.match(html,/shared\/audio\.js\?v=panell-20261218/,g.id);
+    if(html.includes("shared/music.js"))assert.match(html,/shared\/music\.js\?v=panell-20261218/,g.id);
     assert.ok(html.indexOf("shared/classroom.js")>=0&&html.indexOf("shared/classroom.js")<html.indexOf("shared/session.js"),g.id);
-    const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>read(path.join(path.dirname(g.url),m[1])));
+    const scripts=[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>read(path.join(path.dirname(g.url),m[1].split("?")[0])));
     assert.ok(scripts.some(s=>/FQSession\??\.bind/.test(s)),g.id);
   }
   console.log("PASS: panell docent, filtres combinats, selecció buida i manual, enllaç copiat, catàleg limitat, rècords, navegació, bloqueig de música i efectes i preservació de preferències.");

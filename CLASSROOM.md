@@ -26,6 +26,10 @@ Carregueu el mòdul abans del catàleg a la portada i abans de la sessió i els 
 
 **Limitació:** és una configuració client, no un sistema d'autorització. L'alumnat pot accedir al catàleg públic directament o modificar els paràmetres de l'adreça. No impedeix l'accés directe a un joc fora de l'enllaç. No promet un bloqueig de seguretat ni fa seguiment de l'alumnat.
 
+## Publicació i memòria cau
+
+Quan es modifica una dependència compartida que canvia el comportament del mode aula, actualitzeu el paràmetre de versió de les referències HTML afectades. Això evita combinar una pàgina nova amb motors d’àudio o sessió desats a la memòria cau d’una versió anterior.
+
 ## Validació
 
 Executeu `node tests/classroom-smoke.cjs` i les proves de regressió de CONTRIBUTING.md. La prova del panell utilitza DOM simulat, comprova els filtres, enllaços, navegació, controls i motors d'àudio, preferències, els 16 jocs i els rècords. Abans de publicar, cal comprovar en un navegador real: maquetació en ordinador/tauleta, teclat, còpia de l'enllaç, previsualització, cada joc i retorn al menú, i àudio real en mode silenciós i normal.
