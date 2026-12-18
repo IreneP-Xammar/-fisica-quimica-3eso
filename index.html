@@ -27,14 +27,14 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">Ciències · ESO</p>
+        <p class="eyebrow">Ciències i tecnologia · ESO</p>
         <h1 id="hero-title">Juga, experimenta, <span>aprèn.</span></h1>
-        <p class="tagline">Explora la ciència a través dels minijocs i supera el teu rècord personal.</p>
+        <p class="tagline">Explora la ciència i la tecnologia a través dels minijocs i supera el teu rècord personal.</p>
         <a class="play" href="#catalog">Explora els minijocs <span aria-hidden="true">↓</span></a>
       </div>
       <img class="hero-logo" src="assets/brand/logo.svg" alt="Science Arcade" width="1590" height="835">
     </section>
-    <section class="disciplines" aria-label="Disciplines científiques">
+    <section class="disciplines" aria-label="Disciplines">
       <button class="discipline fisica" data-filter="fisica" aria-pressed="false">
         <span class="discipline-icon" aria-hidden="true">ϟ</span>
         <strong>Física</strong><span>Moviment, forces i energia</span><small data-count="fisica"></small>
@@ -51,6 +51,10 @@
         <span class="discipline-icon" aria-hidden="true">◆</span>
         <strong>Geologia</strong><span>Minerals, roques i planeta Terra</span><small data-count="geologia"></small>
       </button>
+      <button class="discipline tecnologia" data-filter="tecnologia" aria-pressed="false">
+        <span class="discipline-icon" aria-hidden="true">⚙︎</span>
+        <strong>Tecnologia</strong><span>Materials, electricitat i mecanismes</span><small data-count="tecnologia"></small>
+      </button>
     </section>
     <section class="panel" id="catalog">
       <h2>Tria un minijoc</h2>
@@ -60,6 +64,7 @@
         <button class="quimica" data-filter="quimica" aria-pressed="false">Química</button>
         <button class="biologia" data-filter="biologia" aria-pressed="false">Biologia</button>
         <button class="geologia" data-filter="geologia" aria-pressed="false">Geologia</button>
+        <button class="tecnologia" data-filter="tecnologia" aria-pressed="false">Tecnologia</button>
       </div>
       <div class="selectors">
         <label>Curs <select id="course"><option value="all">Tots els cursos</option></select></label>
@@ -77,7 +82,7 @@
   </main>
   <footer>
     <img src="assets/brand/mark.svg" alt="" width="34" height="36">
-    <span>Science Arcade · Projecte educatiu de ciències · Institut Eugeni Xammar</span>
+    <span>Science Arcade · Projecte educatiu de ciències i tecnologia · Institut Eugeni Xammar</span>
   </footer>
 </body>
 </html>

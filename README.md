@@ -1,6 +1,6 @@
 # Science Arcade
 
-Plataforma educativa de minijocs de física, química, biologia i geologia per a l’ESO de l'Institut Eugeni Xammar. Juga, experimenta, aprèn.
+Plataforma educativa de minijocs de física, química, biologia, geologia i tecnologia per a l’ESO de l'Institut Eugeni Xammar. Juga, experimenta, aprèn.
 
 [Obre Science Arcade](https://irenep-xammar.github.io/-fisica-quimica-3eso/)
 
