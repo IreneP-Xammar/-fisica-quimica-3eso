@@ -5,7 +5,7 @@
   const variant=window.ElementPopVariant||{id:"element-pop",reverse:false};
   const targetLabel=item=>variant.reverse?item.value:item.name;
   const moleLabel=item=>variant.reverse?item.name:item.value;
-  const audio=window.FQAudio;
+  const audio=window.FQAudio,input=window.FQTimedInput;
   const feedback=$("feedback");
   const leds=[...$("errors").querySelectorAll("i")];
   const buttons=Array.from({length:config.slots},(_,index)=>{
@@ -14,7 +14,7 @@
     button.innerHTML='<span class="earth" aria-hidden="true"></span><span class="burrow" aria-hidden="true"></span><span class="mole-window" aria-hidden="true"><span class="mole"><span class="ear left"></span><span class="ear right"></span><span class="face"><span class="nose"></span></span><span class="paw left"></span><span class="paw right"></span><span class="symbol"></span></span></span><span class="key-number" aria-hidden="true">'+(index+1)+'</span><span class="timer" aria-hidden="true"></span>';
     button.setAttribute("aria-label","Forat "+(index+1)+": buit");
     button.setAttribute("aria-disabled","true");
-    button.addEventListener("click",()=>select(index));
+    input.bind(button,()=>select(index));
     $("board").append(button);
     return button;
   });
@@ -33,16 +33,16 @@
   function event({type,item,target,score,level}){
     if(type==="target"){
       $("target-name").textContent=targetLabel(target);
-      if(level>0){audio.play("level");showFeedback("Nivell superat! Nou element: "+targetLabel(target)+".","good");}
-      else {audio.play("start");showFeedback(variant.reverse?"Prepara’t: busca el nom de l’element destacat.":"Prepara’t: busca el símbol de l’element destacat.");}
+      if(level>0){input.play(audio,"level");showFeedback("+100 · Nivell superat! Nou element: "+targetLabel(target)+".","good");}
+      else {input.play(audio,"start");showFeedback(variant.reverse?"Prepara’t: busca el nom de l’element destacat.":"Prepara’t: busca el símbol de l’element destacat.");}
     }else if(type==="hit"){
-      audio.play("hit");showFeedback("+100 · "+item.name+" ("+item.value+").","good");
+      input.play(audio,"hit");showFeedback("+100 · "+item.name+" ("+item.value+").","good");
     }else if(type==="wrong"){
-      audio.play("wrong");showFeedback("Incorrecte: "+item.value+" correspon a "+item.name.toLocaleLowerCase("ca")+".","bad");
+      input.play(audio,"wrong");showFeedback("Incorrecte: "+item.value+" correspon a "+item.name.toLocaleLowerCase("ca")+".","bad");
     }else if(type==="miss"){
-      audio.play("miss");showFeedback(variant.reverse?"Se t’ha escapat "+item.name.toLocaleLowerCase("ca")+" ("+item.value+").":"Se t’ha escapat "+item.value+" ("+item.name.toLocaleLowerCase("ca")+").","bad");
+      input.play(audio,"miss");showFeedback(variant.reverse?"Se t’ha escapat "+item.name.toLocaleLowerCase("ca")+" ("+item.value+").":"Se t’ha escapat "+item.value+" ("+item.name.toLocaleLowerCase("ca")+").","bad");
     }else if(type==="win"||type==="lose"){
-      audio.play(type);
+      input.play(audio,type);
       window.FQScores.save(variant.id,score);
     }
   }
@@ -98,7 +98,9 @@
     cancelAnimationFrame(frame);last=performance.now();render();frame=requestAnimationFrame(tick);
   }
   function select(index){
-    engine.select(index);render();
+    const id=renderedIds[index];
+    if(engine.phase!=="play"||id===null)return;
+    engine.select(index,id);render();
     if(engine.phase==="won"||engine.phase==="lost")cancelAnimationFrame(frame);
   }
   function start(){
@@ -115,7 +117,7 @@
     $("sound").setAttribute("aria-pressed",String(audio.enabled));
     $("volume").value=Math.round(audio.volume*100);
   }
-  $("sound").onclick=()=>{audio.configure(!audio.enabled,audio.volume);soundUI();if(audio.enabled)audio.play("start");};
+  $("sound").onclick=()=>{audio.configure(!audio.enabled,audio.volume);soundUI();if(audio.enabled)input.play(audio,"start");};
   $("volume").oninput=()=>audio.configure(audio.enabled,Number($("volume").value)/100);
   $("start").onclick=start;$("pause").onclick=togglePause;
   document.addEventListener("keydown",event=>{

@@ -24,12 +24,12 @@ function run(reverse){
   let now=0,frame=0,scheduled=new Map(),saved=[],events={},seed=7389;
   const math=Object.create(Math);
   math.random=()=>((seed=(seed*1664525+1013904223)>>>0)/2**32);
-  const audio={enabled:false,volume:.4,play(){},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}};
+  const audio={enabled:true,volume:.4,play(){throw Error("audio unavailable");},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}};
   const document={getElementById:id=>nodes[id],createElement:()=>new Node(),addEventListener:(type,fn)=>events[type]=fn,hidden:false};
-  const window={FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})}};
+  const window={PointerEvent:function(){},FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})}};
   const ctx=vm.createContext({window,document,Math:math,performance:{now:()=>now},requestAnimationFrame:fn=>{scheduled.set(++frame,fn);return frame;},cancelAnimationFrame:id=>scheduled.delete(id)});
   function load(path){vm.runInContext(read(path),ctx,{filename:path});}
-  load(root+"content.js");load(root+"engine.js");
+  load("shared/timed-input.js");load(root+"content.js");load(root+"engine.js");
   if(reverse)load("games/element-pop-redux/game.js");
   load(root+"game.js");
   const bank=window.ElementPopContent.items;
@@ -38,7 +38,7 @@ function run(reverse){
   const available=()=>buttons.map((b,i)=>({b,i})).filter(({b})=>b.classes.has("active"));
   const correct=()=>available().find(({b})=>b.symbol.textContent===label(target()));
   const incorrect=()=>available().find(({b})=>b.symbol.textContent!==label(target()));
-  const click=x=>x.b.events.click();
+  const click=x=>x.b.events.click({detail:0,pointerType:""});
   function tick(ms=100){
     now+=ms;
     const queued=[...scheduled];scheduled.clear();queued.forEach(([,fn])=>fn(now));
@@ -50,9 +50,20 @@ function run(reverse){
   nodes.start.onclick();assert.ok(target());
   let first=waitFor(correct);
   assert.match(first.b.attrs["aria-label"],new RegExp(label(target()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$"));
-  // Tecla numèrica també selecciona la mateixa diana.
-  events.keydown({key:String(first.i+1),target:new Node(),preventDefault(){}});
+  // Prem un talp correcte just abans que caduqui. El clic derivat
+  // d'alliberar el ratolí després del límit no pot perdre ni duplicar l'encert.
+  for(let i=0;i<39;i++)tick();
+  assert.ok(first.b.classes.has("active"));
+  first.b.events.pointerdown({button:0,isPrimary:true,pointerType:"mouse"});
   assert.equal(nodes.points.textContent,"100 punts");
+  for(let i=0;i<9;i++)tick();
+  first.b.events.click({detail:1,pointerType:"mouse"});
+  assert.equal(nodes.points.textContent,"100 punts");
+  assert.equal(nodes["error-count"].textContent,"0/3");
+  // Tecla numèrica també selecciona la diana visible.
+  first=waitFor(correct);
+  events.keydown({key:String(first.i+1),target:new Node(),preventDefault(){}});
+  assert.equal(nodes.points.textContent,"200 punts");
   // Comprova que clicar un distractor suma un error i un encert el reinicia.
   const wrong=waitFor(()=>{if(incorrect())return incorrect();if(correct())click(correct());});
   click(wrong);assert.equal(nodes["error-count"].textContent,"1/3");
@@ -83,4 +94,4 @@ run(false);run(true);
 const redux=read("games/element-pop-redux/index.html");
 assert.ok(redux.indexOf('src="game.js"')<redux.indexOf('src="../element-pop/game.js"'));
 assert.match(redux,/Troba el nom de:/);
-console.log("PASS: dues direccions, etiquetes accessibles, teclat, errors i reinici, pausa, cinc nivells, rècords independents i GAME OVER (DOM simulat).");
+console.log("PASS: dues direccions, punter abans de caducitat, clic posterior sense duplicar, so fallit, teclat, cinc nivells, rècords independents i GAME OVER (DOM simulat).");

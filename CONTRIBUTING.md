@@ -23,6 +23,7 @@ node tests/atom-builder-smoke.cjs
 node tests/atom-builder-redux-smoke.cjs
 node tests/element-pop-smoke.cjs
 node tests/element-pop-variants-smoke.cjs
+node tests/timed-input-smoke.cjs
 node tests/conductivity-connect-smoke.cjs
 node tests/catalog-filter-smoke.cjs
 ```
