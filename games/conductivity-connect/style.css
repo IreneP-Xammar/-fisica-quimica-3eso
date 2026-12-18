@@ -1,0 +1,63 @@
+.game-conductivity-connect .panel {display:grid;gap:9px}
+.game-conductivity-connect .mission {padding:2px 3px}
+.game-conductivity-connect .mission h2 {font-size:clamp(1.05rem,2.1vw,1.35rem);letter-spacing:-.02em}
+.mission p {margin:3px 0 0;font-size:.81rem;color:var(--muted);font-weight:650}
+.board {
+  position:relative;display:grid;grid-template-columns:minmax(0,38%) minmax(0,35%);justify-content:space-between;
+  align-items:center;min-height:270px;gap:12px;padding:8px 18px;
+  max-width:1000px;width:100%;margin:auto;background:#EAF3FA;border:1px solid #C9DFEF;border-radius:20px;
+}
+#wires {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#wires path {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#wires .conductor {stroke:#276748}
+#wires .insulator {stroke:#6555BE}
+#wires .pending {stroke:#6555BE;stroke-dasharray:6 5}
+.materials,.categories {position:relative;display:grid;gap:3px;z-index:2}
+.categories {gap:clamp(28px,6vh,60px)}
+.game-conductivity-connect button.material,.game-conductivity-connect button.category {
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;
+  background:#FFF;border:2px solid #B6CBDD;min-height:44px;padding:6px 12px;color:var(--ink);
+  text-align:left;overflow-wrap:anywhere;letter-spacing:0;
+}
+.game-conductivity-connect button.material {touch-action:none;user-select:none;cursor:grab}
+.game-conductivity-connect button.material.selected {background:#EDE8F9;border-color:#6555BE;box-shadow:0 2px 0 #6555BE}
+.game-conductivity-connect button.material[aria-disabled=true] {cursor:default;background:#F7FAFC;color:#36455D}
+.game-conductivity-connect button.material.connected.conductor {border-color:#86C5A3}
+.game-conductivity-connect button.material.connected.insulator {border-color:#B5A0E5}
+.material .check {color:#205D3F;font-weight:900;flex:none}
+.game-conductivity-connect button.category {
+  min-height:80px;text-align:center;justify-content:center;flex-direction:column;font-size:clamp(1.05rem,2.8vw,1.45rem);font-weight:850;
+  padding:12px 8px;cursor:pointer;touch-action:manipulation;
+}
+.game-conductivity-connect button.category.conductor {background:#E4F4E9;border-color:#86C5A3;color:#205D3F}
+.game-conductivity-connect button.category.insulator {background:#EFEBF9;border-color:#B5A0E5;color:#58439D}
+.game-conductivity-connect button.category.ready:hover,.game-conductivity-connect button.category.hovered {outline:3px solid #6555BE;outline-offset:3px}
+.category small {font-size:.77rem;line-height:1.1;font-weight:700}
+.port {position:absolute;width:15px;height:15px;background:#6555BE;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #6555BE;top:50%;transform:translateY(-50%);pointer-events:none}
+.material .port {right:-9px}
+.category .port {left:-9px}
+.conductor .port {background:#276748;box-shadow:0 0 0 1px #276748}
+.insulator .port {background:#6555BE}
+.game-conductivity-connect button.material:active,.game-conductivity-connect button.category:active {transform:none}
+.outcome {display:flex;gap:9px;align-items:stretch}
+.game-conductivity-connect #feedback {flex:1;min-width:0;min-height:44px;padding:8px 12px;display:flex;align-items:center}
+.outcome button {flex:none}
+.outcome button[hidden] {display:none}
+@media(min-width:851px) and (max-height:820px) {
+  .game-conductivity-connect main {padding-block:8px}
+  .game-conductivity-connect .game-title {margin-bottom:8px}
+  .game-conductivity-connect h1 {font-size:clamp(1.8rem,3vw,2.3rem)}
+  .game-conductivity-connect .panel {padding:12px;gap:7px}
+  .game-conductivity-connect .hud-stat {padding:6px 11px}
+  .board {padding-block:5px}
+  .materials {gap:2px}
+}
+@media(max-width:600px) {
+  .board {grid-template-columns:minmax(0,43%) minmax(0,40%);gap:8px;padding:10px 12px;min-height:240px}
+  .game-conductivity-connect button.material {font-size:.83rem;padding:6px 9px}
+  .game-conductivity-connect button.category {min-height:72px;font-size:1rem}
+  .category small {font-size:.68rem}
+  .outcome {flex-wrap:wrap}
+  .game-conductivity-connect #feedback {flex-basis:100%}
+}
+@media(forced-colors:active) {#wires path {stroke:CanvasText}.port {background:CanvasText;border:1px solid Canvas}}

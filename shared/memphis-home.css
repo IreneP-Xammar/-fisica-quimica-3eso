@@ -37,11 +37,12 @@ body.memphis {
 .memphis .quimica {--discipline:#B5A0E5; --discipline-dark:#58439D}
 .memphis .biologia {--discipline:#86C5A3; --discipline-dark:#216747}
 .memphis .geologia {--discipline:#F4A261; --discipline-dark:#8D4715}
-.memphis .disciplines {grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin:0 0 42px}
-.memphis .discipline {position:relative; isolation:isolate; display:grid; grid-template-columns:1fr auto; align-content:start; align-items:center; row-gap:6px; min-height:154px; border:2px solid var(--discipline); border-radius:20px; background:var(--discipline); padding:18px; color:var(--ink); text-align:left; box-shadow:0 4px 0 color-mix(in srgb,var(--discipline) 75%,var(--ink)); transition:transform .15s}
+.memphis .tecnologia {--discipline:#F4CD69; --discipline-dark:#79530F}
+.memphis .disciplines {grid-template-columns:repeat(5,minmax(0,1fr)); gap:15px; margin:0 0 42px}
+.memphis .discipline {position:relative; isolation:isolate; display:grid; grid-template-columns:1fr auto; align-content:start; align-items:center; row-gap:6px; min-height:154px; border:2px solid var(--discipline); border-radius:20px; background:var(--discipline); padding:15px; color:var(--ink); text-align:left; box-shadow:0 4px 0 color-mix(in srgb,var(--discipline) 75%,var(--ink)); transition:transform .15s}
 .memphis .discipline:hover {transform:translateY(-3px)}
 .memphis button.discipline[data-filter][aria-pressed=true] {color:var(--ink); outline:3px solid var(--ink); outline-offset:3px}
-.memphis .discipline strong {color:var(--ink); font:850 1.35rem/1.2 var(--heading); grid-column:1; grid-row:1; letter-spacing:-.04em; overflow-wrap:anywhere}
+.memphis .discipline strong {color:var(--ink); font:850 1.22rem/1.2 var(--heading); grid-column:1; grid-row:1; letter-spacing:-.04em; overflow-wrap:anywhere}
 .memphis .discipline-icon {display:grid; place-items:center; color:var(--ink); width:43px; height:43px; font-size:1.8rem; font-weight:800; grid-column:2; grid-row:1; background:rgba(255,255,255,.55); border-radius:42% 60% 48% 56%}
 .memphis .discipline span:not(.discipline-icon) {grid-column:1/-1; font-size:.91rem; font-weight:600; min-height:2.6em}
 .memphis .discipline small {grid-column:1/-1; color:var(--ink); font-size:.78rem; font-weight:800}
@@ -70,7 +71,16 @@ body.memphis {
 .memphis footer {display:flex; align-items:center; gap:12px; border-top:1px solid var(--outline); padding-block:20px; color:var(--muted); font-size:.85rem}
 .memphis :focus-visible {outline:3px solid #49328B; outline-offset:4px}
 .memphis .skip {background:white; color:var(--purple); padding:10px 16px; z-index:10; border-radius:10px}
-@media (max-width:900px) { .memphis .games {grid-template-columns:repeat(2,minmax(0,1fr))} .memphis .disciplines {grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:901px) and (max-width:1100px) {
+  .memphis .disciplines {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .memphis .discipline {grid-column:span 2}
+  .memphis .discipline:nth-last-child(-n+2) {grid-column:span 3}
+}
+@media (max-width:900px) {
+  .memphis .games {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memphis .disciplines {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memphis .discipline:last-child {grid-column:1/-1}
+}
 @media (max-width:650px) {
   .memphis header {align-items:flex-start}
   .memphis .hero {grid-template-columns:1fr; gap:25px; padding-block:28px}
