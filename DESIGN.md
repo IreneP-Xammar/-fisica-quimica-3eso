@@ -27,7 +27,8 @@ Logotips vectorials a `assets/brand/`: `logo.svg` (complet), `mark.svg` (símbol
 ## Interfície de joc
 
 - Prioritzar ordinadors i tauletes en horitzontal (referència 1366 × 768); procurar que la partida càpiga en una pantalla sense desplaçament vertical. Adaptar els controls a amplades reduïdes sense ocultar informació necessària.
-- Fletxa gràfica i text Catàleg visibles a dalt, amb ruta relativa `../../index.html`. Títol, disciplina i curs.
+- Fletxa gràfica i text **Menú principal** visibles a dalt, amb ruta relativa `../../index.html`. Títol, disciplina i curs.
+- En completar tots els nivells, diàleg compartit «Enhorabona!» amb puntuació final, botó Menú principal i tancament (també amb Esc). Tancar-lo retorna a la portada. En cas de GAME OVER, mantenir el reinici del joc.
 - HUD amb nivell, puntuació, progrés i errors consecutius quan correspongui; les marques de color han d'anar acompanyades de nombres o text. Respectar les regles pròpies de cada joc.
 - Acció principal lila, accions secundàries neutres, botons arrodonits i objectius tàctils de 44 px sempre que sigui viable. Focus visible i accés per teclat i tacte.
 - Retroacció textual d'encert i d'error; verd fosc sobre verd clar i coral fosc sobre coral clar. Botó de repte següent en posició estable. So opcional i respecte a `prefers-reduced-motion` quan sigui pertinent.

@@ -9,7 +9,11 @@ for(const g of window.FQ_GAMES){
  const s=fs.readFileSync(g.url,'utf8');
  assert.match(s,/<body[^>]*class="[^"]*memphis-game/);
  assert.match(s,/href="\.\.\/\.\.\/shared\/memphis-game\.css"/);
- assert.match(s,/class="catalog-back"/);
+ assert.match(s,/class="catalog-back"[^>]*aria-label="Torna al menú principal de Science Arcade">[\s\S]*?<\/svg>\s*Menú principal\s*<\/a>/);
+ assert.ok(s.indexOf('src="../../shared/scores.js"')<s.indexOf('src="../../shared/session.js"')&&s.indexOf('src="../../shared/session.js"')<s.indexOf('src="game.js"'),g.id+' shared session order');
+ const adapter=fs.readFileSync(g.id==='element-pop-redux'?'games/element-pop/game.js':path.join(path.dirname(g.url),'game.js'),'utf8');
+ assert.match(adapter,/FQSession\?\.bind\(/,g.id+' menu hook');
+ assert.match(adapter,/FQSession\?\.complete\(/,g.id+' victory hook');
  for(const id of (g.id==='recycle-factory'?['level','feedback','signal','tools']:['level','errors','feedback','sound','volume']))assert.match(s,new RegExp('id="'+id+'"'),'Missing '+id+' in '+g.id);
  if(g.id==='recycle-factory'){assert.match(s,/id="level-progress"/);assert.match(s,/id="signal"/)}
  else assert.match(s,/id="progress"/);

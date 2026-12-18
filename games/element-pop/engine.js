@@ -63,10 +63,10 @@
       this.emit(type,item);
       if(this.errors>=this.config.maxErrors)this.finish(false);
     }
-    select(index){
+    select(index,expectedId){
       if(this.phase!=="play")return;
       const slot=this.slots[index];
-      if(!slot)return;
+      if(!slot||(expectedId!==undefined&&slot.id!==expectedId))return;
       this.slots[index]=null;
       if(!slot.correct){this.fail("wrong",slot.item);return;}
       this.errors=0;this.score+=this.config.pointsPerHit;this.emit("hit",slot.item);

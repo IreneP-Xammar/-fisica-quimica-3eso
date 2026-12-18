@@ -87,6 +87,7 @@
       selected=null;
     }
     hud();selection();
+    if(engine.phase==="won")window.FQSession?.complete("conductivity-connect",engine.score);
   }
   function destinationAt(x,y){
     const el=document.elementFromPoint(x,y);
@@ -164,4 +165,4 @@
   window.addEventListener("resize",draw);
   if(window.ResizeObserver)new ResizeObserver(draw).observe(board);
   soundUI();makeRound();
-})();
+;window.FQSession?.bind("conductivity-connect",()=>engine.score);})();
