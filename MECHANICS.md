@@ -2,7 +2,7 @@
 
 Guia per al professorat i per als assistents de desenvolupament de l'Institut Eugeni Xammar. L'objectiu és ampliar la diversitat de mecàniques de joc i reutilitzar-les amb continguts, disciplines i cursos diferents, sense haver de reinventar cada joc.
 
-Inventari revisat el 17 de desembre de 2026 a partir del codi de la versió `651e9ad` (Corporate Memphis). Incloïa els 13 minijocs del catàleg en aquell moment. Actualitzat el 18 de desembre de 2026 amb Element Pop i Element Pop Redux. Els exemples d'adaptació són propostes, no jocs ja implementats ni continguts curriculars aprovats.
+Inventari revisat el 17 de desembre de 2026 a partir del codi de la versió `651e9ad` (Corporate Memphis). Incloïa els 13 minijocs del catàleg en aquell moment. Actualitzat el 18 de desembre de 2026 amb Element Pop, Element Pop Redux i Conductivity Connect. Els exemples d'adaptació són propostes, no jocs ja implementats ni continguts curriculars aprovats.
 
 ## 1. Classificació dels minijocs
 
@@ -22,7 +22,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 
 | Família | Mecàniques |
 | --- | --- |
-| Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica, selecció de dianes emergents |
+| Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica, selecció de dianes emergents, connexió de classificació |
 | Construcció | Construcció quantitativa, distribució amb restriccions, construcció combinatòria, construcció seqüencial, construcció espacial |
 | Experimentació i raonament | Predicció experimental, experimentació i deducció |
 | Resolució de processos | Selecció d'eines i processos |
@@ -36,6 +36,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Element Beat Redux](games/element-beat-redux/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
 | [Element Pop](games/element-pop/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
 | [Element Pop Redux](games/element-pop-redux/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
+| [Conductivity Connect](games/conductivity-connect/index.html) | Reconeixement i associació | Connexió de classificació | Física | 2n d'ESO | Conductivitat elèctrica |
 | [Density Lab](games/density-lab/index.html) | Experimentació i raonament | Predicció experimental | Física | 3r d'ESO | Densitat i flotabilitat |
 | [Atom Builder](games/atom-builder/index.html) | Construcció | Construcció quantitativa | Química | 3r d'ESO | Estructura atòmica |
 | [Atom Builder Redux](games/atom-builder-redux/index.html) | Construcció | Distribució amb restriccions | Química | 3r d'ESO | Configuració electrònica |
@@ -47,7 +48,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Cell Builder Redux](games/cell-builder-redux/index.html) | Reconeixement i associació | Classificació dinàmica | Biologia | 1r d'ESO | La cèl·lula |
 | [Mohs Lab](games/mohs-lab/index.html) | Experimentació i raonament | Experimentació i deducció | Geologia | 1r d'ESO | Minerals i escala de Mohs |
 
-Els 15 jocs representen 13 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica, i Element Pop i Element Pop Redux comparteixen la selecció de dianes emergents, sempre en sentits inversos.
+Els 16 jocs representen 14 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica, i Element Pop i Element Pop Redux comparteixen la selecció de dianes emergents, sempre en sentits inversos.
 
 **Llegenda de l'esforç d'adaptació** (indicat a cada fitxa, no és una classificació addicional): baix = predomina la substitució de dades i textos, amb ajustos de codi; mitjà = també cal canviar generació de reptes, validació o representació; alt = regles i model visual molt específics que cal redissenyar. No és una estimació de temps.
 
@@ -131,6 +132,23 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Accessibilitat:** mateixos controls, pauses, ressaltat semàntic, so opcional i moviment reduït; les etiquetes accessibles també mostren noms. Es manté inicialment la mateixa temporització, encara que la lectura dels noms pot requerir més temps.
 - **Exemple d'adaptació:** «Un Element Pop Redux que mostri el símbol d'una magnitud i demani el nom de la magnitud».
 - **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual al navegador.
+
+### Conductivity Connect — connexió de classificació (molts-a-un)
+
+- **Família:** Reconeixement i associació
+- **Mecànica:** Connexió de classificació
+- **Ciència:** Física
+- **Nivell educatiu:** 2n d'ESO
+- **Temàtica:** Conductivitat elèctrica
+- **Referència tècnica:** [banc i paràmetres](games/conductivity-connect/content.js), [motor](games/conductivity-connect/engine.js), [adaptador visual](games/conductivity-connect/game.js).
+- **Bucle:** es connecta cada material amb una categoria, conductors o aïllants, arrossegant una línia del material a la categoria o fent dos clics (també amb teclat). La connexió correcta queda fixada i suma 100 punts; una d'incorrecta no queda fixada i suma un error consecutiu. Es pot rectificar sense penalització si el gest acaba fora de la categoria. L'encert reinicia els errors; fi amb tres errors consecutius o 5.000 punts, rècord local. Sense límit de temps.
+- **Progressió actual:** cinc nivells; lots de fins a 4, 6, 6, 8 i 10 materials. En arribar al llindar de 1.000 punts del nivell, l'últim lot pot ser més curt. Es prioritzen els materials nous; cada lot conté les dues categories i s'eviten repeticions dins del nivell si el banc ho permet. Grafit garantit al primer lot del quart nivell.
+- **Model científic:** 31 mostres sòlides i seques, 25 °C i tensió aplicada fins a 30 V. Classificació qualitativa simplificada: metalls i grafit com a conductors, materials aïllants convencionals sense additius conductors. No representa una mesura de conductivitat, un llindar universal ni una garantia de seguretat elèctrica. S'exclouen dissolucions, semiconductors i mostres humides.
+- **Reutilitzar:** motor independent del DOM, configuració de nivells i banc, categories amb múltiples connexions, generació de lots equilibrats, validació immediata, visualització de línies, puntuació i errors.
+- **Canviar:** les categories i ítems `{id,name,category,minLevel,reason?}`, la mida dels lots, enunciat, colors i retroacció. No és encara un motor de parelles amb exclusivitat un-a-un ni de diverses categories vàlides per ítem.
+- **Accessibilitat:** paraula clau ressaltada, contrast de categories, text i marca de connexió, botons accessibles per teclat, alternativa sense arrossegament, so opcional i absència de cronòmetre.
+- **Exemple:** «Un Conductivity Connect per classificar les substàncies en simples i compostes», substituint el banc, els dos grups i el text.
+- **Proves i limitacions:** prova automatitzada del motor i de l'adaptador amb DOM simulat; revisió de miniatura SVG. Pendent validar al navegador les línies, els gestos, les mides del tauler i l'adequació curricular.
 
 ### Density Lab — predicció quantitativa amb simulació visual
 

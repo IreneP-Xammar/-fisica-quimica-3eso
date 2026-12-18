@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Conductivity Connect: connexions entre materials i categories de conductivitat elèctrica">
+  <rect width="640" height="360" fill="#FAF6EE"/>
+  <g font-family="system-ui,sans-serif" fill="#29334E">
+    <text x="20" y="29" font-size="24" font-weight="800">Conductivity Connect</text>
+    <rect x="460" y="9" width="160" height="26" rx="13" fill="#85B9DF"/><text x="540" y="27" text-anchor="middle" font-size="12" font-weight="700">Física · 2n ESO</text>
+    <rect x="19" y="43" width="602" height="305" rx="14" fill="#fff" stroke="#D9D4CC"/>
+    <rect x="30" y="53" width="580" height="27" rx="6" fill="#FAF6EE" stroke="#D9D4CC"/>
+    <text x="41" y="70" font-size="11" font-weight="700">Nivell 2/5</text><rect x="112" y="62" width="74" height="7" rx="4" fill="#E1DBEC"/><rect x="112" y="62" width="29.6" height="7" rx="4" fill="#6555BE"/>
+    <text x="239" y="70" font-size="11" font-weight="700">1400 punts</text><text x="473" y="70" font-size="11" font-weight="700">Errors: 0/3</text>
+    <text x="34" y="96" font-size="12" font-weight="700">Classifica els materials segons la seva</text><rect x="271" y="84" width="144" height="16" rx="3" fill="#FFF0CB"/><text x="275" y="96" font-size="12" font-weight="800" fill="#754700">conductivitat elèctrica.</text>
+    <text x="34" y="110" font-size="9" fill="#4F5A70">25 °C · Tensió aplicada fins a 30 V · Materials sòlids i secs</text>
+    <rect x="30" y="118" width="580" height="199" rx="10" fill="#EAF3FA" stroke="#C9DFEF"/>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round">
+      <path d="M253 139C340 139 337 188 412 188M253 199C340 199 337 188 412 188" stroke="#276748"/>
+      <path d="M253 169C340 169 337 263 412 263M253 259C340 259 337 263 412 263" stroke="#6555BE"/>
+    </g>
+    <g font-size="12" font-weight="650">
+      <rect x="44" y="125" width="209" height="27" rx="7" fill="#fff" stroke="#86C5A3"/><text x="54" y="142">Bronze</text><text x="228" y="142" fill="#205D3F">✓</text>
+      <rect x="44" y="155" width="209" height="27" rx="7" fill="#fff" stroke="#B5A0E5"/><text x="54" y="172">Porcellana seca</text><text x="228" y="172" fill="#205D3F">✓</text>
+      <rect x="44" y="185" width="209" height="27" rx="7" fill="#fff" stroke="#86C5A3"/><text x="54" y="202">Llautó</text><text x="228" y="202" fill="#205D3F">✓</text>
+      <rect x="44" y="215" width="209" height="27" rx="7" fill="#fff" stroke="#B6CBDD"/><text x="54" y="232">Estany</text>
+      <rect x="44" y="245" width="209" height="27" rx="7" fill="#fff" stroke="#B5A0E5"/><text x="54" y="262">Suro sec</text><text x="228" y="262" fill="#205D3F">✓</text>
+      <rect x="44" y="275" width="209" height="27" rx="7" fill="#fff" stroke="#B6CBDD"/><text x="54" y="292">Polietilè</text>
+    </g>
+    <g stroke="white" stroke-width="1.5">
+      <circle cx="253" cy="139" r="5" fill="#276748"/><circle cx="253" cy="169" r="5" fill="#6555BE"/><circle cx="253" cy="199" r="5" fill="#276748"/><circle cx="253" cy="229" r="5" fill="#6555BE"/><circle cx="253" cy="259" r="5" fill="#6555BE"/><circle cx="253" cy="289" r="5" fill="#6555BE"/>
+    </g>
+    <rect x="412" y="159" width="183" height="58" rx="12" fill="#E4F4E9" stroke="#86C5A3" stroke-width="1.5"/>
+    <text x="503.5" y="193" text-anchor="middle" font-size="15" font-weight="800" fill="#205D3F">Conductors</text><circle cx="412" cy="188" r="6" fill="#276748" stroke="white" stroke-width="1.5"/>
+    <rect x="412" y="234" width="183" height="58" rx="12" fill="#EFEBF9" stroke="#B5A0E5" stroke-width="1.5"/>
+    <text x="503.5" y="268" text-anchor="middle" font-size="15" font-weight="800" fill="#58439D">Aïllants</text><circle cx="412" cy="263" r="6" fill="#6555BE" stroke="white" stroke-width="1.5"/>
+    <rect x="30" y="324" width="452" height="17" rx="5" fill="#E4F4E9" stroke="#A0C6AA"/><text x="38" y="336" fill="#205D3F" font-size="9">+100 · Suro sec → aïllants.</text>
+    <rect x="490" y="324" width="120" height="17" rx="5" fill="#F2EFEA" stroke="#DEDAD4"/><text x="550" y="336" text-anchor="middle" font-size="9" font-weight="700" fill="#777A84">Lot següent</text>
+  </g>
+</svg>
