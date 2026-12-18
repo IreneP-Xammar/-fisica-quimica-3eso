@@ -5,7 +5,7 @@
   const variant=window.ElementPopVariant||{id:"element-pop",reverse:false};
   const targetLabel=item=>variant.reverse?item.value:item.name;
   const moleLabel=item=>variant.reverse?item.name:item.value;
-  const audio=window.FQAudio,input=window.FQTimedInput;
+  const audio=window.FQAudio,input=window.FQTimedInput,music=window.FQMusic;
   const feedback=$("feedback");
   const leds=[...$("errors").querySelectorAll("i")];
   const buttons=Array.from({length:config.slots},(_,index)=>{
@@ -42,7 +42,7 @@
     }else if(type==="miss"){
       input.play(audio,"miss");showFeedback(variant.reverse?"Se t’ha escapat "+item.name.toLocaleLowerCase("ca")+" ("+item.value+").":"Se t’ha escapat "+item.value+" ("+item.name.toLocaleLowerCase("ca")+").","bad");
     }else if(type==="win"||type==="lose"){
-      input.play(audio,type);
+      music?.stop();input.play(audio,type);
       window.FQScores.save(variant.id,score);
     }
   }
@@ -106,15 +106,15 @@
   }
   function start(){
     audio.unlock();
-    if(engine.phase==="paused"){engine.resume();run();return;}
-    engine.start();$("pause").focus({preventScroll:true});run();
+    if(engine.phase==="paused"){engine.resume();music?.resume();run();return;}
+    engine.start();music?.start();$("pause").focus({preventScroll:true});run();
   }
   function togglePause(){
-    if(engine.phase==="paused"){engine.resume();run();}
-    else if(engine.phase==="play"||engine.phase==="ready"){engine.pause();cancelAnimationFrame(frame);render();}
+    if(engine.phase==="paused"){engine.resume();music?.resume();run();}
+    else if(engine.phase==="play"||engine.phase==="ready"){engine.pause();music?.pause();cancelAnimationFrame(frame);render();}
   }
   function soundUI(){
-    $("sound").textContent="So: "+(audio.enabled?"ON":"OFF");
+    $("sound").textContent="Efectes: "+(audio.enabled?"ON":"OFF");
     $("sound").setAttribute("aria-pressed",String(audio.enabled));
     $("volume").value=Math.round(audio.volume*100);
   }
@@ -128,5 +128,5 @@
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden&&(engine.phase==="play"||engine.phase==="ready"))togglePause();
   });
-  soundUI();render();
+  music?.bind("mountain");soundUI();render();
 ;window.FQSession?.bind(variant.id,()=>engine.score);})();

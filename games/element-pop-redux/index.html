@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../element-pop/style.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="../../shared/scores.js"></script><script defer src="../../shared/session.js"></script>
-  <script defer src="../../shared/audio.js"></script>
+  <script defer src="../../shared/audio.js"></script><script defer src="../../shared/music-tracks.js"></script><script defer src="../../shared/music.js"></script>
   <script defer src="../../shared/timed-input.js"></script>
   <script defer src="../element-pop/content.js"></script>
   <script defer src="../element-pop/engine.js"></script>
@@ -31,7 +31,7 @@
         <div class="hud-stat"><strong id="level">Nivell 1/5</strong><progress id="progress" max="1000" value="0" aria-label="Progrés del nivell"></progress></div>
         <div class="hud-stat"><span class="hud-label">Puntuació</span><strong id="points">0 punts</strong></div>
         <div class="hud-stat"><span class="hud-label">Errors consecutius</span><span id="errors"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="error-count">0/3</span></span></div>
-        <div class="hud-stat audio-controls"><button id="sound" aria-pressed="false">So: OFF</button><label>Volum <input id="volume" type="range" min="0" max="100" value="40"></label></div>
+        <div class="hud-stat audio-controls music-controls"><button id="sound" aria-pressed="false">Efectes: OFF</button><label class="volume-only"><span class="sr-only">Volum dels efectes</span><input id="volume" type="range" min="0" max="100" value="40" aria-label="Volum dels efectes"></label><button id="music" type="button" aria-pressed="false">Música: OFF</button><label class="volume-only"><span class="sr-only">Volum de la música</span><input id="music-volume" type="range" min="0" max="100" value="25" aria-label="Volum de la música"></label></div>
       </div>
       <div class="mission">
         <div><p>Troba el nom de:</p><h2 id="target" aria-live="polite"><span id="target-name" class="keyword">—</span></h2></div>
@@ -48,7 +48,7 @@
         </div>
       </div>
       <div id="feedback" role="status">Ratolí, tacte o tecles de l’1 al 6. Tres errors consecutius acaben la partida.</div>
-    </section>
+    <small id="music-credit" class="music-credit">A la sala del rei de la muntanya · Edvard Grieg</small></section>
   </main>
 </body>
 </html>
