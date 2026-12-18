@@ -80,7 +80,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Temàtica:** Taula periòdica
 - **Referència tècnica:** [Codi](games/element-beat/game.js).
 - **Esforç orientatiu d'adaptació:** Baix. Exemple: Nom de l'orgànul → funció curta.
-- **Bucle:** baixen noms per quatre carrils; quatre botons mostren símbols, i cal prémer el corresponent quan la nota és a la zona d'encert. Una resposta fora de temps o una nota perduda compta com a error. Es pot fer servir el teclat 1–4 o els botons.
+- **Bucle:** baixen noms per quatre carrils; quatre botons mostren símbols, i cal prémer el corresponent quan alguna part de la nota se solapa amb la zona d'encert (el cartell adopta el color verd). El gest amb punter es registra en prémer, sense esperar el clic d'alliberament. Una resposta fora de temps o una nota perduda compta com a error. Es pot fer servir el teclat 1–4 o els botons.
 - **Progressió actual:** banc ordenat de 94 parelles; els nivells fan servir les primeres 10, 20, 40, 65 i 94 parelles. Al nivell 1 el carril coincideix amb el botó; després es pot desconnectar. Augmenten les velocitats i la freqüència d'aparició. Ponderació extra dels ítems perduts, pausa manual i automàtica en ocultar la pestanya. Cinc nivells; fi als 5.000 punts o amb 7 errors consecutius.
 - **Reutilitzar:** quatre opcions actives, zona temporal d'encert, carrils, pausa, ponderació d'ítems difícils i teclat.
 - **Canviar:** `elements` és una llista de parelles [resposta, estímul]; adaptar `limits` al nombre real de parelles (almenys quatre respostes diferents en cada pool), `speeds`, textos, `pick`, `setSlot` i `add` si canvia el tipus de contingut. Garantir correspondència inequívoca; textos breus i velocitat adequada.
@@ -95,7 +95,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Temàtica:** Taula periòdica
 - **Referència tècnica:** [Codi](games/element-beat-redux/game.js).
 - **Esforç orientatiu d'adaptació:** Baix. Exemple: Funció curta → orgànul.
-- **Bucle i progressió:** mateixa estructura, cinc nivells i 7 errors consecutius com a Element Beat, però baixen els símbols i els botons mostren els noms. Les dificultats de lectura poden ser diferents malgrat compartir parelles.
+- **Bucle i progressió:** mateixa estructura, cinc nivells i 7 errors consecutius com a Element Beat, amb la mateixa validació del solapament i del gest de punter, però baixen els símbols i els botons mostren els noms. Les dificultats de lectura poden ser diferents malgrat compartir parelles.
 - **Reutilitzar:** el patró d'associació temporal en sentit invers; també permet crear dues versions complementàries.
 - **Canviar:** `elements`, `limits`, `setSlot`, `add`, textos i amplada de botons. Actualment les dues versions dupliquen el banc i la lògica: si s'extreu un motor comú, provar les dues direccions i conservar els identificadors de rècord.
 - **Exemple:** «Un Element Beat Redux amb la descripció d'una unitat i el seu símbol, en la direcció inversa a l'anterior».
@@ -109,7 +109,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Temàtica:** Taula periòdica
 - **Referència tècnica:** [motor](games/element-pop/engine.js), [banc i configuració](games/element-pop/content.js), [adaptador visual](games/element-pop/game.js).
 - **Esforç orientatiu d'adaptació:** Baix. El motor és independent del DOM i del contingut concret. La representació i l'adaptador són propis d'aquest joc.
-- **Bucle:** es demana el nom d'un element i apareixen talps amb símbols químics en sis forats. Cal seleccionar només els correctes, abans que s'amaguin. Un encert suma 100 punts i reinicia els errors; un distractor seleccionat o un talp correcte que caduca és un error; deixar passar un distractor o clicar un forat buit no penalitza. Fi amb tres errors consecutius o 5.000 punts, rècord local.
+- **Bucle:** es demana el nom d'un element i apareixen talps amb símbols químics en sis forats. Cal seleccionar només els correctes, abans que s'amaguin. Amb ratolí o tacte, es registra el gest en prémer i es valida la identitat de la diana visible, sense duplicar-lo en deixar anar. Un encert suma 100 punts i reinicia els errors; un distractor seleccionat o un talp correcte que caduca és un error; deixar passar un distractor o clicar un forat buit no penalitza. Fi amb tres errors consecutius o 5.000 punts, rècord local.
 - **Progressió actual:** cinc nivells i un element nou cada 1.000 punts; es retiren les dianes de l'objectiu anterior sense penalització. Banc de 10, 20, 40, 65 i 94 elements (mateix ordre que Element Beat). Les dianes correctes representen respectivament el 75%, 60%, 50%, 35% i 20% dels lots aleatoris de 20 aparicions (15, 12, 10, 7 i 4); si el nivell acaba abans d'esgotar el lot, la proporció observada pot variar. Temps visible de 4, 3,4, 2,8, 2,3 i 1,9 s; intervals d'aparició d'1,1, 1, 0,9, 0,8 i 0,7 s. A partir del tercer nivell es prioritzen distractors semblants quan n'hi ha.
 - **Reutilitzar:** motor de posicions lliures, temps de visibilitat, lots equilibrats, selecció i caducitat, puntuació, errors, nivell, pausa i reinici. El motor rep una configuració, un banc d'ítems i una funció opcional de distractors.
 - **Canviar:** les parelles `{value,name}` i els paràmetres de `content.js`, la funció `distractor`, els textos, les icones i la retroacció de l'adaptador a `game.js`. Si una pregunta admet múltiples respostes correctes diferents, cal adaptar el generador i la classificació de dianes: aquesta versió fa servir una única parella correcta per objectiu.
@@ -131,7 +131,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Reutilitzar:** es conserva el motor, banc, configuració de nivells, adaptador i estil base, sense duplicar la lògica. L'opció `reverse` de `ElementPopVariant` intercanvia la pregunta i les dianes; si una nova temàtica exigeix altres tipus d'ítems o més d'una resposta vàlida cal adaptar el motor.
 - **Accessibilitat:** mateixos controls, pauses, ressaltat semàntic, so opcional i moviment reduït; les etiquetes accessibles també mostren noms. Es manté inicialment la mateixa temporització, encara que la lectura dels noms pot requerir més temps.
 - **Exemple d'adaptació:** «Un Element Pop Redux que mostri el símbol d'una magnitud i demani el nom de la magnitud».
-- **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual al navegador.
+- **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat, incloent-hi el gest iniciat just abans d'una caducitat i el clic posterior. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual al navegador.
 
 ### Conductivity Connect — connexió de classificació (molts-a-un)
 
@@ -300,6 +300,14 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Canviar:** `names`, `tools`, `refs`, `art`, `toolArt`, `round`, `test`, `check` i el model de resultats. La duresa és una escala ordinal i la comparació actual és una simplificació; altres experiments poden tenir resultats categòrics, intervals, incertesa o proves no concloents. Verificar que la conclusió es pot deduir amb el pressupost de proves.
 - **Exemple:** «Un Mohs Lab per investigar propietats de materials (magnetisme, conductivitat, flotabilitat...) i identificar la mostra a partir d'evidències».
 
+### Navegació i final de partida (18/12/2026)
+
+Tots els jocs integren `shared/session.js`. En sortir amb la fletxa Menú principal es desa la puntuació acumulada si supera el millor rècord del joc (emmagatzemat al mateix navegador). En completar tots els nivells es mostra un diàleg «Enhorabona!» amb la puntuació final; en tancar-lo amb el botó, la creu o Esc, es torna a la portada. En perdre es conserva el GAME OVER i la possibilitat de tornar a jugar. No es recupera la partida ni es reinicien els rècords existents. Recycle Factory mostra el diàleg després de l'animació de l'últim lot. La prova automatitzada de sessió simula el DOM; resta comprovar la presentació al navegador.
+
+### Correcció de temporització i puntuació (18/12/2026)
+
+A partir del retorn de l'alumnat, els dos Element Beat i els dos Element Pop empren `shared/timed-input.js`: el gest de punter compta en prémer i el clic derivat no es torna a processar. Els Beat comparteixen la mateixa condició per a la indicació verda i l'encert (solapament del cartell amb la franja), i donen retroacció explícita quan es prem massa aviat o tard. Els Pop comproven la identitat del talp que s'està mostrant. El so opcional no pot interrompre la puntuació. Es mantenen les velocitats, els punts i els límits d'errors. Proves de regressió automatitzades amb DOM simulat; pendent validar la interacció al navegador amb el professorat.
+
 ## 3. Com demanar un joc nou sense programar
 
 Una docent pot escriure una petició com:
@@ -329,7 +337,7 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 2. Proposeu la mecànica adaptada, el banc, els exemples de cada nivell i les regles d'encert/error; demaneu validació docent per a decisions curriculars. No deduïu el nivell de dificultat només de l'edat.
 3. En una carpeta nova `games/<id-nou>/`, reutilitzeu les parts del patró que siguin adequades; no canvieu el joc original ni els bancs compartits per adaptar un tema aliè. Manteniu l'identificador de rècord nou i independent.
 4. En jocs nous, procureu separar la lògica (generació, interacció, temporització, validació) del contingut (banc de dades), de la configuració (nivells, regles de puntuació, velocitat) i de la representació. Es poden usar fitxers JS de dades carregats abans de `game.js` perquè el web continuï funcionant sense servidor. És una pauta per a noves implementacions/refactoritzacions, no una descripció de l'arquitectura de tots els jocs existents.
-5. Conserveu la identitat Corporate Memphis i els recursos compartits: `shared/styles.css`, `shared/memphis-game.css`, [scores.js](shared/scores.js) (FQScores), [audio.js](shared/audio.js) (FQAudio), [keywords.js](shared/keywords.js) i [catalog.js](shared/catalog.js) (FQ_GAMES). Respecteu l'ordre de CSS, les rutes relatives i la fletxa Catàleg; afegiu miniatura i fitxa al catàleg.
+5. Conserveu la identitat Corporate Memphis i els recursos compartits: `shared/styles.css`, `shared/memphis-game.css`, [scores.js](shared/scores.js) (FQScores), [session.js](shared/session.js) (FQSession), [audio.js](shared/audio.js) (FQAudio), [keywords.js](shared/keywords.js) i [catalog.js](shared/catalog.js) (FQ_GAMES). Respecteu l'ordre de CSS, les rutes relatives i la fletxa Menú principal; afegiu miniatura i fitxa al catàleg.
 6. Comproveu banc suficient a cada nivell, preguntes inequívocament resolubles, distractors diferents, respostes acceptables alternatives, progressió, reinici, errors consecutius, rècord, so, navegació, controls amb ratolí/teclat i ús amb tauleta. Executeu les proves existents i afegiu-ne del nou joc quan sigui viable; després cal prova real i validació docent abans de main.
 7. Actualitzeu aquest catàleg: afegiu una entrada a l'índex i una fitxa individual amb les cinc classificacions per a cada joc nou, també si és una variant. Si la mecànica és nova, afegiu-la al vocabulari; si és una variant, enllaceu el joc base, indiqueu què canvia i eviteu duplicar la documentació comuna.
 

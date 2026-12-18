@@ -19,7 +19,8 @@ for(const m of html.matchAll(/<([\w-]+)[^>]*\sid="([^"]+)"[^>]*>/g)){const e=new
 const el=id=>{assert.ok(ids.has(id),'DOM id '+id);return ids.get(id)};
 const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,String(v))};
 const math=Object.create(Math);math.random=()=>0;
-const ctx=vm.createContext({window:{},document:{getElementById:el,createElement:t=>new Elem(t),createElementNS:(_,t)=>new Elem(t)},localStorage:storage,Math:math,console});
+const completions=[];let session;
+const ctx=vm.createContext({window:{FQSession:{bind:(id,getScore)=>session={id,getScore},complete:(id,score)=>completions.push({id,score})}},document:{getElementById:el,createElement:t=>new Elem(t),createElementNS:(_,t)=>new Elem(t)},localStorage:storage,Math:math,console});
 for(const f of ['shared/scores.js','shared/audio.js',path+'game.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const state=()=>vm.runInContext('({score,errors,level,target,state,locked,done})',ctx);
 const buttons=vm.runInContext('buttons',ctx);
@@ -47,6 +48,7 @@ btn('4p',2,1).click();assert.equal(el('total').textContent,'Electrons incorporat
 answer();assert.equal(state().errors,0);assert.equal(state().score,100);assert.equal(el('feedback').className,'good');assert.equal(el('check').disabled,true);
 assert.ok(buttons.every(x=>x.b.disabled));
 el('next').click();for(let i=0;i<3;i++)el('check').click();assert.equal(state().done,true);assert.equal(state().errors,3);assert.match(el('feedback').textContent,/GAME OVER/);assert.equal(JSON.parse(data.get('fq-arcade:scores:v1'))['atom-builder-redux'],100);
+assert.equal(completions.length,0);assert.equal(session.getScore(),100);
 el('next').click();assert.equal(state().score,0);assert.equal(state().errors,0);assert.equal(state().level,1);
 let sawIon=false,testedHund=false;
 for(let round=0;round<30;round++){
@@ -63,5 +65,6 @@ for(let round=0;round<30;round++){
  answer();assert.equal(state().score,(round+1)*100);assert.equal(state().errors,0);if(round<29)el('next').click();
 }
 assert.ok(sawIon,'tested ionic target');assert.ok(testedHund,'tested Hund rule');assert.equal(state().done,true);assert.equal(state().score,3000);assert.match(el('feedback').textContent,/PARTIDA COMPLETADA/);assert.equal(JSON.parse(data.get('fq-arcade:scores:v1'))['atom-builder-redux'],3000);
+assert.deepEqual(completions,[{id:"atom-builder-redux",score:3000}]);assert.equal(session.id,"atom-builder-redux");assert.equal(session.getScore(),3000);
 el('sound').click();assert.equal(el('sound').getAttribute('aria-pressed'),'true');el('volume').value=73;el('volume').oninput();assert.equal(data.get('fq:volume'),'0.73');
 console.log('PASS: all 36 spin buttons, extra sublevels, Hund, 30 rounds, 3 levels, ions, errors, restart, score, electron count, audio preferences (DOM simulation).')

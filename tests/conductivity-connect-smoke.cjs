@@ -71,9 +71,10 @@ class Node {
 }
 const nodes=Object.fromEntries(["board","materials","categories","wires","errors","feedback","level","points","progress","error-count","next","restart","sound","volume"].map(id=>[id,new Node()]));
 nodes.errors.children=Array.from({length:3},()=>new Node("i"));
-let pointTarget=null,saved=[],documentEvents={};
+let pointTarget=null,saved=[],completions=[],documentEvents={};
 const doc={getElementById:id=>nodes[id],createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),elementFromPoint:()=>pointTarget,addEventListener:(name,fn)=>documentEvents[name]=fn};
-const app={FQAudio:{enabled:false,volume:.4,play(){},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}},FQScores:{save:(id,score)=>saved.push({id,score})},addEventListener(){}};
+let session;
+const app={FQAudio:{enabled:false,volume:.4,play(){},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}},FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})},addEventListener(){}};
 const ctx=vm.createContext({window:app,document:doc});
 for(const p of ["content.js","engine.js","game.js"])vm.runInContext(read(p),ctx,{filename:p});
 const buttons=()=>nodes.materials.children;
@@ -102,9 +103,10 @@ for(let i=0;i<30&&nodes.points.textContent!=="5000 punts";i++){
 }
 assert.equal(nodes.points.textContent,"5000 punts");assert.equal(nodes.level.textContent,"Nivell 5/5");
 assert.deepEqual(saved,[{id:"conductivity-connect",score:5000}]);
+  assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
 nodes.restart.onclick();assert.equal(nodes.points.textContent,"0 punts");
 const b=buttons()[0],bad=categoryFor(b)==="conductor"?"insulator":"conductor";
 select(b);for(let n=0;n<3;n++)cat(bad).events.click();
 assert.match(nodes.feedback.textContent,/GAME OVER/);assert.equal(nodes["error-count"].textContent,"3/3");
-assert.equal(saved[1].id,"conductivity-connect");
+assert.equal(completions.length,1);assert.equal(saved[1].id,"conductivity-connect");
 console.log("PASS: 31 materials, 5 nivells, lots equilibrats, grafit, clic i arrossegament simulats, puntuació, errors, connexions, rècord, victòria, reinici i GAME OVER.");
