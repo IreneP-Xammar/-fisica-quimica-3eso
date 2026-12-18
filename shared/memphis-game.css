@@ -156,3 +156,21 @@ body.memphis-game {
   color:white;font:800 1rem/1.3 var(--body);box-shadow:0 3px 0 var(--ink);
 }
 .memphis-game .sa-finish button:focus-visible {outline:3px solid var(--discipline-dark);outline-offset:3px}
+
+/* Independent effect and music volumes on the four timed games. */
+.memphis-game .audio-controls.music-controls {
+  display:grid;grid-template-columns:minmax(76px,auto) minmax(38px,1fr);
+  align-content:center;align-items:center;gap:4px 6px;
+}
+.memphis-game .music-controls button {
+  min-height:44px;padding:4px 6px;white-space:nowrap;font-size:.78rem;
+}
+.memphis-game .music-controls .volume-only {min-width:0}
+.memphis-game .music-controls input {width:100%;min-width:0}
+.memphis-game .music-controls .sr-only {
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;
+}
+.memphis-game .music-credit {
+  display:block;margin-top:3px;text-align:right;font-size:.72rem;color:var(--muted);
+}
