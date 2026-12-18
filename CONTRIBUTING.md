@@ -9,9 +9,11 @@
 6. Revisar contingut científic, llengua, puntuació, navegació, teclat i pantalla completa de joc. Obrir una pull request i fusionar només després de validació.
 
 ## Arquitectura
-HTML, CSS i JavaScript estàtics, sense servidor ni dependències obligatòries. shared/styles.css conté la base; shared/memphis-game.css el kit de joc, shared/memphis-home.css el del catàleg i shared/memphis-remaining.css les adaptacions dels jocs existents. Consulteu DESIGN.md per a l'ordre dels fulls d'estil; shared/home.js gestiona el catàleg; shared/scores.js els rècords locals; shared/audio.js el so. Conservar els identificadors FQ_GAMES, FQScores i FQAudio i les claus de localStorage per compatibilitat. Fer servir rutes relatives. No incorporar dades personals de l'alumnat ni credencials.
+HTML, CSS i JavaScript estàtics, sense servidor ni dependències obligatòries. shared/styles.css conté la base; shared/memphis-game.css el kit de joc, shared/memphis-home.css el del catàleg i shared/memphis-remaining.css les adaptacions dels jocs existents. Consulteu DESIGN.md per a l'ordre dels fulls d'estil; shared/home.js gestiona el catàleg; shared/scores.js els rècords locals; shared/session.js la sortida al menú i el diàleg de victòria; shared/audio.js el so. Conservar els identificadors FQ_GAMES, FQScores i FQAudio i les claus de localStorage per compatibilitat. Fer servir rutes relatives. No incorporar dades personals de l'alumnat ni credencials.
 
 Categories: fisica, quimica, biologia, geologia, tecnologia. Assignar curs i contingut segons validació docent. La transferència del repositori pot canviar l'adreça de Pages: comprovar els enllaços després de transferir-lo. No pressuposeu una llicència de reutilització externa si no s'ha aprovat.
+
+En tots els jocs, carregar `shared/session.js` després de `shared/scores.js` i abans de l'adaptador. Registrar `FQSession.bind(id, () => score)` amb la puntuació real del motor (getter), i invocar `FQSession.complete(id, score)` només quan es completen tots els nivells, després de desar el rècord. El botó Menú principal conserva el rècord màxim local de la partida en curs; sortir amb zero punts no crea cap rècord nou. El diàleg és natiu, accessible amb teclat i no requereix dependències.
 
 ## Proves de regressió
 
@@ -26,9 +28,10 @@ node tests/element-pop-variants-smoke.cjs
 node tests/timed-input-smoke.cjs
 node tests/conductivity-connect-smoke.cjs
 node tests/catalog-filter-smoke.cjs
+node tests/session-smoke.cjs
 ```
 
-La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. La prova del catàleg executa els filtres de disciplina, curs i contingut amb DOM simulat. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. La prova del catàleg executa els filtres de disciplina, curs i contingut amb DOM simulat. La prova de sessió comprova la sortida voluntària, el màxim local i el tancament del diàleg en un DOM simulat. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
 
 
 ## Reutilització de mecàniques

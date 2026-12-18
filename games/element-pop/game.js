@@ -87,6 +87,7 @@
         $("start").hidden=false;$("start").textContent="Comença";
       }
       previousPhase=engine.phase;
+      if(engine.phase==="won")window.FQSession?.complete(variant.id,engine.score);
     }
   }
   function tick(now){
@@ -128,4 +129,4 @@
     if(document.hidden&&(engine.phase==="play"||engine.phase==="ready"))togglePause();
   });
   soundUI();render();
-})();
+;window.FQSession?.bind(variant.id,()=>engine.score);})();

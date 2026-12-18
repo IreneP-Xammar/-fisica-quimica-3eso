@@ -21,12 +21,13 @@ class Node {
 function run(reverse){
   const nodes=Object.fromEntries(["feedback","errors","board","target-name","level","points","progress","error-count","pause","overlay","message","details","start","sound","volume"].map(id=>[id,new Node()]));
   nodes.errors.children=Array.from({length:3},()=>new Node());
-  let now=0,frame=0,scheduled=new Map(),saved=[],events={},seed=7389;
+  let now=0,frame=0,scheduled=new Map(),saved=[],completions=[],events={},seed=7389;
   const math=Object.create(Math);
   math.random=()=>((seed=(seed*1664525+1013904223)>>>0)/2**32);
   const audio={enabled:true,volume:.4,play(){throw Error("audio unavailable");},unlock(){},configure(e,v){this.enabled=e;this.volume=v;}};
   const document={getElementById:id=>nodes[id],createElement:()=>new Node(),addEventListener:(type,fn)=>events[type]=fn,hidden:false};
-  const window={PointerEvent:function(){},FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})}};
+  let session;
+  const window={PointerEvent:function(){},FQAudio:audio,FQScores:{save:(id,score)=>saved.push({id,score})},FQSession:{bind:(id,getScore)=>{session={id,getScore}},complete:(id,score)=>completions.push({id,score})}};
   const ctx=vm.createContext({window,document,Math:math,performance:{now:()=>now},requestAnimationFrame:fn=>{scheduled.set(++frame,fn);return frame;},cancelAnimationFrame:id=>scheduled.delete(id)});
   function load(path){vm.runInContext(read(path),ctx,{filename:path});}
   load("shared/timed-input.js");load(root+"content.js");load(root+"engine.js");
@@ -81,6 +82,7 @@ function run(reverse){
   assert.equal(nodes.points.textContent,"5000 punts");assert.equal(nodes.level.textContent,"Nivell 5/5");
   assert.equal(seen.size,5);
   assert.deepEqual(saved,[{id:reverse?"element-pop-redux":"element-pop",score:5000}]);
+  assert.deepEqual(completions,saved);assert.equal(session.id,saved[0].id);assert.equal(session.getScore(),5000);
   nodes.start.onclick();assert.equal(nodes["error-count"].textContent,"0/3");
   assert.equal(nodes.points.textContent,"0 punts");
   // Totes les respostes visibles han de correspondre al sentit correcte.
@@ -88,7 +90,7 @@ function run(reverse){
   for(let i=0;i<2000&&nodes.message.textContent!=="GAME OVER";i++)tick();
   assert.equal(nodes.message.textContent,"GAME OVER");
   assert.equal(nodes["error-count"].textContent,"3/3");
-  assert.equal(saved[1].id,reverse?"element-pop-redux":"element-pop");
+  assert.equal(completions.length,1);assert.equal(saved[1].id,reverse?"element-pop-redux":"element-pop");
 }
 run(false);run(true);
 const redux=read("games/element-pop-redux/index.html");
