@@ -21,6 +21,13 @@ Des de l'arrel del repositori, amb Node.js (sense dependències addicionals), ex
 node tests/memphis-layout-smoke.cjs
 node tests/atom-builder-smoke.cjs
 node tests/atom-builder-redux-smoke.cjs
+node tests/element-pop-smoke.cjs
+node tests/element-pop-variants-smoke.cjs
 ```
 
-La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les altres dues executen el joc amb una simulació mínima del DOM. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+
+
+## Reutilització de mecàniques
+
+Abans de crear un joc, consulteu [MECHANICS.md](MECHANICS.md) i escolliu si convé reutilitzar una mecànica existent o introduir-ne una de nova. En noves implementacions, procureu separar la lògica del joc, les dades didàctiques, la configuració i la representació. Manteniu intactes els jocs base validats si l'adaptació és un joc independent. Afegiu al catàleg de mecàniques una entrada a l'índex i una fitxa individual per a cada joc, també quan és una variant. Incloeu obligatòriament les cinc classificacions (família, mecànica, ciència, nivell educatiu i temàtica), amb el vocabulari definit a MECHANICS.md; les tres últimes han de coincidir amb el contingut de shared/catalog.js. El nivell educatiu és el curs, no la dificultat del joc. Indiqueu també la progressió, els punts d'adaptació, el joc base si escau i les proves pendents.

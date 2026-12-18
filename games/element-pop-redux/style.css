@@ -1,0 +1,23 @@
+/* La mateixa geometria i els mateixos talps que Element Pop.
+   Els cartells tenen més amplada per poder llegir els noms sencers. */
+.game-element-pop-redux .symbol {
+  z-index:3;
+  width:max-content;
+  min-width:85px;
+  max-width:min(188px,calc((100vw - 106px)/3));
+  min-height:40%;
+  height:auto;
+  padding:4px 8px;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-size:clamp(.85rem,2.4vw,1.18rem);
+  line-height:1.12;
+}
+@media (max-width:600px) {
+  .game-element-pop-redux .symbol {
+    min-width:0;
+    max-width:min(155px,calc((100vw - 80px)/3));
+    padding-inline:5px;
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>Element Pop Redux · Science Arcade</title>
+  <link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <link rel="stylesheet" href="../../shared/memphis-game.css">
+  <link rel="stylesheet" href="../element-pop/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../shared/scores.js"></script>
+  <script defer src="../../shared/audio.js"></script>
+  <script defer src="../element-pop/content.js"></script>
+  <script defer src="../element-pop/engine.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="../element-pop/game.js"></script>
+</head>
+<body class="memphis-game quimica game-element-pop game-element-pop-redux">
+  <a class="skip" href="#main">Salta al contingut</a>
+  <header>
+    <a class="catalog-back" href="../../index.html" aria-label="Torna al catàleg de Science Arcade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5L4 12L11 19"/></svg>Catàleg</a>
+    <span class="game-brand"><img src="../../assets/brand/favicon.svg" width="40" height="40" alt=""><span>Science <b>Arcade</b></span></span>
+  </header>
+  <main id="main">
+    <div class="game-title"><h1>Element Pop Redux</h1><span class="course-tag">Química · 3r ESO</span></div>
+    <section class="panel" aria-label="Partida">
+      <div class="hud" aria-label="Estat de la partida">
+        <div class="hud-stat"><strong id="level">Nivell 1/5</strong><progress id="progress" max="1000" value="0" aria-label="Progrés del nivell"></progress></div>
+        <div class="hud-stat"><span class="hud-label">Puntuació</span><strong id="points">0 punts</strong></div>
+        <div class="hud-stat"><span class="hud-label">Errors consecutius</span><span id="errors"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span id="error-count">0/3</span></span></div>
+        <div class="hud-stat audio-controls"><button id="sound" aria-pressed="false">So: OFF</button><label>Volum <input id="volume" type="range" min="0" max="100" value="40"></label></div>
+      </div>
+      <div class="mission">
+        <div><p>Troba el nom de:</p><h2 id="target" aria-live="polite"><span id="target-name" class="keyword">—</span></h2></div>
+        <button id="pause" disabled>Pausa</button>
+      </div>
+      <div class="field">
+        <div id="board" class="board" role="group" aria-label="Sis forats, tecles de l’1 al 6"></div>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="message">Atrapa els noms!</h2>
+            <p id="details">Clica els talps que portin el nom corresponent al símbol demanat abans que s’amaguin.</p>
+            <button id="start" class="primary">Comença</button>
+          </div>
+        </div>
+      </div>
+      <div id="feedback" role="status">Ratolí, tacte o tecles de l’1 al 6. Tres errors consecutius acaben la partida.</div>
+    </section>
+  </main>
+</body>
+</html>
