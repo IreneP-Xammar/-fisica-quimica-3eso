@@ -32,6 +32,7 @@ node tests/element-pop-variants-smoke.cjs
 node tests/timed-input-smoke.cjs
 node tests/conductivity-connect-smoke.cjs
 node tests/catalog-filter-smoke.cjs
+node tests/classroom-smoke.cjs
 node tests/session-smoke.cjs
 node tests/music-smoke.cjs
 ```
@@ -42,3 +43,7 @@ La primera prova comprova el catàleg, les rutes, els controls i la sintaxi Java
 ## Reutilització de mecàniques
 
 Abans de crear un joc, consulteu [MECHANICS.md](MECHANICS.md) i escolliu si convé reutilitzar una mecànica existent o introduir-ne una de nova. En noves implementacions, procureu separar la lògica del joc, les dades didàctiques, la configuració i la representació. Manteniu intactes els jocs base validats si l'adaptació és un joc independent. Afegiu al catàleg de mecàniques una entrada a l'índex i una fitxa individual per a cada joc, també quan és una variant. Incloeu obligatòriament les cinc classificacions (família, mecànica, ciència, nivell educatiu i temàtica), amb el vocabulari definit a MECHANICS.md; les tres últimes han de coincidir amb el contingut de shared/catalog.js. El nivell educatiu és el curs, no la dificultat del joc. Indiqueu també la progressió, els punts d'adaptació, el joc base si escau i les proves pendents.
+
+## Configuració d’aula
+
+Consulteu [CLASSROOM.md](CLASSROOM.md). Carregueu `shared/classroom.js` abans de la sessió i el so de cada joc. Conserveu els identificadors del catàleg i utilitzeu els motors d’àudio compartits (o comproveu explícitament `ArcadeClassroom.current.silent` si teniu un motor propi). El retorn al menú conserva la selecció. No modifiqueu les preferències locals quan l’enllaç bloqueja l’àudio.

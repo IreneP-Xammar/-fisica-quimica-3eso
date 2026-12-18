@@ -11,6 +11,7 @@
   function bind(id,getScore) {
     const back=document.querySelector(".catalog-back");
     if(!back)return;
+    if(window.ArcadeClassroom?.current.active)back.href=window.ArcadeClassroom.link(back.href);
     active={id,getScore,back};
     back.addEventListener("click",save);
     back.addEventListener("auxclick",event=>{if(event.button===1)save();});
