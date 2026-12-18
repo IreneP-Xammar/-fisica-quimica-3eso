@@ -2,7 +2,7 @@
 
 Guia per al professorat i per als assistents de desenvolupament de l'Institut Eugeni Xammar. L'objectiu és ampliar la diversitat de mecàniques de joc i reutilitzar-les amb continguts, disciplines i cursos diferents, sense haver de reinventar cada joc.
 
-Inventari revisat el 17 de desembre de 2026 a partir del codi de la versió `651e9ad` (Corporate Memphis). Inclou els 13 minijocs del catàleg en aquell moment. Els exemples d'adaptació són propostes, no jocs ja implementats ni continguts curriculars aprovats.
+Inventari revisat el 17 de desembre de 2026 a partir del codi de la versió `651e9ad` (Corporate Memphis). Incloïa els 13 minijocs del catàleg en aquell moment. Actualitzat el 18 de desembre de 2026 amb Element Pop i Element Pop Redux. Els exemples d'adaptació són propostes, no jocs ja implementats ni continguts curriculars aprovats.
 
 ## 1. Classificació dels minijocs
 
@@ -22,7 +22,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 
 | Família | Mecàniques |
 | --- | --- |
-| Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica |
+| Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica, selecció de dianes emergents |
 | Construcció | Construcció quantitativa, distribució amb restriccions, construcció combinatòria, construcció seqüencial, construcció espacial |
 | Experimentació i raonament | Predicció experimental, experimentació i deducció |
 | Resolució de processos | Selecció d'eines i processos |
@@ -34,6 +34,8 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Recycle Factory](games/recycle-factory/index.html) | Resolució de processos | Selecció d'eines i processos | Química | 3r d'ESO | Separació de mescles |
 | [Element Beat](games/element-beat/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
 | [Element Beat Redux](games/element-beat-redux/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
+| [Element Pop](games/element-pop/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
+| [Element Pop Redux](games/element-pop-redux/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
 | [Density Lab](games/density-lab/index.html) | Experimentació i raonament | Predicció experimental | Física | 3r d'ESO | Densitat i flotabilitat |
 | [Atom Builder](games/atom-builder/index.html) | Construcció | Construcció quantitativa | Química | 3r d'ESO | Estructura atòmica |
 | [Atom Builder Redux](games/atom-builder-redux/index.html) | Construcció | Distribució amb restriccions | Química | 3r d'ESO | Configuració electrònica |
@@ -45,7 +47,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Cell Builder Redux](games/cell-builder-redux/index.html) | Reconeixement i associació | Classificació dinàmica | Biologia | 1r d'ESO | La cèl·lula |
 | [Mohs Lab](games/mohs-lab/index.html) | Experimentació i raonament | Experimentació i deducció | Geologia | 1r d'ESO | Minerals i escala de Mohs |
 
-Els 13 jocs representen 12 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica en sentits inversos.
+Els 15 jocs representen 13 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica, i Element Pop i Element Pop Redux comparteixen la selecció de dianes emergents, sempre en sentits inversos.
 
 **Llegenda de l'esforç d'adaptació** (indicat a cada fitxa, no és una classificació addicional): baix = predomina la substitució de dades i textos, amb ajustos de codi; mitjà = també cal canviar generació de reptes, validació o representació; alt = regles i model visual molt específics que cal redissenyar. No és una estimació de temps.
 
@@ -96,6 +98,39 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Reutilitzar:** el patró d'associació temporal en sentit invers; també permet crear dues versions complementàries.
 - **Canviar:** `elements`, `limits`, `setSlot`, `add`, textos i amplada de botons. Actualment les dues versions dupliquen el banc i la lògica: si s'extreu un motor comú, provar les dues direccions i conservar els identificadors de rècord.
 - **Exemple:** «Un Element Beat Redux amb la descripció d'una unitat i el seu símbol, en la direcció inversa a l'anterior».
+
+### Element Pop — selecció de dianes emergents
+
+- **Família:** Reconeixement i associació
+- **Mecànica:** Selecció de dianes emergents
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Taula periòdica
+- **Referència tècnica:** [motor](games/element-pop/engine.js), [banc i configuració](games/element-pop/content.js), [adaptador visual](games/element-pop/game.js).
+- **Esforç orientatiu d'adaptació:** Baix. El motor és independent del DOM i del contingut concret. La representació i l'adaptador són propis d'aquest joc.
+- **Bucle:** es demana el nom d'un element i apareixen talps amb símbols químics en sis forats. Cal seleccionar només els correctes, abans que s'amaguin. Un encert suma 100 punts i reinicia els errors; un distractor seleccionat o un talp correcte que caduca és un error; deixar passar un distractor o clicar un forat buit no penalitza. Fi amb tres errors consecutius o 5.000 punts, rècord local.
+- **Progressió actual:** cinc nivells i un element nou cada 1.000 punts; es retiren les dianes de l'objectiu anterior sense penalització. Banc de 10, 20, 40, 65 i 94 elements (mateix ordre que Element Beat). Les dianes correctes representen respectivament el 75%, 60%, 50%, 35% i 20% dels lots aleatoris de 20 aparicions (15, 12, 10, 7 i 4); si el nivell acaba abans d'esgotar el lot, la proporció observada pot variar. Temps visible de 4, 3,4, 2,8, 2,3 i 1,9 s; intervals d'aparició d'1,1, 1, 0,9, 0,8 i 0,7 s. A partir del tercer nivell es prioritzen distractors semblants quan n'hi ha.
+- **Reutilitzar:** motor de posicions lliures, temps de visibilitat, lots equilibrats, selecció i caducitat, puntuació, errors, nivell, pausa i reinici. El motor rep una configuració, un banc d'ítems i una funció opcional de distractors.
+- **Canviar:** les parelles `{value,name}` i els paràmetres de `content.js`, la funció `distractor`, els textos, les icones i la retroacció de l'adaptador a `game.js`. Si una pregunta admet múltiples respostes correctes diferents, cal adaptar el generador i la classificació de dianes: aquesta versió fa servir una única parella correcta per objectiu.
+- **Accessibilitat:** nom de l'element ressaltat, símbols llegibles, sis botons numerats (clic, tacte o tecles 1–6), pausa manual i automàtica en ocultar la pestanya, so opcional, respecte a moviment reduït.
+- **Exemple:** «Un Element Pop que demani el nom d'una roca i mostri diferents fotografies o noms en dianes emergents». Adaptar el tipus d'ítem i l'art amb criteris curriculars.
+- **Proves i limitacions:** proves automatitzades del motor i de regressió del catàleg; miniatura SVG renderitzada. No s'ha pogut iniciar el navegador local per a la comprovació interactiva independent. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026.
+
+### Element Pop Redux — selecció de dianes emergents en sentit invers
+
+- **Família:** Reconeixement i associació
+- **Mecànica:** Selecció de dianes emergents
+- **Ciència:** Química
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Taula periòdica
+- **Joc base:** [Element Pop](games/element-pop/index.html).
+- **Referència tècnica:** [Configuració de la variant](games/element-pop-redux/game.js), [banc i paràmetres compartits](games/element-pop/content.js), [motor compartit](games/element-pop/engine.js) i [adaptador visual compartit](games/element-pop/game.js).
+- **Bucle:** es demana un símbol químic i els talps porten el nom de l'element; se seleccionen només els noms correctes. Mateix banc, sis forats, percentatges, nivells, temps i regles d'Element Pop. Rècord local independent amb identificador `element-pop-redux`.
+- **Què canvia:** direcció de la correspondència, enunciat, instruccions i retroacció quan caduca una resposta correcta. Cartells més amples i lletra adaptada per llegir els noms complets, també a la miniatura.
+- **Reutilitzar:** es conserva el motor, banc, configuració de nivells, adaptador i estil base, sense duplicar la lògica. L'opció `reverse` de `ElementPopVariant` intercanvia la pregunta i les dianes; si una nova temàtica exigeix altres tipus d'ítems o més d'una resposta vàlida cal adaptar el motor.
+- **Accessibilitat:** mateixos controls, pauses, ressaltat semàntic, so opcional i moviment reduït; les etiquetes accessibles també mostren noms. Es manté inicialment la mateixa temporització, encara que la lectura dels noms pot requerir més temps.
+- **Exemple d'adaptació:** «Un Element Pop Redux que mostri el símbol d'una magnitud i demani el nom de la magnitud».
+- **Proves i limitacions:** prova automatitzada del motor i de les dues direccions de l'adaptador amb un DOM simulat. El professorat ha valorat favorablement les dues versions i ha autoritzat la publicació el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual al navegador.
 
 ### Density Lab — predicció quantitativa amb simulació visual
 
