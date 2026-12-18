@@ -1,0 +1,40 @@
+.teacher-page .teacher-intro {padding:30px 0 22px}
+.teacher-page .teacher-intro h1 {font-size:clamp(2rem,4vw,3rem);max-width:none;line-height:1.15}
+.teacher-page .teacher-intro p {margin:8px 0 0;color:var(--muted)}
+.teacher-page .teacher-layout {display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;align-items:start}
+.teacher-page .panel {margin:0;padding:22px;border:1px solid var(--outline);border-radius:20px;box-shadow:0 3px 0 #E8E2D9}
+.teacher-page h2 {margin:0 0 16px;font-size:1.45rem}
+.teacher-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.teacher-page label {color:var(--ink);font-weight:700}
+.teacher-page select,.teacher-page input[type=url] {width:100%;margin-top:5px;padding:10px 12px;border:1px solid #9994A3;border-radius:10px;background:white;color:var(--ink);font:inherit;min-height:44px}
+.teacher-page input[type=checkbox],.teacher-page input[type=radio] {accent-color:var(--purple);height:19px;width:19px;flex-shrink:0;margin:0}
+.teacher-mode {border:0;margin:18px 0 12px;padding:0;display:grid;gap:8px}
+.teacher-mode legend {font-weight:800;margin:0 0 6px}
+.teacher-mode label {display:flex;align-items:center;gap:10px;min-height:38px;font-weight:600}
+.teacher-list-heading {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--outline);padding:11px 0}
+#game-count {font-weight:800;margin:0;color:var(--purple)}
+#selection-actions {display:flex;flex-wrap:wrap;gap:8px}
+#selection-actions button {background:white;color:var(--purple);border:1px solid var(--purple);font-weight:700;font-size:.86rem;border-radius:9px;padding:7px 10px;min-height:36px}
+.teacher-games {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.teacher-game {display:flex;gap:10px;align-items:center;min-height:66px;min-width:0;padding:9px;border:1px solid var(--outline);border-left:4px solid var(--discipline,#6555BE);border-radius:11px;background:#FAF8F3;font-weight:600!important}
+.teacher-game img {width:70px;height:auto;max-width:28%;border-radius:6px;flex-shrink:0}
+.teacher-game span {display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.teacher-game small,.silent-option small {font-size:.77rem;font-weight:500;line-height:1.4;color:var(--muted);margin-top:4px}
+.teacher-sidebar {display:grid;gap:20px;position:sticky;top:16px}
+.silent-option {display:flex;align-items:flex-start;gap:12px;line-height:1.4}
+.silent-option input {margin-top:3px!important}
+.silent-option small {display:block;font-size:.91rem}
+.teacher-output {display:flex;flex-direction:column;gap:9px}
+.teacher-output h2 {margin-bottom:4px}
+.teacher-output label {font-size:.87rem}
+.teacher-output .summary {font-weight:800;color:var(--purple);margin:0 0 6px;line-height:1.5}
+.teacher-output #share-url {font-size:.85rem;margin-top:-3px}
+.teacher-output .copy-btn,.preview-btn {display:flex;justify-content:center;align-items:center;border:2px solid var(--purple);border-radius:12px;min-height:46px;font-weight:800;text-decoration:none;padding:9px 12px;text-align:center}
+.teacher-output .copy-btn {background:var(--purple);color:white;box-shadow:0 3px 0 #42337E}
+.preview-btn {color:var(--purple);background:white}
+.teacher-output .copy-btn:disabled,.preview-btn[aria-disabled=true] {opacity:.55;cursor:not-allowed;box-shadow:none}
+.teacher-output #copy-status {min-height:1.35em;margin:0;font-size:.85rem}
+.teacher-note {font-size:.82rem;color:var(--muted);border-top:1px solid var(--outline);margin:0;padding-top:12px}
+@media(max-width:950px){.teacher-games{grid-template-columns:1fr}}
+@media(max-width:760px){.teacher-page .teacher-layout{grid-template-columns:1fr}.teacher-sidebar{position:static}.teacher-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.teacher-filters,.teacher-games{grid-template-columns:1fr}.teacher-page .panel{padding:16px}}

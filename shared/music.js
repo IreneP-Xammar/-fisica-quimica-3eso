@@ -39,6 +39,7 @@
     return {duration,notes:notes.map(n=>({at:n.tick*seconds,duration:n.delta*seconds,pitch:n.pitch,velocity:n.velocity,channel:n.channel})).sort((a,b)=>a.at-b.at)};
   }
 
+  const silent=window.ArcadeClassroom?.current.silent===true;
   let ctx,master,track,button,slider;
   let enabled=false,volume=.25,session=false,paused=false,running=false,waiting=false;
   let offset=0,anchor=0,cursor=0,cycle=0,timer=null,generation=0;
@@ -48,6 +49,7 @@
     const v=localStorage.getItem("fq:music-volume");
     if(v!==null&&Number.isFinite(+v))volume=Math.max(0,Math.min(1,+v));
   } catch {}
+  if(silent){enabled=false;volume=0;}
   function preferences(){
     try{localStorage.setItem("fq:music",String(enabled));localStorage.setItem("fq:music-volume",String(volume));}catch{}
   }
@@ -99,7 +101,7 @@
     }catch{fail();}
   }
   function begin(){
-    if(!session||paused||!enabled||!track||running||waiting)return;
+    if(silent||!session||paused||!enabled||!track||running||waiting)return;
     try{
       if(!ctx){
         const Audio=window.AudioContext||window.webkitAudioContext;
@@ -128,6 +130,7 @@
       if(!data||!button||!slider)return;
       track=decode(data.midi);
       const credit=document.getElementById("music-credit");if(credit)credit.textContent=data.title+" · "+data.composer;
+      if(silent){button.disabled=slider.disabled=true;ui();return;}
       if(!(window.AudioContext||window.webkitAudioContext)){button.disabled=slider.disabled=true;enabled=false;ui();return;}
       button.addEventListener("click",()=>{
         enabled=!enabled;preferences();ui();
