@@ -30,6 +30,7 @@ body.memphis-game {
 .memphis-game.quimica {--discipline:#B5A0E5;--discipline-dark:#58439D}
 .memphis-game.biologia {--discipline:#86C5A3;--discipline-dark:#216747}
 .memphis-game.geologia {--discipline:#F4A261;--discipline-dark:#8D4715}
+.memphis-game.tecnologia {--discipline:#F4CD69;--discipline-dark:#79530F}
 .memphis-game main,.memphis-game header,.memphis-game footer {
   max-width:1240px;
   padding-inline:clamp(16px,3vw,36px);

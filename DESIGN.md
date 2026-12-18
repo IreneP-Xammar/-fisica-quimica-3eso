@@ -18,8 +18,9 @@ Identitat lúdica i accessible, amb formes geomètriques arrodonides, il·lustra
 | Química | #B5A0E5 |
 | Biologia | #86C5A3 |
 | Geologia | #F4A261 |
+| Tecnologia | #F4CD69 |
 
-Els colors de disciplina acompanyen etiquetes de text; no substitueixen la informació. Prioritzar contrast WCAG de 4,5:1 per al text normal. Tipografies previstes: Outfit per als títols i Nunito Sans per al cos. Mentre no siguin disponibles localment, emprar la pila del sistema definida als CSS; no fer peticions externes.
+Els colors de disciplina acompanyen etiquetes de text; no substitueixen la informació. La portada presenta les cinc disciplines en una fila a pantalla ampla i s’adapta a files de tres i dues o dues i una a amplades reduïdes. Prioritzar contrast WCAG de 4,5:1 per al text normal. Tipografies previstes: Outfit per als títols i Nunito Sans per al cos. Mentre no siguin disponibles localment, emprar la pila del sistema definida als CSS; no fer peticions externes.
 
 Logotips vectorials a `assets/brand/`: `logo.svg` (complet), `mark.svg` (símbol) i `favicon.svg` (icona simplificada).
 

@@ -12,7 +12,7 @@ Cada joc té cinc camps de classificació obligatoris, independentment de si és
 | --- | --- |
 | Família | Grup de mecàniques segons l'acció cognitiva dominant (què fa l'alumnat). |
 | Mecànica | Patró concret d'interacció reutilitzable en temàtiques diferents. |
-| Ciència | Disciplina: física, química, biologia o geologia. |
+| Ciència | Disciplina: física, química, biologia, geologia o tecnologia. |
 | Nivell educatiu | Curs destinatari (p. ex., 1r d'ESO). No és el nombre de nivells de dificultat de la partida. |
 | Temàtica | Contingut curricular concret que treballa el joc. |
 
@@ -36,7 +36,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Element Beat Redux](games/element-beat-redux/index.html) | Reconeixement i associació | Associació rítmica | Química | 3r d'ESO | Taula periòdica |
 | [Element Pop](games/element-pop/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
 | [Element Pop Redux](games/element-pop-redux/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
-| [Conductivity Connect](games/conductivity-connect/index.html) | Reconeixement i associació | Connexió de classificació | Física | 2n d'ESO | Conductivitat elèctrica |
+| [Conductivity Connect](games/conductivity-connect/index.html) | Reconeixement i associació | Connexió de classificació | Tecnologia | 2n d'ESO | Conductivitat elèctrica |
 | [Density Lab](games/density-lab/index.html) | Experimentació i raonament | Predicció experimental | Física | 3r d'ESO | Densitat i flotabilitat |
 | [Atom Builder](games/atom-builder/index.html) | Construcció | Construcció quantitativa | Química | 3r d'ESO | Estructura atòmica |
 | [Atom Builder Redux](games/atom-builder-redux/index.html) | Construcció | Distribució amb restriccions | Química | 3r d'ESO | Configuració electrònica |
@@ -137,7 +137,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 
 - **Família:** Reconeixement i associació
 - **Mecànica:** Connexió de classificació
-- **Ciència:** Física
+- **Ciència:** Tecnologia
 - **Nivell educatiu:** 2n d'ESO
 - **Temàtica:** Conductivitat elèctrica
 - **Referència tècnica:** [banc i paràmetres](games/conductivity-connect/content.js), [motor](games/conductivity-connect/engine.js), [adaptador visual](games/conductivity-connect/game.js).
@@ -148,7 +148,7 @@ Cada fitxa individual comença amb les cinc classificacions i descriu el comport
 - **Canviar:** les categories i ítems `{id,name,category,minLevel,reason?}`, la mida dels lots, enunciat, colors i retroacció. No és encara un motor de parelles amb exclusivitat un-a-un ni de diverses categories vàlides per ítem.
 - **Accessibilitat:** paraula clau ressaltada, contrast de categories, text i marca de connexió, botons accessibles per teclat, alternativa sense arrossegament, so opcional i absència de cronòmetre.
 - **Exemple:** «Un Conductivity Connect per classificar les substàncies en simples i compostes», substituint el banc, els dos grups i el text.
-- **Proves i limitacions:** prova automatitzada del motor i de l'adaptador amb DOM simulat; revisió de miniatura SVG. Pendent validar al navegador les línies, els gestos, les mides del tauler i l'adequació curricular.
+- **Proves i limitacions:** prova automatitzada del motor i de l'adaptador amb DOM simulat; revisió de miniatura SVG. La docent ha validat el joc i autoritzat la publicació a main amb la nova categoria Tecnologia el 18 de desembre de 2026. La comprovació automatitzada no substitueix una prova visual independent al navegador.
 
 ### Density Lab — predicció quantitativa amb simulació visual
 
@@ -312,7 +312,7 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 | --- | --- |
 | Família | Grup de mecàniques, si es coneix |
 | Mecànica | Nom del joc de referència o patró desitjat |
-| Ciència | Física, química, biologia o geologia |
+| Ciència | Física, química, biologia, geologia o tecnologia |
 | Nivell educatiu | Curs destinatari (p. ex., 1r d'ESO) |
 | Temàtica | Contingut curricular (p. ex., la cèl·lula) |
 | Objectiu | Què ha de saber fer l'alumnat en acabar |
@@ -338,7 +338,7 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 - **Nom / id / enllaç al codi.**
 - **Família:** una de les famílies definides o una nova de justificada.
 - **Mecànica:** nom del patró reutilitzable (nou o existent).
-- **Ciència:** física, química, biologia o geologia.
+- **Ciència:** física, química, biologia, geologia o tecnologia.
 - **Nivell educatiu:** curs destinatari.
 - **Temàtica:** contingut curricular treballat.
 - **Joc base:** si és una variant, enllaç al joc de referència.
