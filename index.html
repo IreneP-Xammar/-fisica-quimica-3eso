@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="shared/styles.css">
   <link rel="stylesheet" href="shared/memphis-home.css">
+  <script defer src="shared/classroom.js"></script>
   <script defer src="shared/catalog.js"></script>
   <script defer src="shared/scores.js"></script>
   <script defer src="shared/home.js"></script>
@@ -22,6 +23,7 @@
     <nav aria-label="Navegació">
       <a href="#catalog">Minijocs</a>
       <a href="#records-panel">Els teus rècords</a>
+      <a id="teacher-link" href="docent.html">Panell docent</a>
     </nav>
   </header>
   <main id="main">
@@ -34,6 +36,7 @@
       </div>
       <img class="hero-logo" src="assets/brand/logo.svg" alt="Science Arcade" width="1590" height="835">
     </section>
+    <p id="classroom-notice" class="classroom-notice" hidden></p>
     <section class="disciplines" aria-label="Disciplines">
       <button class="discipline fisica" data-filter="fisica" aria-pressed="false">
         <span class="discipline-icon" aria-hidden="true">ϟ</span>

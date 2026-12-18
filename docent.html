@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>Panell docent · Science Arcade</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/styles.css">
+  <link rel="stylesheet" href="shared/memphis-home.css">
+  <link rel="stylesheet" href="shared/teacher.css">
+  <script defer src="shared/classroom.js"></script>
+  <script defer src="shared/catalog.js"></script>
+  <script defer src="shared/teacher.js"></script>
+</head>
+<body class="science-home memphis teacher-page">
+  <a class="skip" href="#main">Salta al contingut</a>
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/brand/favicon.svg" alt="" width="44" height="44">
+      <span>Science <b>Arcade</b></span>
+    </a>
+    <nav aria-label="Navegació"><a href="index.html">← Torna al catàleg</a></nav>
+  </header>
+  <main id="main">
+    <div class="teacher-intro">
+      <h1>Panell docent</h1>
+      <p>Tria els minijocs que vols compartir amb l’alumnat i copia l’enllaç.</p>
+    </div>
+    <div class="teacher-layout">
+      <section class="panel teacher-settings" aria-labelledby="filters-title">
+        <h2 id="filters-title">Quins jocs vols mostrar?</h2>
+        <div class="teacher-filters">
+          <label for="discipline">Disciplina
+            <select id="discipline"><option value="">Totes les ciències</option></select>
+          </label>
+          <label for="teacher-course">Curs
+            <select id="teacher-course"><option value="">Tots els cursos</option></select>
+          </label>
+        </div>
+        <fieldset class="teacher-mode">
+          <legend>Selecció de jocs</legend>
+          <label><input type="radio" name="selection" value="all" checked> Tots els jocs que coincideixin amb els filtres</label>
+          <label><input type="radio" name="selection" value="manual"> Escull jocs concrets</label>
+        </fieldset>
+        <div class="teacher-list-heading">
+          <p id="game-count" role="status"></p>
+          <div id="selection-actions" hidden>
+            <button type="button" id="select-all">Marca'ls tots</button>
+            <button type="button" id="clear-all">Desmarca'ls tots</button>
+          </div>
+        </div>
+        <div id="teacher-games" class="teacher-games" aria-label="Jocs disponibles"></div>
+        <noscript>Activa JavaScript per generar l’enllaç.</noscript>
+      </section>
+      <aside class="teacher-sidebar">
+        <section class="panel">
+          <h2>Àudio a l’aula</h2>
+          <label class="silent-option"><input id="silent" type="checkbox">
+            <span><strong>Bloqueja els efectes sonors i la música</strong><small>Els controls d’àudio dels jocs quedaran desactivats.</small></span>
+          </label>
+        </section>
+        <section class="panel teacher-output" aria-labelledby="output-title">
+          <h2 id="output-title">Enllaç per a l’alumnat</h2>
+          <p id="summary" class="summary" aria-live="polite"></p>
+          <label for="share-url">Enllaç de la selecció</label>
+          <input id="share-url" type="url" readonly spellcheck="false">
+          <button type="button" id="copy" class="copy-btn">Copia l’enllaç</button>
+          <a id="preview" class="preview-btn" target="_blank" rel="noopener">Previsualitza la selecció ↗</a>
+          <p id="copy-status" role="status" class="muted"></p>
+          <p class="teacher-note">L’enllaç configura la vista de l’alumnat. No és un control d’accés: el catàleg general continua sent públic.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <img src="assets/brand/mark.svg" alt="" width="34" height="36">
+    <span>Science Arcade · Institut Eugeni Xammar</span>
+  </footer>
+</body>
+</html>
