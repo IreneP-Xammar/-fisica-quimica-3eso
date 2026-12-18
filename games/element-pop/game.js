@@ -2,6 +2,9 @@
   "use strict";
   const $=id=>document.getElementById(id);
   const config=window.ElementPopContent;
+  const variant=window.ElementPopVariant||{id:"element-pop",reverse:false};
+  const targetLabel=item=>variant.reverse?item.value:item.name;
+  const moleLabel=item=>variant.reverse?item.name:item.value;
   const audio=window.FQAudio;
   const feedback=$("feedback");
   const leds=[...$("errors").querySelectorAll("i")];
@@ -29,18 +32,18 @@
   }
   function event({type,item,target,score,level}){
     if(type==="target"){
-      $("target-name").textContent=target.name;
-      if(level>0){audio.play("level");showFeedback("Nivell superat! Nou element: "+target.name+".","good");}
-      else {audio.play("start");showFeedback("Prepara’t: busca el símbol de l’element destacat.");}
+      $("target-name").textContent=targetLabel(target);
+      if(level>0){audio.play("level");showFeedback("Nivell superat! Nou element: "+targetLabel(target)+".","good");}
+      else {audio.play("start");showFeedback(variant.reverse?"Prepara’t: busca el nom de l’element destacat.":"Prepara’t: busca el símbol de l’element destacat.");}
     }else if(type==="hit"){
       audio.play("hit");showFeedback("+100 · "+item.name+" ("+item.value+").","good");
     }else if(type==="wrong"){
       audio.play("wrong");showFeedback("Incorrecte: "+item.value+" correspon a "+item.name.toLocaleLowerCase("ca")+".","bad");
     }else if(type==="miss"){
-      audio.play("miss");showFeedback("Se t’ha escapat "+item.value+" ("+item.name.toLocaleLowerCase("ca")+").","bad");
+      audio.play("miss");showFeedback(variant.reverse?"Se t’ha escapat "+item.name.toLocaleLowerCase("ca")+" ("+item.value+").":"Se t’ha escapat "+item.value+" ("+item.name.toLocaleLowerCase("ca")+").","bad");
     }else if(type==="win"||type==="lose"){
       audio.play(type);
-      window.FQScores.save("element-pop",score);
+      window.FQScores.save(variant.id,score);
     }
   }
   const engine=new window.PopEngine(config,{onEvent:event,distractor});
@@ -60,8 +63,8 @@
       b.setAttribute("aria-disabled",String(!visible));
       if(renderedIds[index]!==id||previousPhase!==engine.phase){
         renderedIds[index]=id;
-        symbolNodes[index].textContent=slot?.item.value??"";
-        b.setAttribute("aria-label","Forat "+(index+1)+": "+(visible?slot.item.value:"buit"));
+        symbolNodes[index].textContent=slot?moleLabel(slot.item):"";
+        b.setAttribute("aria-label","Forat "+(index+1)+": "+(visible?moleLabel(slot.item):"buit"));
       }
       if(slot)b.style.setProperty("--remaining",Math.max(0,(slot.expiresAt-engine.time)/engine.rules.visible));
       else b.style.setProperty("--remaining",0);

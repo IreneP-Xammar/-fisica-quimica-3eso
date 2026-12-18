@@ -22,9 +22,10 @@ node tests/memphis-layout-smoke.cjs
 node tests/atom-builder-smoke.cjs
 node tests/atom-builder-redux-smoke.cjs
 node tests/element-pop-smoke.cjs
+node tests/element-pop-variants-smoke.cjs
 ```
 
-La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; la d’Element Pop comprova el motor de dianes emergents. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
+La primera prova comprova el catàleg, les rutes, els controls i la sintaxi JavaScript. Les proves d’Atom Builder executen el joc amb una simulació mínima del DOM; les d’Element Pop comproven el motor de dianes emergents i les dues direccions de l’adaptador en un DOM simulat. No substitueixen la comprovació interactiva real al navegador. Si s'afegeixen jocs, actualitzeu el catàleg i les comprovacions en conseqüència.
 
 
 ## Reutilització de mecàniques
