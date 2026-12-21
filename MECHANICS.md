@@ -25,7 +25,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | Reconeixement i associació | Associació rítmica, selecció múltiple, cerca visual dinàmica, classificació dinàmica, selecció de dianes emergents, connexió de classificació |
 | Construcció | Construcció quantitativa, distribució amb restriccions, construcció combinatòria, construcció seqüencial, construcció espacial |
 | Experimentació i raonament | Predicció experimental, experimentació i deducció |
-| Resolució de processos | Selecció d'eines i processos |
+| Resolució de processos | Selecció d'eines i processos, ajust de transmissions |
 
 ### Índex de jocs
 
@@ -37,6 +37,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Element Pop](games/element-pop/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
 | [Element Pop Redux](games/element-pop-redux/index.html) | Reconeixement i associació | Selecció de dianes emergents | Química | 3r d'ESO | Taula periòdica |
 | [Conductivity Connect](games/conductivity-connect/index.html) | Reconeixement i associació | Connexió de classificació | Tecnologia | 2n d'ESO | Conductivitat elèctrica |
+| [Transmission Lab](games/transmission-lab/index.html) | Resolució de processos | Ajust de transmissions | Tecnologia | 3r d'ESO | Mecanismes i transmissions |
 | [Density Lab](games/density-lab/index.html) | Experimentació i raonament | Predicció experimental | Física | 3r d'ESO | Densitat i flotabilitat |
 | [Atom Builder](games/atom-builder/index.html) | Construcció | Construcció quantitativa | Química | 3r d'ESO | Estructura atòmica |
 | [Atom Builder Redux](games/atom-builder-redux/index.html) | Construcció | Distribució amb restriccions | Química | 3r d'ESO | Configuració electrònica |
@@ -48,7 +49,7 @@ La família i la mecànica són independents de la ciència, el nivell educatiu 
 | [Cell Builder Redux](games/cell-builder-redux/index.html) | Reconeixement i associació | Classificació dinàmica | Biologia | 1r d'ESO | La cèl·lula |
 | [Mohs Lab](games/mohs-lab/index.html) | Experimentació i raonament | Experimentació i deducció | Geologia | 1r d'ESO | Minerals i escala de Mohs |
 
-Els 16 jocs representen 14 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica, i Element Pop i Element Pop Redux comparteixen la selecció de dianes emergents, sempre en sentits inversos.
+Els 17 jocs representen 15 mecàniques: Element Beat i Element Beat Redux comparteixen l'associació rítmica, i Element Pop i Element Pop Redux comparteixen la selecció de dianes emergents, sempre en sentits inversos.
 
 **Llegenda de l'esforç d'adaptació** (indicat a cada fitxa, no és una classificació addicional): baix = predomina la substitució de dades i textos, amb ajustos de codi; mitjà = també cal canviar generació de reptes, validació o representació; alt = regles i model visual molt específics que cal redissenyar. No és una estimació de temps.
 
@@ -366,3 +367,19 @@ Si no té totes les decisions preses, pot indicar només el joc de referència, 
 
 Crear primer mecàniques que avui no estan cobertes (per exemple, connexions entre parelles o xarxes, laberints de decisions, etiquetatge d'imatges, gestió de recursos). Abans d'extreure un motor genèric, convé provar cada patró amb almenys dues temàtiques diferents: així es distingeixen les parts comunes de les regles científiques específiques. No cal refactoritzar en bloc els 13 jocs ja validats.
 
+
+
+### Transmission Lab — ajust de transmissions mecàniques
+
+- **Família:** Resolució de processos
+- **Mecànica:** Ajust de transmissions
+- **Ciència:** Tecnologia
+- **Nivell educatiu:** 3r d'ESO
+- **Temàtica:** Mecanismes i transmissions
+- **Referència tècnica:** [Motor](games/transmission-lab/engine.js) i [interfície](games/transmission-lab/game.js).
+- **Esforç orientatiu d'adaptació:** Mitjà; requereix adaptar el model físic i la representació.
+- **Bucle:** s'indica velocitat motriu i velocitat o relació final; l'alumne tria una peça intercanviable i comprova el resultat. +100 punts per encert, tres errors consecutius abans de GAME OVER, cinc nivells de 1000 punts cadascun.
+- **Progressió:** nivell 1 i 2 amb dues rodes; nivell 3 amb roda intermèdia; nivells 4 i 5 amb dues etapes i quatre rodes. Engranatges, politges i cadena seleccionats a l'atzar. La representació és esquemàtica i no està dibuixada a escala; els reptes són de velocitat ideal, sense lliscament ni pèrdues.
+- **Reutilitzar:** formulació de reptes amb canvi de peça, validació numèrica i visualització del mecanisme.
+- **Canviar:** banc de peces, sentit de gir i model cinemàtic de cada tipus de transmissió segons currículum.
+- **Limitacions i proves pendents:** verificar l'aspecte i les animacions amb navegador real, l'adequació per a 1366×768, la navegació de teclat i la geometria dels trens de politges/cadenes. El prototip independent es reconstrueix per a l'arquitectura estàtica, no és una exportació bit a bit.
