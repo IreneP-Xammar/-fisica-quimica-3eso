@@ -4,8 +4,8 @@ const sizes=[10,20,30,40,50,60,80], types=["gear","belt","chain"];
 const label={gear:"Engranatges",belt:"Politges i corretja",chain:"Pinyons i cadena"};
 const round=x=>Math.round(x*100)/100;
 function output(stage,driver){return driver*stage.a/stage.b;}
-function calculate(p){let speed=p.input;for(const stage of p.stages)speed=output(stage,speed);return round(speed);}
-function ratio(p){return round(calculate(p)/p.input);}
+function calculate(p){let speed=p.input;for(const stage of p.stages)speed=output(stage,speed);return speed;}
+function ratio(p){return calculate(p)/p.input;}
 function make(level=0,mode="mixed",random=Math.random){
  const type=mode==="mixed"?types[Math.floor(random()*types.length)]:mode;
  const n=level<2?2:level===2?3:4;
@@ -26,6 +26,6 @@ function make(level=0,mode="mixed",random=Math.random){
  return {...p,target:level===2||level===4&&random()<.5?{kind:"ratio",value:ratio(p)}:{kind:"speed",value:calculate(p)}};
 }
 function replace(p,value){const stages=p.stages.map(s=>({...s}));const {stage,field}=p.variable;stages[stage][field]=value;if(p.n===3)stages[1].a=stages[0].b;return {...p,stages};}
-function correct(p,value){const check=replace(p,value);const goal=p.target.kind==="ratio"?ratio(check):calculate(check);return Math.abs(goal-p.target.value)<.001;}
+function correct(p,value){const check=replace(p,value);const goal=p.target.kind==="ratio"?ratio(check):calculate(check);return Math.abs(goal-p.target.value)<1e-8;}
 window.TransmissionEngine=Object.freeze({sizes,types,label,calculate,ratio,make,replace,correct});
 })();
